@@ -51,6 +51,6 @@ Tests: 99 expectations passed, 0 failed; run.bat on Windows: fresh start 9 s, se
 Untested / next: run.command not run on a Mac and not executable yet (chmod +x needs a Mac or git); team names still to fill in
 
 ## 2026-12-04 04:40  Claude Code, Opus 5.5  (student: ?)
-Changed: put project under Git (no code changed): .gitignore (+ ~$*); commit c7aef67 on main with all 54 files incl. data/raw/ 10-19 and 10-22 pulls, tag ga1; pushed main + ga1 to github.com/DD55-arch/qim-btc-sleeve; new branch ga2 pushed; repo-local author DD55-arch with GitHub noreply email
+Changed: put project under Git (no code changed): .gitignore (+ ~$*); commit c7aef67 on main with all 54 files incl. data/raw/ 10-19 and 10-22 pulls, tag ga1; pushed main + ga1 to github.com/DD55-arch/qim-btc-sleeve; new branch ga2 pushed; repo-local author Daniyar Abdukarimov with GitHub noreply email
 Tests: not run (no code changed)
 Untested / next: GA2 work goes on branch ga2; main and tag ga1 stay as the GA1 record; run.command still not chmod +x

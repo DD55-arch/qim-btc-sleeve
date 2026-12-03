@@ -39,3 +39,47 @@ AI: Claude Code suggested this, we agreed.
 AI: Claude suggested this, we agreed.
 
 
+## GA2 — The Rule Desk (decided 4 Dec 2026, before any code or results)
+
+Rule type. We chose volatility targeting, following Johansson & Boyd (2024).
+Alternative was a 10-month trend filter on BTC. Decided by the team.
+
+Main BTC weight: 5%. It is the GA1 headline weight, and at 5% the extra risk
+is already visible (volatility 10.0% for 60/40 vs 11.3% with 5% BTC in GA1).
+Other weights are extra trials.
+
+What the rule reduces: the whole portfolio, not only BTC. Sales are in the
+same 57/38/5 proportion. Reason: this is how Johansson & Boyd do it, and if
+only BTC were cut, the 10% target could not be reached in years like 2022,
+when 60/40 alone was more volatile than 10%.
+
+Volatility forecast: standard deviation of the last 12 monthly returns as the
+main method, EWMA (lambda 0.90) as the second. GARCH was considered and
+rejected: it needs much more data than our ~70 monthly returns in train.
+
+Target volatility: 10% a year, equal to plain 60/40 volatility in GA1.
+Meaning: "hold bitcoin without adding risk above plain 60/40".
+
+No leverage: position is at most 100%. The rule can only lower risk.
+
+Cash is SHV (short US Treasury bills), the same risk-free rate as in GA1's
+Sharpe. Not BOND, because long bonds can fall (they did in 2022). Not a bank
+deposit: no single public data series, and it is in tenge, not dollars.
+
+Benchmark: the same 60/40 + 5% BTC, always fully invested.
+
+Costs: 0%, 0.1% and 0.5% per unit of turnover. 0.1% is our assumption for
+large ETFs, not a measured fact.
+
+Switch definition: a position change of more than 5 percentage points.
+This only affects the switch count in the table, not returns or costs.
+
+Train / validation / test: Oct 2014 – Dec 2020 / 2021–2022 / Jan 2023 onward.
+Validation includes 2022, when stocks, bonds and BTC all fell.
+The test is opened once. Test opening date: (to be filled).
+
+Drop rule (R8): proposed by Claude, accepted by the team (see RULE_CARD.md).
+
+Not used: the Kazakh stock market and a local stock/bond package, because
+their history is too short for a train/validation/test split. Idea raised by
+Daniyar, data problem pointed out by Claude, decision by the team.
