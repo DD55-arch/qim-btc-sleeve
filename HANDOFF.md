@@ -1,0 +1,51 @@
+# Handoff log (newest at the bottom). Four lines per turn, written by the person who ran the assistant.
+
+## YYYY-MM-DD HH:MM  <assistant>  (<student>)
+Changed:
+Tests:
+Untested / next:
+
+## 2026-10-19 (step 1)  Claude Code, Opus 5.5  (student: ?)
+Changed: R/core.R (all section 3.3 functions), tests/testthat/test_core.R (T1–T12 + input checks + sweep_btc)
+Tests: 14 passed / 0 failed (43 expectations)
+Untested / next: data.R, api.R, www/ not started; T13–T15 not written yet
+
+## 2026-10-19 18:54  Claude Code, Opus 5.5  (student: ?)
+Changed: R/data.R (pull_raw, newest_raw_file, build_db, load_panel, read_meta, refresh_data); data/raw/ 5 CSVs pulled 2026-10-19 + MANIFEST.csv; data/qim.sqlite built (145 common month-ends 2014-09-30 → 2026-09-30, 20 dropped, all before BTC start)
+Tests: 14 passed / 0 failed (43 expectations); no tests for data.R yet (test_data.R not written)
+Untested / next: offline fallback not tried with network off; test_data.R and T13 (BTC −76.6% looks like a daily-price figure, month-ends give less) need a team decision; do not touch data/raw/ files
+
+## 2026-10-19 19:02  Claude Code, Opus 5.5  (student: ?)
+Changed: R/api.R (GET /api/meta, /api/results, /api/sweep, /api/assets, /api/honesty, / + static www/; 400 on bad btc/start/end/rebalance); run.R (install missing packages, pull or fall back, build DB, serve 127.0.0.1:8000); tests/testthat/test_api.R (T14)
+Tests: 15 passed / 0 failed (51 expectations); live check: /api/results?btc=0.05 -> 200 JSON, btc=0.11 -> 400
+Untested / next: www/ front end (step 4); offline run with network off; T13, T15, test_data.R; package versions not pinned (renv.lock / install.R)
+
+## 2026-10-19 19:11  Claude Code, Opus 5.5  (student: ?)
+Changed: www/index.html, www/style.css, www/app.js (fetch + display only); www/vendor/chart.umd.min.js (Chart.js v4.4.7 from jsdelivr, SHA-256 206B6E8B…5F5D0E) + chart.js.LICENSE.md
+Tests: 15 passed / 0 failed (51 expectations); browser check via run.R: slider 0/5/10% updates headline, KPIs, growth, drawdown, sweep marker, metric table; paper window, buy-and-hold, tables, honesty panel render; no console errors; grep of www/*.js for Math. / reduce( / - 1) finds nothing
+Untested / next: offline run with network off; T13, T15 (as a testthat test), test_data.R; KZT twist not built (team to confirm); do not edit www/vendor/
+
+## 2026-10-19 19:25  Claude Code, Opus 5.5  (student: ?)
+Changed: R/core.R (to_kzt_returns); R/data.R (complete_month_ends, month_ends_from_raw, fetch_nbk_usd, pull_nbk_usdkzt with fallback to nbk_USDKZT_kzt_lab_2026-09-30.csv, fx_daily/fx_monthly tables, load_fx); R/api.R (currency=USD|KZT, USD-only ratios blanked in KZT, fx block in /api/honesty); www/ (currency switch, "USD only" cells, fx facts); tests (T16, KZT API test); PRODUCT_CARD.md, DATA.md, DECISIONS.md (rows 8-13); data/raw/nbk_USDKZT_2026-10-19.csv + MANIFEST row
+Tests: 17 passed / 0 failed (61 expectations); browser: KZT headline, growth of 1 tenge, "USD only" Sharpe/Sortino; NBK fallback checked in a temp folder
+Untested / next: NBK has no rate for 2023-07-31, so the full window fails in KZT (DECISIONS row 11 needs a team decision); DECISIONS row 12 to accept/reject; offline run with network off; T13, T15, test_data.R
+
+## 2026-10-19 19:33  Claude Code, Opus 5.5  (student: ?)
+Changed: data/raw/nbk_USDKZT_manual_2023-07-31.csv (new, 445.68 from mybuh.kz, checked on the page) + MANIFEST row; R/data.R (read_manual_fx, manual rates fill only missing dates, newest_fx_file skips manual files); R/api.R + www/ (honesty "Hand-entered rate"); tests/testthat/test_api.R (KZT full window = 200); DECISIONS.md row 11, DATA.md
+Tests: 17 passed / 0 failed (62 expectations); KZT full window Oct 2014 – Sep 2026 works in API and browser, no FX dates missing
+Untested / next: DECISIONS row 12 still to accept/reject; with the offline fallback file 2026-09-30 has no rate; offline run with network off; T13, T15, test_data.R; existing raw files not changed
+
+## 2026-10-19 19:40  Claude Code, Opus 5.5  (student: ?)
+Changed: DECISIONS.md row 12 accepted; R/data.R (pull_raw and pull_nbk_usdkzt always try the network, keep today's file if online, else newest saved file; complete_month_ends drops tapply dim); tests/testthat/test_data.R (new: T13 on daily BTC, month-end rule, file choice, NBK + Yahoo offline fallback, DB vs raw, MANIFEST); test_api.R (T15)
+Tests: 25 passed / 0 failed (99 expectations); offline simulated with a dead proxy: run.R served in 16 s with the Offline banner, USD/KZT from nbk_USDKZT_2026-10-19.csv (incl. 2026-09-30); checklist 2-8 pass, 1 partly (not on a clean laptop)
+Untested / next: clean-laptop run; package versions not pinned (renv.lock / install.R); README, NOTE.pdf, AI_USE.md, CONTRIBUTIONS.md; spreadsheet check by a student (independent R recompute matched)
+
+## 2026-10-19 19:51  Claude Code, Opus 5.5  (student: ?)
+Changed: install.R (new: 6 pinned packages from CRAN snapshot 2026-10-16); run.R (sources install.R); README.md (rewritten); AI_USE.md (filled from HANDOFF); note/make_note.R, note/note_numbers.json, note/chart_sweep.png, note/screenshot.png, note/tests.md (new); local quantmod 0.4.28 -> 0.4.29
+Tests: 25 tests / 99 expectations passed, 0 failed (README command); clean-laptop run (copy without qim.sqlite, empty R library): app up in 37 s, tests 99 passed
+Untested / next: NOTE.pdf text (team writes it, max 3 pages); CONTRIBUTIONS.md; student names in HANDOFF and AI_USE; spreadsheet check by a student; GLD column of the per-asset table scrolls off screen at 1280 px
+
+## 2026-10-19 20:34  Claude Code, Opus 5.5  (student: ?)
+Changed: run.bat (new, CRLF), run.command (new, LF), run.R (port 8000 check: our app -> message + open browser; other program -> clear error), README.md (launch section); earlier this evening: www/index.html + style.css (per-asset table full width), note/screenshot.png retaken
+Tests: 99 expectations passed, 0 failed; run.bat on Windows: fresh start 9 s, second start says "already running", no R -> install message, exit 1
+Untested / next: run.command not run on a Mac and not executable yet (chmod +x needs a Mac or git); team names still to fill in

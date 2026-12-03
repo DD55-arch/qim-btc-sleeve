@@ -1,0 +1,7 @@
+.env
+data/qim.sqlite
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj.user
+~$*
