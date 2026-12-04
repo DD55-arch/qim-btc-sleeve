@@ -83,3 +83,6 @@ Drop rule (R8): proposed by Claude, accepted by the team (see RULE_CARD.md).
 Not used: the Kazakh stock market and a local stock/bond package, because
 their history is too short for a train/validation/test split. Idea raised by
 Daniyar, data problem pointed out by Claude, decision by the team.
+
+Sharpe = mean(r - rf)/sd(r), as in GA1 (Mukherji 2022), used in E1, E2,
+E3 and E5. Decided by the team on 4 Dec 2026.

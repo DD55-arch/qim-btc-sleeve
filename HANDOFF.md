@@ -74,3 +74,8 @@ Untested / next: choice SD vs EWMA by validation RMSE (R7) not built; rule not w
 Changed: R/core.R (new, existing functions untouched: sharpe_se_lo, var_hist, sharpe_diff_boot, break_even_cost; worst month uses GA1 worst_month); tests/testthat/test_evidence.R (new: hand values from sheet "Evidence checks", bootstrap and break-even property tests). Test-first: 8 tests failed before the code
 Tests: 175 expectations passed, 0 failed
 Untested / next: sharpe_se_lo divides by sd(r - rf) (hand sheet) while GA1 sharpe(), used by the bootstrap and break-even, divides by sd(r): same when rf is constant, differs slightly on real SHV; team to decide in DECISIONS.md. Updated xlsx (Evidence checks sheet) not committed: outside the scope fence
+
+## 2026-12-04 09:30  Claude Code, Opus 5.5  (student: Daniyar Abdukarimov)
+Changed: R/core.R sharpe_se_lo now uses GA1 sharpe(), mean(r - rf)/sd(r) (team decision); tests/testthat/test_evidence.R (new test with a month-to-month rf: failed 3 before the change); DECISIONS.md (one line on the Sharpe definition)
+Tests: 179 expectations passed, 0 failed; hand values unchanged (rf constant in the toy)
+Untested / next: E3 is named in DECISIONS.md but has no function yet; rule not wired to real data, API or Rule Lab

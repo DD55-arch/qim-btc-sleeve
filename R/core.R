@@ -419,15 +419,13 @@ rule_returns <- function(port_r, rf_r, w, cost = 0, w0 = 0) {
 # ---- GA2: evidence (E1 Sharpe SE, E2 bootstrap, E5 break-even cost, E8 VaR) ---------
 
 # E1. Sharpe ratio and its standard error, Lo (2002), iid returns (team hand sheet "Evidence checks"):
-# SR_m = mean(r - rf) / sd(r - rf); SR_annual = SR_m * sqrt(12);
-# SE(SR_annual) = sqrt(12) * sqrt((1 + SR_m^2 / 2) / n).
-# Note: the denominator here is sd(r - rf) as in the hand sheet; GA1 sharpe() uses sd(r) (Mukherji).
+# SR_m = mean(r - rf) / sd(r), the GA1 sharpe() (Mukherji 2022; team decision 4 Dec 2026, DECISIONS.md);
+# SR_annual = SR_m * sqrt(12); SE(SR_annual) = sqrt(12) * sqrt((1 + SR_m^2 / 2) / n).
 sharpe_se_lo <- function(r, rf) {
   check_num(r, "r", min_len = 2)
   check_num(rf, "rf")
   check_same_length(r, rf, "r", "rf")
-  ex   <- r - rf
-  sr_m <- mean(ex) / sd(ex)
+  sr_m <- sharpe(r, rf)
   n    <- length(r)
   list(sharpe_monthly = sr_m,
        sharpe_annual  = sr_m * sqrt(12),

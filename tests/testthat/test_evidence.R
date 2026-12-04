@@ -20,6 +20,16 @@ test_that("sharpe_se_lo: monthly and annual Sharpe and the Lo (2002) SE match th
   expect_equal(s$se_annual, 0.7752163490721701, tolerance = tol)
 })
 
+test_that("sharpe_se_lo uses the GA1 Sharpe mean(r - rf) / sd(r) (team decision, 4 Dec 2026)", {
+  # SYNTHETIC: rf that changes every month, so sd(r) and sd(r - rf) differ
+  rf_var <- seq(0.000, 0.0095, by = 0.0005)
+  expect_false(isTRUE(all.equal(sd(ev_r), sd(ev_r - rf_var))))
+  s <- sharpe_se_lo(ev_r, rf_var)
+  expect_equal(s$sharpe_monthly, sharpe(ev_r, rf_var), tolerance = tol)
+  expect_equal(s$sharpe_annual, sharpe(ev_r, rf_var, annualise = TRUE), tolerance = tol)
+  expect_equal(s$se_annual, sqrt(12) * sqrt((1 + sharpe(ev_r, rf_var)^2 / 2) / 20), tolerance = tol)
+})
+
 # ---- E8: worst month and historical VaR ----------------------------------------------
 test_that("worst month (GA1 worst_month, unchanged) is -0.055", {
   expect_equal(worst_month(ev_r)$worst_month, -0.055, tolerance = tol)
