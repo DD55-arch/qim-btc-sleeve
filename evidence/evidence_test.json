@@ -1,0 +1,241 @@
+{
+  "meta": {
+    "opened_at": "2026-12-04 07:28:18 +05",
+    "after_tag": "freeze-ga2",
+    "test_window": ["2023-01", "2026-09"],
+    "n": 45,
+    "last_price_date": "2026-09-30",
+    "raw_files": {
+      "raw_file_SPY": "yahoo_SPY_2026-10-22.csv",
+      "raw_file_BOND": "yahoo_BOND_2026-10-22.csv",
+      "raw_file_SHV": "yahoo_SHV_2026-10-22.csv",
+      "raw_file_BTC": "yahoo_BTC-USD_2026-10-22.csv",
+      "raw_file_GLD": "yahoo_GLD_2026-10-22.csv"
+    },
+    "frozen_settings_from": "evidence/evidence.json",
+    "main_cost": 0.001,
+    "note": "Historical simulation, not a forecast, not investment advice."
+  },
+  "test_E1_performance": [
+    {
+      "sample": "test",
+      "series": "Rule SD-12 gross",
+      "n": 45,
+      "window_start": "2023-01",
+      "window_end": "2026-09",
+      "cagr": 0.144231905089464,
+      "vol": 0.0866048411208656,
+      "sharpe": 1.09487618170217,
+      "sharpe_se": 0.529137178740161,
+      "mdd": -0.0437849283620526,
+      "avg_position": 0.872306036227477,
+      "turnover_per_year": 0.282898156396194,
+      "sw_2pp": 16,
+      "sw_5pp": 8,
+      "sw_10pp": 3
+    },
+    {
+      "sample": "test",
+      "series": "Rule SD-12 net 0.1%",
+      "n": 45,
+      "window_start": "2023-01",
+      "window_end": "2026-09",
+      "cagr": 0.143912145257789,
+      "vol": 0.0866010434491973,
+      "sharpe": 1.09165751175272,
+      "sharpe_se": 0.529063282530404,
+      "mdd": -0.0437849283620526,
+      "avg_position": 0.872306036227477,
+      "turnover_per_year": 0.282898156396194,
+      "sw_2pp": 16,
+      "sw_5pp": 8,
+      "sw_10pp": 3
+    },
+    {
+      "sample": "test",
+      "series": "Benchmark 57/38/5",
+      "n": 45,
+      "window_start": "2023-01",
+      "window_end": "2026-09",
+      "cagr": 0.166631233515076,
+      "vol": 0.0998572717423151,
+      "sharpe": 1.15789573729788,
+      "sharpe_se": 0.530625653130891,
+      "mdd": -0.056711709178609,
+      "avg_position": 1,
+      "turnover_per_year": 0,
+      "sw_2pp": 0,
+      "sw_5pp": 0,
+      "sw_10pp": 0
+    }
+  ],
+  "test_E2_sharpe_diff_bootstrap": [
+    {
+      "sample": "test",
+      "cost": 0,
+      "window_start": "2023-01",
+      "window_end": "2026-09",
+      "n": 45,
+      "sharpe_rule": 1.09487618170217,
+      "sharpe_bench": 1.15789573729788,
+      "diff": -0.0630195555957132,
+      "lower_2.5": -0.176496289000645,
+      "upper_97.5": 0.0637542539895306,
+      "block": 6,
+      "B": 2000,
+      "seed": 20261204
+    },
+    {
+      "sample": "test",
+      "cost": 0.001,
+      "window_start": "2023-01",
+      "window_end": "2026-09",
+      "n": 45,
+      "sharpe_rule": 1.09165751175272,
+      "sharpe_bench": 1.15789573729788,
+      "diff": -0.0662382255451595,
+      "lower_2.5": -0.179814090767328,
+      "upper_97.5": 0.0596078785451177,
+      "block": 6,
+      "B": 2000,
+      "seed": 20261204
+    }
+  ],
+  "test_E3_costs": [
+    {
+      "sample": "test",
+      "cost": 0,
+      "window_start": "2023-01",
+      "window_end": "2026-09",
+      "sharpe_rule": 1.09487618170217,
+      "sharpe_bench": 1.15789573729788,
+      "sharpe_diff": -0.0630195555957132,
+      "cagr_rule": 0.144231905089464,
+      "cagr_bench": 0.166631233515076,
+      "mdd_rule": -0.0437849283620526,
+      "mdd_bench": -0.056711709178609,
+      "cost_per_year": 0
+    },
+    {
+      "sample": "test",
+      "cost": 0.001,
+      "window_start": "2023-01",
+      "window_end": "2026-09",
+      "sharpe_rule": 1.09165751175272,
+      "sharpe_bench": 1.15789573729788,
+      "sharpe_diff": -0.0662382255451595,
+      "cagr_rule": 0.143912145257789,
+      "cagr_bench": 0.166631233515076,
+      "mdd_rule": -0.0437849283620526,
+      "mdd_bench": -0.056711709178609,
+      "cost_per_year": 0.000282898156396194
+    },
+    {
+      "sample": "test",
+      "cost": 0.005,
+      "window_start": "2023-01",
+      "window_end": "2026-09",
+      "sharpe_rule": 1.07875823557837,
+      "sharpe_bench": 1.15789573729788,
+      "sharpe_diff": -0.0791375017195139,
+      "cagr_rule": 0.142633759379998,
+      "cagr_bench": 0.166631233515076,
+      "mdd_rule": -0.0437849283620527,
+      "mdd_bench": -0.056711709178609,
+      "cost_per_year": 0.00141449078198097
+    }
+  ],
+  "test_E4_start_dates_full": [
+    {
+      "start": "2015-10",
+      "end": "2026-09",
+      "n": 132,
+      "includes_test": true,
+      "sharpe_rule_gross": 0.929117098130791,
+      "sharpe_rule_net": 0.925625366379253,
+      "sharpe_bench": 0.988302040266693,
+      "diff_net": -0.0626766738874401,
+      "cagr_rule_net": 0.113547111808011,
+      "cagr_bench": 0.136777596647208,
+      "mdd_rule_net": -0.19058377951115,
+      "mdd_bench": -0.227671092820647
+    },
+    {
+      "start": "2018-01",
+      "end": "2026-09",
+      "n": 105,
+      "includes_test": true,
+      "sharpe_rule_gross": 0.578484968330938,
+      "sharpe_rule_net": 0.57504049556421,
+      "sharpe_bench": 0.705775505408675,
+      "diff_net": -0.130735009844465,
+      "cagr_rule_net": 0.0826186584855644,
+      "cagr_bench": 0.110377062883665,
+      "mdd_rule_net": -0.19058377951115,
+      "mdd_bench": -0.227671092820647
+    },
+    {
+      "start": "2020-01",
+      "end": "2026-09",
+      "n": 81,
+      "includes_test": true,
+      "sharpe_rule_gross": 0.549542783218356,
+      "sharpe_rule_net": 0.545700576405945,
+      "sharpe_bench": 0.711872844440504,
+      "diff_net": -0.166172268034559,
+      "cagr_rule_net": 0.0829525265705695,
+      "cagr_bench": 0.118391856251694,
+      "mdd_rule_net": -0.19058377951115,
+      "mdd_bench": -0.227671092820647
+    }
+  ],
+  "test_E8_tail_risk": [
+    {
+      "sample": "test",
+      "series": "Rule SD-12 net 0.1%",
+      "window_start": "2023-01",
+      "window_end": "2026-09",
+      "n": 45,
+      "worst_month": -0.0361316300139039,
+      "worst_month_date": "2024-04",
+      "var_5pct": -0.0311626066885581
+    },
+    {
+      "sample": "test",
+      "series": "Benchmark 57/38/5",
+      "window_start": "2023-01",
+      "window_end": "2026-09",
+      "n": 45,
+      "worst_month": -0.0397206049923925,
+      "worst_month_date": "2024-04",
+      "var_5pct": -0.0339579338009681
+    }
+  ],
+  "test_R8_conditions": [
+    {
+      "condition": "1a: interval for the Sharpe difference (rule - benchmark, cost 0.1%) contains 0",
+      "value": "[-0.1798, 0.0596]",
+      "true": true
+    },
+    {
+      "condition": "1b: rule max drawdown is less than 2 pp better than the benchmark's",
+      "value": "rule -0.0438 vs bench -0.0567: 1.29 pp better",
+      "true": true
+    },
+    {
+      "condition": "1: 1a AND 1b",
+      "value": "",
+      "true": true
+    },
+    {
+      "condition": "2: with cost 0.1%, rule Sharpe is lower than benchmark Sharpe",
+      "value": "rule 1.0917 vs bench 1.1579",
+      "true": true
+    },
+    {
+      "condition": "At least one of 1 and 2 is true",
+      "value": "",
+      "true": true
+    }
+  ]
+}

@@ -76,7 +76,7 @@ This only affects the switch count in the table, not returns or costs.
 
 Train / validation / test: Oct 2014 – Dec 2020 / 2021–2022 / Jan 2023 onward.
 Validation includes 2022, when stocks, bonds and BTC all fell.
-The test is opened once. Test opening date: (to be filled).
+The test is opened once. Test opening date: Test period opened once on 4 Dec 2026 at 07:28:18 (UTC+5, computer clock), after tag freeze-ga2.
 
 Drop rule (R8): proposed by Claude, accepted by the team (see RULE_CARD.md).
 

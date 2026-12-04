@@ -1,0 +1,6 @@
+"condition","value","true"
+"1a: interval for the Sharpe difference (rule - benchmark, cost 0.1%) contains 0","[-0.1798, 0.0596]",TRUE
+"1b: rule max drawdown is less than 2 pp better than the benchmark's","rule -0.0438 vs bench -0.0567: 1.29 pp better",TRUE
+"1: 1a AND 1b","",TRUE
+"2: with cost 0.1%, rule Sharpe is lower than benchmark Sharpe","rule 1.0917 vs bench 1.1579",TRUE
+"At least one of 1 and 2 is true","",TRUE

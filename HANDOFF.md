@@ -84,3 +84,8 @@ Untested / next: E3 is named in DECISIONS.md but has no function yet; rule not w
 Changed: DECISIONS.md (A1-A4 lines); R/core.R (new: forecast_rmse, position_stats, expected_max_sharpe; tests first, 3 failed before); tests (test_rule.R g-h, test_evidence.R E7); R/evidence.R (new, Rscript R/evidence.R; prices read only to 2022-12-31; temp DB from newest raw files); evidence/*.csv + evidence.json; trials.csv (+24 rows, append-only, no duplicates on re-run)
 Tests: 191 expectations passed, 0 failed. Evidence: SD-12 chosen (val RMSE 0.0819 vs EWMA 0.0826); rule below benchmark in train and validation, E2 intervals contain 0, break-even NA
 Untested / next: TEST PERIOD NOT OPENED (team decision, date to DECISIONS.md). Team to confirm: E1/E4/E5/E7/E8 at cost 0.1%; E7 N counts cost variants; E7 noise bar vs Sharpe 0, not vs benchmark; window-24 neighbour is all cash Oct 2015-Sep 2016
+
+## 2026-12-04 07:35  Claude Code, Opus 5.5  (student: Daniyar Abdukarimov)
+Changed: tag freeze-ga2 on 48620d1 (pushed) BEFORE any test data; then R/evidence_test.R (new: reads frozen settings from evidence/evidence.json, no change to core.R or parameters; "check" mode reproduced validation E1/E2 to 1e-16; refuses a second opening); test period opened ONCE 2026-12-04 07:28:18 UTC+5 (Jan 2023 - Sep 2026, 45 months); evidence/test_*.csv + evidence_test.json; trials.csv +3 rows sample = test; DECISIONS.md opening time
+Tests: 191 expectations passed, 0 failed. R8 conditions (mechanical, cost 0.1%): 1a TRUE, 1b TRUE, 1 TRUE, 2 TRUE, at least one TRUE
+Untested / next: verdict text is for the team (no AI); Rule Lab page still a placeholder; limits note: 24-month neighbour holds cash in its first year. Do NOT run R/evidence_test.R open again
