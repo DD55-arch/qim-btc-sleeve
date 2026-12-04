@@ -69,3 +69,8 @@ Untested / next: vol_forecast_ewma not written (no hand value yet; mean and star
 Changed: R/core.R (new vol_forecast_ewma: lambda 0.90, mean 0, start = mean(r^2) of first full window, sigma_hat = sqrt(12 s2); other functions untouched); tests/testthat/test_rule.R (EWMA toy hand values from xlsx columns J-L, EWMA look-ahead canary); "tests/hand calc/Hand calculation.xlsx" updated by the team (committed as given). Test-first: 2 new tests failed before the code
 Tests: 147 expectations passed, 0 failed
 Untested / next: choice SD vs EWMA by validation RMSE (R7) not built; rule not wired to real data, API or Rule Lab
+
+## 2026-12-04 09:00  Claude Code, Opus 5.5  (student: Daniyar Abdukarimov)
+Changed: R/core.R (new, existing functions untouched: sharpe_se_lo, var_hist, sharpe_diff_boot, break_even_cost; worst month uses GA1 worst_month); tests/testthat/test_evidence.R (new: hand values from sheet "Evidence checks", bootstrap and break-even property tests). Test-first: 8 tests failed before the code
+Tests: 175 expectations passed, 0 failed
+Untested / next: sharpe_se_lo divides by sd(r - rf) (hand sheet) while GA1 sharpe(), used by the bootstrap and break-even, divides by sd(r): same when rf is constant, differs slightly on real SHV; team to decide in DECISIONS.md. Updated xlsx (Evidence checks sheet) not committed: outside the scope fence

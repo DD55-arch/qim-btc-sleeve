@@ -415,3 +415,107 @@ rule_returns <- function(port_r, rf_r, w, cost = 0, w0 = 0) {
   data.frame(position = position, gross = gross, turnover = turnover,
              cost = cost * turnover, net = gross - cost * turnover)
 }
+
+# ---- GA2: evidence (E1 Sharpe SE, E2 bootstrap, E5 break-even cost, E8 VaR) ---------
+
+# E1. Sharpe ratio and its standard error, Lo (2002), iid returns (team hand sheet "Evidence checks"):
+# SR_m = mean(r - rf) / sd(r - rf); SR_annual = SR_m * sqrt(12);
+# SE(SR_annual) = sqrt(12) * sqrt((1 + SR_m^2 / 2) / n).
+# Note: the denominator here is sd(r - rf) as in the hand sheet; GA1 sharpe() uses sd(r) (Mukherji).
+sharpe_se_lo <- function(r, rf) {
+  check_num(r, "r", min_len = 2)
+  check_num(rf, "rf")
+  check_same_length(r, rf, "r", "rf")
+  ex   <- r - rf
+  sr_m <- mean(ex) / sd(ex)
+  n    <- length(r)
+  list(sharpe_monthly = sr_m,
+       sharpe_annual  = sr_m * sqrt(12),
+       se_annual      = sqrt(12) * sqrt((1 + sr_m^2 / 2) / n),
+       n              = n)
+}
+
+# E8. Historical Value-at-Risk: the p-th percentile of monthly returns, R quantile type 7
+# (= Excel PERCENTILE.INC). Reported as a return, so a loss is a negative number.
+var_hist <- function(r, p = 0.05) {
+  check_num(r, "r")
+  if (length(p) != 1 || !is.numeric(p) || is.na(p) || p <= 0 || p >= 1) {
+    stop("'p' must be one number strictly between 0 and 1.", call. = FALSE)
+  }
+  unname(quantile(r, probs = p, type = 7))
+}
+
+# E2. Paired circular block bootstrap of the annual Sharpe difference (rule - bench), GA1 sharpe().
+# Each replicate draws ceiling(n / block) random start months; each block takes `block` consecutive
+# months, wrapping from the last month to the first; the series is cut to n months. The SAME months
+# are used for rule, bench and rf. Interval = 2.5% and 97.5% percentiles of the B differences (type 7).
+# The point estimate is the difference on the full, original sample. The caller's random numbers are
+# left as they were (the seed is set only inside this function).
+sharpe_diff_boot <- function(r_rule, r_bench, rf, block = 6, B = 2000, seed = 20261204) {
+  check_num(r_rule, "r_rule", min_len = 2)
+  check_num(r_bench, "r_bench")
+  check_num(rf, "rf")
+  check_same_length(r_rule, r_bench, "r_rule", "r_bench")
+  check_same_length(r_rule, rf, "r_rule", "rf")
+  n <- length(r_rule)
+  if (length(block) != 1 || !is.numeric(block) || block < 1 || block != round(block) || block > n) {
+    stop("'block' must be a whole number between 1 and the number of months.", call. = FALSE)
+  }
+  if (length(B) != 1 || !is.numeric(B) || B < 1 || B != round(B)) {
+    stop("'B' must be a whole number, at least 1.", call. = FALSE)
+  }
+
+  had_seed <- exists(".Random.seed", envir = globalenv(), inherits = FALSE)
+  if (had_seed) old_seed <- get(".Random.seed", envir = globalenv(), inherits = FALSE)
+  on.exit({
+    if (had_seed) assign(".Random.seed", old_seed, envir = globalenv())
+    else if (exists(".Random.seed", envir = globalenv(), inherits = FALSE)) rm(".Random.seed", envir = globalenv())
+  }, add = TRUE)
+  set.seed(seed)
+
+  diff_of <- function(i) {
+    sharpe(r_rule[i], rf[i], annualise = TRUE) - sharpe(r_bench[i], rf[i], annualise = TRUE)
+  }
+  n_blocks <- ceiling(n / block)
+  boot <- vapply(seq_len(B), function(b) {
+    starts <- sample.int(n, n_blocks, replace = TRUE)
+    idx    <- as.vector(outer(0:(block - 1), starts, function(k, s) (s - 1 + k) %% n + 1))[seq_len(n)]
+    diff_of(idx)
+  }, numeric(1))
+
+  ci <- unname(quantile(boot, probs = c(0.025, 0.975), type = 7))
+  list(diff = diff_of(seq_len(n)), lower = ci[1], upper = ci[2], B = B, block = block, seed = seed)
+}
+
+# E5. Break-even cost: the cost per unit of turnover c* at which
+# sharpe(gross - c * turnover) - sharpe(bench) (both annual, GA1 sharpe()) falls to zero.
+# The benchmark pays no cost (it never changes position). Search: steps of `step` from 0 to c_max,
+# then uniroot() inside the first step where the difference turns negative.
+# NA if the rule is not better even at c = 0; Inf if it is still better at c_max.
+break_even_cost <- function(gross, turnover, r_bench, rf, c_max = 0.05, step = 0.0005) {
+  check_num(gross, "gross", min_len = 2)
+  check_num(turnover, "turnover")
+  check_num(r_bench, "r_bench")
+  check_num(rf, "rf")
+  check_same_length(gross, turnover, "gross", "turnover")
+  check_same_length(gross, r_bench, "gross", "r_bench")
+  check_same_length(gross, rf, "gross", "rf")
+  if (any(turnover < 0)) stop("'turnover' must not be negative.", call. = FALSE)
+  if (length(c_max) != 1 || !is.numeric(c_max) || is.na(c_max) || c_max <= 0) {
+    stop("'c_max' must be one positive number.", call. = FALSE)
+  }
+  if (length(step) != 1 || !is.numeric(step) || is.na(step) || step <= 0 || step > c_max) {
+    stop("'step' must be one positive number no larger than 'c_max'.", call. = FALSE)
+  }
+
+  bench_sr <- sharpe(r_bench, rf, annualise = TRUE)
+  gap <- function(c) sharpe(gross - c * turnover, rf, annualise = TRUE) - bench_sr
+  if (gap(0) <= 0) return(NA_real_)
+
+  grid <- unique(c(seq(0, c_max, by = step), c_max))
+  vals <- vapply(grid, gap, numeric(1))
+  j <- which(vals <= 0)[1]
+  if (is.na(j)) return(Inf)
+  if (vals[j] == 0) return(grid[j])
+  uniroot(gap, lower = grid[j - 1], upper = grid[j], tol = 1e-14)$root
+}
