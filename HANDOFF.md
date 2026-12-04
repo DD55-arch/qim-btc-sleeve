@@ -94,3 +94,8 @@ Untested / next: verdict text is for the team (no AI); Rule Lab page still a pla
 Changed: R/api.R (+ /api/rule_lab, reads evidence files only); www/rule_lab.html + rule_lab.js (formatting only); R/evidence_series.R + evidence/wealth_series.csv (growth of $1 for the chart: re-reads the test months once more for DISPLAY ONLY with the frozen settings; checked equal to frozen E1/E3 CAGRs to 1e-10; no result changed); tests/testthat/test_rule_lab.R (endpoint = evidence files, series = frozen CAGRs; written first: 8 failed); RESULT_CARD.md (placeholder skeleton: assignment template not in the repo); AI_USE.md, REUSE_CHANGES.md, CONTRIBUTIONS.md (GA2 drafts)
 Tests: 375 expectations passed, 0 failed. Browser: tables, 0.5% toggle, chart, trial counter (27), verdict placeholder; no console errors
 Untested / next: team writes RESULT_CARD.md (replace headings with the assignment template, keep "## Verdict"), fills AI_USE dates/names and CONTRIBUTIONS; index.html link still says "work in progress"
+
+## 2026-12-04 09:15  Claude Code, Opus 5.5  (student: Daniyar Abdukarimov)
+Changed: RESULT_CARD.md (team text, word for word); DECISIONS.md (second reading of test months for the chart); AI_USE.md ("[team: date]" -> "3-4 Dec 2026"); www/index.html (link text "Rule Lab (GA2)")
+Tests: 375 expectations passed, 0 failed (README command). Rscript run.R checked OFFLINE (dead proxy, so no new raw files): app up from saved 22 Oct data with the Offline message; /, /rule_lab.html, /api/rule_lab, /api/meta all 200; verdict shown on the page; data/raw unchanged
+Untested / next: run.R online would add new dated raw files (append-only) that then become the newest files; CONTRIBUTIONS.md GA2 lines to be filled and signed by the team

@@ -102,3 +102,8 @@ E7 (multiple testing): the Week 11 slides are not available to us, so the formul
 the paper, not the slides: expected maximum Sharpe of N noise rules, Bailey & Lopez de Prado (2014),
 E[max SR] = SE * ((1 - g) * qnorm(1 - 1/N) + g * qnorm(1 - 1/(N * e))), g = 0.5772157 (Euler-Mascheroni).
 Known value: N = 100, SE = 1 gives about 2.53. Team, 4 Dec 2026.
+
+Test months were read a second time on 4 Dec 2026
+(R/evidence_series.R) only to draw the chart, frozen settings, all CAGRs
+equal to the first opening to 1e-10. Team decision: keep the chart and
+report this.

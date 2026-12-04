@@ -1,25 +1,11 @@
-# Result Card — Volatility-targeted 60/40 + 5% BTC
+## Rule
+Volatility targeting (10%) on 60/40 + 5% BTC, Oct 2015 – Sep 2026, monthly.
 
-<!-- PLACEHOLDER SKELETON. The assignment's Result Card template is not in this repository:
-     replace these headings with the template's headings and fill every section (team, no AI).
-     Keep one heading named exactly "## Verdict": the Rule Lab page shows the text under it, as written. -->
-
-## Question
-<!-- team -->
-
-## Rule and benchmark
-<!-- team: see RULE_CARD.md R3-R6 -->
-
-## Data and periods
-<!-- team: train / validation / test windows, test opening date (DECISIONS.md) -->
-
-## Evidence
-<!-- team: E1-E8 from evidence/ (train, validation) and evidence/test_* (test) -->
+## Result
+Test, Jan 2023 – Sep 2026: the rule earned 14.39% a year against 16.66% for the benchmark; maximum drawdown -4.38% against -5.67%; net of costs of 0.1% per unit of turnover the Sharpe difference is -0.066; break-even cost: NA (the rule is behind even at zero cost).
 
 ## Verdict
+The difference in Sharpe (-0.066, interval [-0.180, 0.060]) is not distinguishable from zero. The rule mainly changes risk. Survives start dates: yes – at all three start dates in E4 (-0.063, -0.131, -0.166) the Sharpe difference stays negative, so the conclusion that the rule lags does not change. Neighbours: plateau – the 12-month window is not an isolated lucky peak: in train it is close to the 6-month window (-0.108 vs -0.142), and in validation close to the 24-month window (-0.109 vs -0.078) and even behind the 6-month window (+0.117). By our R8 we drop the rule.
 
 ## Limits
-<!-- team -->
-
-## What we would do next
-<!-- team -->
+27 configurations were tried (24 train/validation + 3 test). The test period was opened once for the evidence; the test months were read a second time only to draw the wealth chart, with the frozen settings, and no number changed (checked to 1e-10). The result may fail because the test window is short (45 months), the 24-month neighbour sat in cash for its entire first year, and the sample covers only a single Bitcoin cycle.
