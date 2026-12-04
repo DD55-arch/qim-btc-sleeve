@@ -107,3 +107,6 @@ Test months were read a second time on 4 Dec 2026
 (R/evidence_series.R) only to draw the chart, frozen settings, all CAGRs
 equal to the first opening to 1e-10. Team decision: keep the chart and
 report this.
+
+After freeze-ga2 we added one canary test (same-month
+position) found by review; no change to core.R, parameters or evidence.
