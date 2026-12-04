@@ -36,3 +36,5 @@ of deciding them.
 | 4 Dec 2026 | Claude Code | Rule Lab page and endpoint, growth-of-$1 file for the chart, documents (RESULT_CARD skeleton, this table, REUSE_CHANGES) | www/rule_lab.*, R/api.R, R/evidence_series.R, *.md | [team: what you changed] |
 
 [team: add the name of the student who ran each turn, and any text you edited by hand.]
+
+Report template and defense prep sheet drafted by Claude (chat), 4 Dec 2026; the team wrote the report and studied the prep sheet.
