@@ -16,13 +16,13 @@ and how sure are we?
   (60/40 of the remaining 95%, as weights_60_40 in GA1), rebalanced monthly.
 
 ## R3 Signal (formula at close of month t)
-TODO — written by the team, no AI.
+At the close of month t we should compute sample Standard deviation of returns through time (from month t-11 to month t) of our portfolio 57/38/5, scaled by square root of time (12). Then also find  the w = share of money in the portfolio 57/38/5 at the t+1 by finding minimum of (1, target (10%)/ SD of returns scaled by square root of time). The rest of the money (1-w) is held in cash (SHV).
 
 ## R4 Position held in month t+1
-TODO — written by the team, no AI.
+If w from R3  of t+1 is less than 1, then we sell the (1-w) of 57/38/5 of portfolio and buy the (1-w) of SHV, if w=1 then we hold 57/38/5 and hold 0% in SHV.
 
 ## R5 Timing (information -> decision -> return)
-TODO — written by the team, no AI.
+We take the adjusted close price  at the end of month t always, get a return after at month t+1. The return of month t+1 is never used in the signal, which will be look-ahead bias,  costs are charged in month t+1, when the position changes
 
 ## R6 Benchmark and why
 60/40 + 5% BTC (57/38/5), always 100% invested, rebalanced monthly,
