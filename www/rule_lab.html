@@ -5,76 +5,77 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rule Lab</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    .verdict-text { white-space: pre-wrap; margin: 0; }
+    .verdict-empty { color: var(--muted); font-style: italic; }
+    .sample-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+    .sample-grid .card { margin-bottom: 0; }
+    .sample-grid td:first-child { white-space: normal; }
+    .cell-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  </style>
 </head>
 <body>
-  <!-- GA2 placeholder: layout only. No numbers and no JavaScript yet.
-       All values will come from the R API (R/core.R); this page will only display them. -->
+  <!-- GA2 Rule Lab. Every number comes from /api/rule_lab, which reads the evidence/ files as they are.
+       rule_lab.js only formats (no calculations). -->
+  <div id="error-banner" class="banner banner-error" hidden></div>
 
   <header class="page-header">
     <div class="wrap">
       <h1>Rule Lab</h1>
-      <p class="question">Volatility-targeted 60/40 + 5% BTC versus the same portfolio always fully invested (see RULE_CARD.md).</p>
+      <p class="question">Volatility-targeted 60/40 + 5% BTC (SD of the last 12 months, target 10% a year, no leverage) versus the same portfolio always fully invested.</p>
       <p class="disclaimer">Historical simulation, not a forecast, not investment advice.</p>
-      <p class="hint"><a href="index.html">&larr; Back to Bitcoin Sleeve Lab</a></p>
+      <p class="hint"><a href="index.html">&larr; Back to Bitcoin Sleeve Lab</a> · Rules: RULE_CARD.md · Decisions: DECISIONS.md</p>
     </div>
   </header>
 
   <main class="wrap">
-    <!-- Inputs -->
     <section class="card controls" aria-label="Inputs">
       <div class="control">
-        <span class="label">Costs</span>
+        <span class="label">Costs per unit of turnover</span>
         <div class="toggle" role="radiogroup" aria-label="Costs">
-          <label><input type="radio" name="cost" value="0" checked disabled> Gross (0%)</label>
-          <label><input type="radio" name="cost" value="0.001" disabled> 0.1%</label>
-          <label><input type="radio" name="cost" value="0.005" disabled> 0.5%</label>
+          <label><input type="radio" name="cost" value="gross"> Gross (0%)</label>
+          <label><input type="radio" name="cost" value="c01" checked> 0.1% (main)</label>
+          <label><input type="radio" name="cost" value="c05"> 0.5%</label>
         </div>
-        <p class="hint">Per unit of turnover. Not active yet.</p>
+        <p class="hint">Changes the rule rows and the rule line. The benchmark never trades, so it pays no cost.</p>
       </div>
       <div class="control">
-        <span class="label">Trials run so far</span>
+        <span class="label">Trials logged (trials.csv)</span>
         <p id="trial-counter" class="kpi-value">–</p>
-        <p class="hint">Rows in trials.csv.</p>
+        <p id="trial-detail" class="hint"></p>
+      </div>
+      <div class="control">
+        <span class="label">Test period</span>
+        <p id="test-opened" class="hint">–</p>
       </div>
     </section>
 
-    <!-- Verdict -->
     <section class="card headline" aria-live="polite">
       <h2>Verdict</h2>
-      <p id="verdict-text" class="headline-sentence">Not available yet: the test period has not been opened.</p>
-      <p class="hint">Decided by the drop rule R8 in RULE_CARD.md: Sharpe difference (rule minus benchmark) with its interval.</p>
+      <p id="verdict-text" class="verdict-text verdict-empty">Loading…</p>
+      <p class="hint">Written by the team in RESULT_CARD.md (section "Verdict"), shown here as written.</p>
     </section>
 
-    <!-- Headline table -->
-    <section class="card">
-      <h2>Rule vs benchmark</h2>
-      <div class="table-scroll">
-        <table id="table-rule-headline">
-          <thead>
-            <tr><th>Metric</th><th>Rule (vol-targeted)</th><th>Benchmark (always 100%)</th><th>Difference</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Sharpe (annualised)</td><td>–</td><td>–</td><td>–</td></tr>
-            <tr><td>CAGR</td><td>–</td><td>–</td><td>–</td></tr>
-            <tr><td>Annualised volatility</td><td>–</td><td>–</td><td>–</td></tr>
-            <tr><td>Maximum drawdown</td><td>–</td><td>–</td><td>–</td></tr>
-            <tr><td>Number of switches</td><td>–</td><td>–</td><td>–</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="hint">Window: –. Sample: –.</p>
+    <section class="sample-grid" aria-label="Rule versus benchmark">
+      <div class="card"><h2 id="title-train">Train</h2><div class="table-scroll"><table id="table-train"></table></div></div>
+      <div class="card"><h2 id="title-validation">Validation</h2><div class="table-scroll"><table id="table-validation"></table></div></div>
+      <div class="card"><h2 id="title-test">Test</h2><div class="table-scroll"><table id="table-test"></table></div></div>
     </section>
+    <p class="hint">Sharpe = mean(r − rf) / sd(r) × √12 (GA1, Mukherji 2022), ± Lo (2002) standard error. Interval: paired circular block bootstrap (block 6, 2000 draws). Switches: months where the position moved by more than 5 percentage points. "–" = not computed for this cost in the evidence files.</p>
 
-    <!-- Chart -->
     <section class="card">
-      <h2>Chart</h2>
-      <div class="chart-box chart-box-wide"><canvas id="chart-rule"></canvas></div>
-      <p class="hint">Placeholder: the chart will be chosen and drawn once the rule is built.</p>
+      <h2>Growth of $1, Oct 2015 – Sep 2026</h2>
+      <div class="chart-box chart-box-wide"><canvas id="chart-wealth"></canvas></div>
+      <p class="hint">Train Oct 2015 – Dec 2020, validation Jan 2021 – Dec 2022, test Jan 2023 – Sep 2026 (opened once). Source: evidence/wealth_series.csv.</p>
     </section>
   </main>
 
   <footer class="wrap page-footer">
+    <p>Source of every number: evidence/ files (R/evidence.R, R/evidence_test.R, R/evidence_series.R) and trials.csv. Data: Yahoo Finance adjusted close, USD, monthly.</p>
     <p class="disclaimer">Historical simulation, not a forecast, not investment advice.</p>
   </footer>
+
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="rule_lab.js"></script>
 </body>
 </html>

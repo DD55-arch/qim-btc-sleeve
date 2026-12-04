@@ -349,6 +349,67 @@ function(res) {
   ))
 }
 
+# ---- GA2 Rule Lab: numbers are read from evidence/ files as they are (no calculation) -------------
+
+EV_DIR <- file.path(QIM_ROOT, "evidence")
+ev_csv <- function(f) read.csv(file.path(EV_DIR, f), stringsAsFactors = FALSE, check.names = FALSE)
+RULE_COLS <- c("cagr", "vol", "sharpe", "sharpe_se", "mdd", "avg_position", "turnover_per_year",
+               "sw_2pp", "sw_5pp", "sw_10pp")
+
+# Text under "## Verdict" in RESULT_CARD.md (up to the next "## " heading), as the team wrote it.
+# One-line HTML comments (template notes) are left out.
+verdict_text <- function() {
+  path <- file.path(QIM_ROOT, "RESULT_CARD.md")
+  if (!file.exists(path)) return("")
+  card  <- readLines(path, warn = FALSE, encoding = "UTF-8")
+  start <- grep("^## Verdict", card)
+  if (length(start) != 1) return("")
+  nxt  <- grep("^## ", card); nxt <- nxt[nxt > start]
+  body <- card[(start + 1):(if (length(nxt)) nxt[1] - 1 else length(card))]
+  trimws(paste(body[!grepl("^<!--.*-->$", trimws(body))], collapse = "\n"))
+}
+
+#* Rule Lab: E1 (train / validation / test) by cost, Sharpe differences, trial counter, wealth series, verdict
+#* @get /api/rule_lab
+#* @serializer unboxedJSON list(digits = NA, na = "null")
+function(res) {
+  e1 <- rbind(ev_csv("E1_performance.csv"), ev_csv("test_E1_performance.csv"))
+  e2 <- rbind(ev_csv("E2_sharpe_diff_bootstrap.csv"), ev_csv("test_E2_sharpe_diff_bootstrap.csv"))
+  e3 <- rbind(ev_csv("E3_costs.csv"), ev_csv("test_E3_costs.csv"))
+  tr <- read.csv(file.path(QIM_ROOT, "trials.csv"), stringsAsFactors = FALSE)
+  w  <- ev_csv("wealth_series.csv")
+  meta_test <- jsonlite::fromJSON(file.path(EV_DIR, "evidence_test.json"))$meta
+
+  pick <- function(row, cols) setNames(lapply(cols, function(k) row[[k]]), cols)
+  samples <- lapply(c("train", "validation", "test"), function(s) {
+    f1 <- e1[e1$sample == s, ]
+    gross <- f1[grepl("gross", f1$series), ]
+    net   <- f1[grepl("net 0.1%", f1$series, fixed = TRUE), ]
+    bench <- f1[f1$series == "Benchmark 57/38/5", ]
+    d  <- function(cst) { x <- e2[e2$sample == s & e2$cost == cst, ]; list(diff = x$diff, lower = x$lower_2.5, upper = x$upper_97.5) }
+    r5 <- e3[e3$sample == s & e3$cost == 0.005, ]
+    c05_rule <- c(list(cagr = r5$cagr_rule, vol = NA, sharpe = r5$sharpe_rule, sharpe_se = NA, mdd = r5$mdd_rule),   # NA -> null: not in E3
+                  pick(net, c("avg_position", "turnover_per_year", "sw_2pp", "sw_5pp", "sw_10pp")))
+    list(sample = s, window_start = f1$window_start[1], window_end = f1$window_end[1], n = f1$n[1],
+         benchmark = pick(bench, RULE_COLS),
+         costs = list(gross = list(rule = pick(gross, RULE_COLS), diff = d(0)),
+                      c01   = list(rule = pick(net, RULE_COLS), diff = d(0.001)),
+                      c05   = list(rule = c05_rule, diff = list(diff = r5$sharpe_diff, lower = NA, upper = NA))))
+  })
+  verdict <- verdict_text()
+  list(
+    samples = samples,
+    cost_labels = list(gross = "Gross (0%)", c01 = "Net 0.1% (main)", c05 = "Net 0.5%"),
+    trials = list(total = nrow(tr), train = sum(tr$sample == "train"),
+                  validation = sum(tr$sample == "validation"), test = sum(tr$sample == "test")),
+    wealth = list(date = w$date, sample = w$sample, benchmark = w$benchmark, gross = w$rule_gross,
+                  c01 = w[["rule_net_0.001"]], c05 = w[["rule_net_0.005"]]),
+    verdict = list(text = verdict, written = nchar(verdict) > 0, source = "RESULT_CARD.md, section Verdict"),
+    test_opened_at = meta_test$opened_at,
+    note = "Historical simulation, not a forecast, not investment advice."
+  )
+}
+
 #* Front end
 #* @get /
 #* @serializer html

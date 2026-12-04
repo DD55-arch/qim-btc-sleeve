@@ -20,3 +20,19 @@ never changed a test's expected value to make it pass, and proposed methodologic
 of deciding them.
 
 [team: add the name of the student who ran each turn, and any code you edited by hand.]
+
+## GA2 — The Rule Desk (draft for the team to check and complete)
+
+| Date | Tool | Task | Where | What the team kept or changed |
+|---|---|---|---|---|
+| [team: date] | Claude (chat) | Explained the options for the decisions: rule type, what the rule reduces, volatility forecast, target, cash, costs, train / validation / test split | DECISIONS.md (GA2 section) | The team chose every decision (volatility targeting, whole portfolio, SD-12 vs EWMA, 10% target, SHV as cash, split); Claude only explained the options |
+| [team: date] | Team (no AI); reviewed by Claude | R3–R5 of the Rule Card (signal, position, timing) | RULE_CARD.md R3–R5 | Written by the team. Claude checked them for look-ahead; Claude Code only fixed two typos ("than" → "then", "chrged" → "charged") |
+| 4 Dec 2026 | Team, Excel (no AI) | Toy hand calculation (SD and EWMA) and evidence checks (Sharpe SE, worst month, 5% VaR) | tests/hand calc/Hand calculation.xlsx | Made by the team; Claude Code only read the file and used its values as test answers |
+| 4 Dec 2026 | Claude Code (Claude Opus 5.5) | Git: repository, tag `ga1`, branch `ga2`, author name fix | GitHub DD55-arch/qim-btc-sleeve | Team set the author identity and the commit messages |
+| 4 Dec 2026 | Claude Code | Rule and evidence functions with tests, written test-first after the team's hand values | R/core.R, tests/testthat/test_rule.R, test_evidence.R | Team gave every hand value and decided: position before the first signal = 0; EWMA with mean 0 and start = mean of squares; one Sharpe = GA1 sharpe() |
+| [team: date] | Claude | Proposed the drop rule R8 | RULE_CARD.md R8 | Accepted by the team |
+| 4 Dec 2026 | Claude Code | E7 formula: expected best Sharpe of N noise rules | R/core.R `expected_max_sharpe` | From Bailey & López de Prado (2014), because the Week 11 slides were not available; team decision in DECISIONS.md |
+| 4 Dec 2026 | Claude Code | Evidence script on train + validation; test period opened once after tag `freeze-ga2` | R/evidence.R, R/evidence_test.R, evidence/, trials.csv | Team confirmed the choices before the test (0.1% main cost, N includes cost variants, noise bar vs Sharpe 0, E5 = SD windows, E4 not in trials.csv). R8 applied mechanically; verdict text written by the team only |
+| 4 Dec 2026 | Claude Code | Rule Lab page and endpoint, growth-of-$1 file for the chart, documents (RESULT_CARD skeleton, this table, REUSE_CHANGES) | www/rule_lab.*, R/api.R, R/evidence_series.R, *.md | [team: what you changed] |
+
+[team: add the name of the student who ran each turn, and any text you edited by hand.]
