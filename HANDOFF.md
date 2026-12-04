@@ -59,3 +59,8 @@ Untested / next: GA2 work goes on branch ga2; main and tag ga1 stay as the GA1 r
 Changed: trials.csv (header only); REUSE_CHANGES.md (GA1 core.R functions reused unchanged; Changes empty); www/rule_lab.html (layout-only placeholder, no JS, no numbers); www/index.html (link to Rule Lab). Data check from data/raw (scratch DB, no download): SPY/BOND/BTC/SHV common panel 2014-09-30 to 2026-09-30, 144 monthly returns (train 75, validation 24, test 45)
 Tests: 104 expectations passed, 0 failed
 Untested / next: rule logic (signal, position, strategy returns) not written, waits for the team's hand-calculated toy example; Rule Lab page not wired to the API; DECISIONS.md says ~70 train returns, data gives 75
+
+## 2026-12-04 07:00  Claude Code, Opus 5.5  (student: Daniyar Abdukarimov)
+Changed: R/core.R (new, GA1 functions untouched: vol_forecast_sd, target_weight, rule_returns); tests/testthat/test_rule.R (new: toy hand values from "tests/hand calc/Hand calculation.xlsx", look-ahead canary, costs, drawdown -0.5, 0 <= w <= 1). Written test-first: 8 of 9 rule tests failed before the code (functions missing), drawdown test passed (GA1 max_drawdown)
+Tests: 139 expectations passed, 0 failed (all files; test_rule.R 35)
+Untested / next: vol_forecast_ewma not written (no hand value yet; mean and starting value to be decided by the team); rule not wired to real data, API or Rule Lab; months before the first signal are held at w0 = 0 (all SHV): whether they count in train results is a team decision; nothing committed

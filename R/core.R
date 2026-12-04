@@ -323,3 +323,69 @@ sweep_btc <- function(R, rf, grid = seq(0, 0.10, 0.01), rebalance = c("monthly",
   rownames(out) <- NULL
   out
 }
+
+# ---- GA2: volatility-targeting rule (RULE_CARD.md R3-R5) ----------------------------
+# Timing: the signal w_t uses returns up to and including month t only (no look-ahead).
+# The position held in month t+1 is w_t; its return is earned in month t+1.
+
+# Volatility forecast at the end of each month t: sd(r_{t-window+1} .. r_t) * sqrt(12).
+# Sample SD (n - 1), as vol_annual. NA for the first window - 1 months (not enough history).
+vol_forecast_sd <- function(r, window = 12) {
+  check_num(r, "r")
+  if (length(window) != 1 || !is.numeric(window) || window < 2 || window != round(window)) {
+    stop("'window' must be a whole number of months, at least 2.", call. = FALSE)
+  }
+  n   <- length(r)
+  out <- rep(NA_real_, n)
+  if (n >= window) {
+    for (t in window:n) out[t] <- sd(r[(t - window + 1):t]) * sqrt(12)
+  }
+  out
+}
+
+# Share of money in the risky portfolio: w = min(cap, target / sigma_hat). NA stays NA (no signal yet).
+# sigma_hat = 0 gives target / 0 = Inf, so w = cap.
+target_weight <- function(sigma_hat, target = 0.10, cap = 1) {
+  if (!is.numeric(sigma_hat)) stop("'sigma_hat' must be numeric.", call. = FALSE)
+  ok <- sigma_hat[!is.na(sigma_hat)]
+  if (any(ok < 0)) stop("'sigma_hat' must not be negative.", call. = FALSE)
+  if (length(target) != 1 || !is.numeric(target) || is.na(target) || target <= 0) {
+    stop("'target' must be one positive number.", call. = FALSE)
+  }
+  if (length(cap) != 1 || !is.numeric(cap) || is.na(cap) || cap <= 0 || cap > 1) {
+    stop("'cap' must be one number in (0, 1] (no leverage).", call. = FALSE)
+  }
+  pmin(cap, target / sigma_hat)
+}
+
+# Rule returns month by month (RULE_CARD.md R4-R5).
+# w[t] is the signal at the end of month t; leading NA = no signal yet.
+# Position held in month t: h_t = w[t-1]; before the first signal (and in month 1) h = w0.
+# gross_t    = h_t * port_r_t + (1 - h_t) * rf_r_t       (rest of the money in SHV)
+# turnover_t = |h_t - h_{t-1}|, with h_0 = w0             (charged in the month the position changes)
+# net_t      = gross_t - cost * turnover_t
+rule_returns <- function(port_r, rf_r, w, cost = 0, w0 = 0) {
+  check_num(port_r, "port_r")
+  check_num(rf_r, "rf_r")
+  check_same_length(port_r, rf_r, "port_r", "rf_r")
+  if (!is.numeric(w) && !all(is.na(w))) stop("'w' must be numeric.", call. = FALSE)
+  check_same_length(port_r, w, "port_r", "w")
+  first <- which(!is.na(w))[1]
+  if (!is.na(first) && any(is.na(w[first:length(w)]))) {
+    stop("'w' may have NA only before the first signal.", call. = FALSE)
+  }
+  if (any(w[!is.na(w)] < 0 | w[!is.na(w)] > 1)) stop("'w' must be between 0 and 1.", call. = FALSE)
+  if (length(cost) != 1 || !is.numeric(cost) || is.na(cost) || cost < 0) {
+    stop("'cost' must be one number >= 0.", call. = FALSE)
+  }
+  if (length(w0) != 1 || !is.numeric(w0) || is.na(w0) || w0 < 0 || w0 > 1) {
+    stop("'w0' must be one number between 0 and 1.", call. = FALSE)
+  }
+
+  signal   <- ifelse(is.na(w), w0, w)
+  position <- c(w0, signal[-length(signal)])          # h_t = w_{t-1}
+  turnover <- abs(position - c(w0, position[-length(position)]))
+  gross    <- position * port_r + (1 - position) * rf_r
+  data.frame(position = position, gross = gross, turnover = turnover,
+             cost = cost * turnover, net = gross - cost * turnover)
+}
