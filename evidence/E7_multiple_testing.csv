@@ -1,0 +1,3 @@
+"sample","trials_N","best_sharpe","best_config","median_sharpe","se_used","expected_best_noise_sharpe"
+"train",12,1.34852301834968,"EWMA-w12-c0.0000",1.30819858574377,0.452184531353816,0.752801965012722
+"validation",12,0.046262055116077,"SD-w6-c0.0000",-0.162004626600177,0.707608579066559,1.17803483278458

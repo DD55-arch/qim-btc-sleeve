@@ -1,0 +1,3 @@
+"method","param","months_judged","window_start","window_end","rmse","chosen"
+"SD","window=12",24,"2021-01","2022-12",0.0818635314992276,TRUE
+"EWMA","lambda=0.90;start window=12",24,"2021-01","2022-12",0.0826188664557523,FALSE

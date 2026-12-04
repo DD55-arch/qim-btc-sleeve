@@ -79,3 +79,8 @@ Untested / next: sharpe_se_lo divides by sd(r - rf) (hand sheet) while GA1 sharp
 Changed: R/core.R sharpe_se_lo now uses GA1 sharpe(), mean(r - rf)/sd(r) (team decision); tests/testthat/test_evidence.R (new test with a month-to-month rf: failed 3 before the change); DECISIONS.md (one line on the Sharpe definition)
 Tests: 179 expectations passed, 0 failed; hand values unchanged (rf constant in the toy)
 Untested / next: E3 is named in DECISIONS.md but has no function yet; rule not wired to real data, API or Rule Lab
+
+## 2026-12-04 11:00  Claude Code, Opus 5.5  (student: Daniyar Abdukarimov)
+Changed: DECISIONS.md (A1-A4 lines); R/core.R (new: forecast_rmse, position_stats, expected_max_sharpe; tests first, 3 failed before); tests (test_rule.R g-h, test_evidence.R E7); R/evidence.R (new, Rscript R/evidence.R; prices read only to 2022-12-31; temp DB from newest raw files); evidence/*.csv + evidence.json; trials.csv (+24 rows, append-only, no duplicates on re-run)
+Tests: 191 expectations passed, 0 failed. Evidence: SD-12 chosen (val RMSE 0.0819 vs EWMA 0.0826); rule below benchmark in train and validation, E2 intervals contain 0, break-even NA
+Untested / next: TEST PERIOD NOT OPENED (team decision, date to DECISIONS.md). Team to confirm: E1/E4/E5/E7/E8 at cost 0.1%; E7 N counts cost variants; E7 noise bar vs Sharpe 0, not vs benchmark; window-24 neighbour is all cash Oct 2015-Sep 2016

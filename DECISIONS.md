@@ -86,3 +86,19 @@ Daniyar, data problem pointed out by Claude, decision by the team.
 
 Sharpe = mean(r - rf)/sd(r), as in GA1 (Mukherji 2022), used in E1, E2,
 E3 and E5. Decided by the team on 4 Dec 2026.
+
+Sharpe = mean(r - rf)/sd(r), as in GA1, used in E1-E8. Team, 4 Dec 2026.
+
+Realistic cost 0.1% per unit of turnover: Schwab assumes
+0.15% per round trip for an active ETF investor (~0.075% per side); we round up
+because BTC spreads are wider. Source: https://www.schwab.com/learn/story/etfs-how-much-do-they-really-cost
+
+Data: Oct 2014 - Sep 2026, 144 monthly returns, no new
+download. Train 75 returns, validation 24, test 45. The first 12 months are
+warm-up; rule and benchmark are both evaluated from Oct 2015.
+Position before the first signal = 0 (as in the toy).
+
+E7 (multiple testing): the Week 11 slides are not available to us, so the formula is taken from
+the paper, not the slides: expected maximum Sharpe of N noise rules, Bailey & Lopez de Prado (2014),
+E[max SR] = SE * ((1 - g) * qnorm(1 - 1/N) + g * qnorm(1 - 1/(N * e))), g = 0.5772157 (Euler-Mascheroni).
+Known value: N = 100, SE = 1 gives about 2.53. Team, 4 Dec 2026.

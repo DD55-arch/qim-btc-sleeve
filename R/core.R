@@ -517,3 +517,43 @@ break_even_cost <- function(gross, turnover, r_bench, rf, c_max = 0.05, step = 0
   if (vals[j] == 0) return(grid[j])
   uniroot(gap, lower = grid[j - 1], upper = grid[j], tol = 1e-14)$root
 }
+
+# R7. Forecast accuracy: RMSE of the forecast made at the end of month t against the size of the
+# next month's return, annualised: e_t = sigma_hat_t - |r_{t+1}| * sqrt(12).
+# target_months = the months t+1 being judged (each needs a forecast at t = month - 1, not NA).
+forecast_rmse <- function(sigma_hat, r, target_months) {
+  check_num(r, "r")
+  check_same_length(sigma_hat, r, "sigma_hat", "r")
+  if (!is.numeric(target_months) || length(target_months) < 1 || any(target_months != round(target_months)) ||
+      any(target_months < 2) || any(target_months > length(r))) {
+    stop("'target_months' must be month numbers from 2 to length(r).", call. = FALSE)
+  }
+  f <- sigma_hat[target_months - 1]
+  if (any(is.na(f))) stop("A judged month has no forecast before it (NA): choose later months.", call. = FALSE)
+  e <- f - abs(r[target_months]) * sqrt(12)
+  sqrt(mean(e^2))
+}
+
+# Position statistics: time in market = mean(position); turnover per year = sum(turnover) * 12 / n;
+# switches = number of months whose turnover is strictly above each threshold.
+position_stats <- function(position, turnover, thresholds = c(0.02, 0.05, 0.10)) {
+  check_num(position, "position")
+  check_num(turnover, "turnover")
+  check_same_length(position, turnover, "position", "turnover")
+  check_num(thresholds, "thresholds")
+  sw <- vapply(thresholds, function(h) sum(turnover > h), numeric(1))
+  names(sw) <- paste0("sw_", round(thresholds * 100), "pp")
+  list(avg_position      = mean(position),
+       turnover_per_year = sum(turnover) * 12 / length(turnover),
+       switches          = sw)
+}
+
+# E7. Expected best annual Sharpe among N rules with no skill (pure noise), Bailey & Lopez de Prado (2014):
+# E[max SR] = SE * ((1 - g) * qnorm(1 - 1/N) + g * qnorm(1 - 1/(N * e))), g = Euler-Mascheroni constant.
+# From the paper, not the course slides (DECISIONS.md).
+expected_max_sharpe <- function(N, se = 1) {
+  if (length(N) != 1 || !is.numeric(N) || is.na(N) || N < 2) stop("'N' must be one number, at least 2.", call. = FALSE)
+  check_num(se, "se")
+  g <- 0.5772157
+  se * ((1 - g) * qnorm(1 - 1 / N) + g * qnorm(1 - 1 / (N * exp(1))))
+}

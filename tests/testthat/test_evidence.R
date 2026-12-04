@@ -103,3 +103,14 @@ test_that("Break-even cost: NA when the rule is worse even at c = 0", {
   worse  <- bt_bench - 0.003                                  # SYNTHETIC: lower mean, same SD
   expect_true(is.na(break_even_cost(worse, be_tau, bt_bench, bt_rf)))
 })
+
+# ---- E7: expected best Sharpe of N noise rules (Bailey & Lopez de Prado 2014) --------
+test_that("expected_max_sharpe: N = 100, SE = 1 gives about 2.53", {
+  # (1 - 0.5772157) * qnorm(0.99) + 0.5772157 * qnorm(1 - 1 / (100 e))
+  # = 0.4227843 * 2.326348 + 0.5772157 * 2.680210 = 0.98354 + 1.54706 = 2.5306
+  expect_equal(expected_max_sharpe(100, se = 1), 2.53, tolerance = 0.01 / 2.53)
+  expect_lt(abs(expected_max_sharpe(100, se = 1) - 2.53), 0.01)
+  expect_equal(expected_max_sharpe(100, se = 0.5), 0.5 * expected_max_sharpe(100, se = 1), tolerance = 1e-12)
+  expect_gt(expected_max_sharpe(1000), expected_max_sharpe(100))   # more trials -> higher best-by-luck
+  expect_error(expected_max_sharpe(1))                             # needs at least 2 trials
+})

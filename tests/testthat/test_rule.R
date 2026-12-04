@@ -153,3 +153,27 @@ test_that("Canary EWMA: changing returns after month k does not change sigma_hat
   r3[k + 1] <- r[k + 1] + 0.30                               # SYNTHETIC: only month k+1 changes
   expect_equal(vol_forecast_ewma(r3, lambda = 0.90, window = 12)[k], s[k], tolerance = tol)
 })
+
+# ---- g) Forecast accuracy (R7): RMSE of sigma_hat(t) vs |r(t+1)| x sqrt(12) ------------
+test_that("forecast_rmse: known answer on 3 forecasts", {
+  # SYNTHETIC. Forecasts made at end of months 1..3, judged on months 2..4:
+  # e = 0.10 - 0.02*sqrt(12) =  0.0307180;  0.05 - 0.03*sqrt(12) = -0.0539230;  0.12 - 0.01*sqrt(12) = 0.0853590
+  # RMSE = sqrt((0.0307180^2 + 0.0539230^2 + 0.0853590^2) / 3) = sqrt(0.0037125) = 0.0609301
+  r     <- c(0.01, -0.02, 0.03, -0.01)
+  sigma <- c(0.10, 0.05, 0.12, 0.20)
+  expect_equal(forecast_rmse(sigma, r, target_months = 2:4), 0.060930137090783751, tolerance = tol)
+  expect_equal(forecast_rmse(sigma, r, target_months = 2:4), 0.0609301, tolerance = 1e-6)
+  expect_error(forecast_rmse(sigma, r, target_months = 1:4))       # month 1 has no forecast before it
+  expect_error(forecast_rmse(c(NA, sigma[-1]), r, target_months = 2:4))   # NA forecast is not dropped silently
+})
+
+# ---- h) Position statistics: time in market, turnover per year, switches ---------------
+test_that("position_stats: known answer", {
+  # SYNTHETIC: positions 0, 0.04, 0.11, 0.41, 0.41, 0.42 (6 months)
+  pos <- c(0, 0.04, 0.11, 0.41, 0.41, 0.42)
+  tau <- c(0, 0.04, 0.07, 0.30, 0, 0.01)
+  ps  <- position_stats(pos, tau, thresholds = c(0.02, 0.05, 0.10))
+  expect_equal(ps$avg_position, 1.39 / 6, tolerance = tol)         # time in market
+  expect_equal(ps$turnover_per_year, 0.42 * 12 / 6, tolerance = tol)   # = 0.84
+  expect_equal(ps$switches, c(sw_2pp = 3, sw_5pp = 2, sw_10pp = 1))   # strictly more than the threshold
+})
