@@ -99,3 +99,8 @@ Untested / next: team writes RESULT_CARD.md (replace headings with the assignmen
 Changed: RESULT_CARD.md (team text, word for word); DECISIONS.md (second reading of test months for the chart); AI_USE.md ("[team: date]" -> "3-4 Dec 2026"); www/index.html (link text "Rule Lab (GA2)")
 Tests: 375 expectations passed, 0 failed (README command). Rscript run.R checked OFFLINE (dead proxy, so no new raw files): app up from saved 22 Oct data with the Offline message; /, /rule_lab.html, /api/rule_lab, /api/meta all 200; verdict shown on the page; data/raw unchanged
 Untested / next: run.R online would add new dated raw files (append-only) that then become the newest files; CONTRIBUTIONS.md GA2 lines to be filled and signed by the team
+
+## 2026-12-04 09:45  Claude Code, Opus 5.5  (student: Daniyar Abdukarimov)
+Changed: tests/testthat/test_rule.R (new canary i: a crash in month k must not change the position or turnover in month k). Checked in a scratch copy with the one-month shift broken (h_t = w_t): new canary fails 2 of 3 checks, the two older canaries pass, toy and cost tests fail. No change to R/core.R
+Tests: 378 expectations passed, 0 failed on the real code
+Untested / next: nothing open from this request

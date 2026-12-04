@@ -177,3 +177,22 @@ test_that("position_stats: known answer", {
   expect_equal(ps$turnover_per_year, 0.42 * 12 / 6, tolerance = tol)   # = 0.84
   expect_equal(ps$switches, c(sw_2pp = 3, sw_5pp = 2, sw_10pp = 1))   # strictly more than the threshold
 })
+
+# ---- i) CANARY: the position held in month k does not know month k's return ---------
+test_that("Canary: changing the return of month k does not change the position held in month k", {
+  # The position in month k must be the signal from the end of month k-1 (RULE_CARD.md R4-R5).
+  # A same-month position (h_k = w_k) would use r_k before it happened: this test must catch it.
+  set.seed(20261206)
+  n <- 60; k <- 30
+  r  <- rnorm(n, 0.006, 0.035)                               # SYNTHETIC
+  rf <- rep(0.002, n)                                        # SYNTHETIC
+  rr <- rule_returns(r, rf, target_weight(vol_forecast_sd(r, window = 12)))
+
+  r2 <- r
+  r2[k] <- r[k] - 0.30                                       # SYNTHETIC: a crash in month k only
+  rr2 <- rule_returns(r2, rf, target_weight(vol_forecast_sd(r2, window = 12)))
+
+  expect_equal(rr2$position[1:k], rr$position[1:k], tolerance = tol)     # positions up to and including month k
+  expect_equal(rr2$turnover[1:k], rr$turnover[1:k], tolerance = tol)
+  expect_false(isTRUE(all.equal(rr2$position[k + 1], rr$position[k + 1])))   # the crash moves the NEXT month's position
+})
