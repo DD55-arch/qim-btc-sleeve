@@ -64,3 +64,8 @@ Untested / next: rule logic (signal, position, strategy returns) not written, wa
 Changed: R/core.R (new, GA1 functions untouched: vol_forecast_sd, target_weight, rule_returns); tests/testthat/test_rule.R (new: toy hand values from "tests/hand calc/Hand calculation.xlsx", look-ahead canary, costs, drawdown -0.5, 0 <= w <= 1). Written test-first: 8 of 9 rule tests failed before the code (functions missing), drawdown test passed (GA1 max_drawdown)
 Tests: 139 expectations passed, 0 failed (all files; test_rule.R 35)
 Untested / next: vol_forecast_ewma not written (no hand value yet; mean and starting value to be decided by the team); rule not wired to real data, API or Rule Lab; months before the first signal are held at w0 = 0 (all SHV): whether they count in train results is a team decision; nothing committed
+
+## 2026-12-04 08:00  Claude Code, Opus 5.5  (student: Daniyar Abdukarimov)
+Changed: R/core.R (new vol_forecast_ewma: lambda 0.90, mean 0, start = mean(r^2) of first full window, sigma_hat = sqrt(12 s2); other functions untouched); tests/testthat/test_rule.R (EWMA toy hand values from xlsx columns J-L, EWMA look-ahead canary); "tests/hand calc/Hand calculation.xlsx" updated by the team (committed as given). Test-first: 2 new tests failed before the code
+Tests: 147 expectations passed, 0 failed
+Untested / next: choice SD vs EWMA by validation RMSE (R7) not built; rule not wired to real data, API or Rule Lab

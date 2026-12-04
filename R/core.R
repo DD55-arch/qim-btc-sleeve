@@ -343,6 +343,32 @@ vol_forecast_sd <- function(r, window = 12) {
   out
 }
 
+# EWMA volatility forecast at the end of each month t (team decisions, DECISIONS.md: lambda 0.90, mean 0).
+# Start at the end of the first full window: s2 = mean(r^2) over that window.
+# Then s2_t = lambda * s2_{t-1} + (1 - lambda) * r_t^2. Annual sigma_hat = sqrt(12 * s2_t).
+# NA for the first window - 1 months (no value before the first full window).
+vol_forecast_ewma <- function(r, lambda = 0.90, window = 12) {
+  check_num(r, "r")
+  if (length(lambda) != 1 || !is.numeric(lambda) || is.na(lambda) || lambda <= 0 || lambda >= 1) {
+    stop("'lambda' must be one number strictly between 0 and 1.", call. = FALSE)
+  }
+  if (length(window) != 1 || !is.numeric(window) || window < 1 || window != round(window)) {
+    stop("'window' must be a whole number of months, at least 1.", call. = FALSE)
+  }
+  n   <- length(r)
+  out <- rep(NA_real_, n)
+  if (n < window) return(out)
+  s2 <- mean(r[1:window]^2)
+  out[window] <- sqrt(12 * s2)
+  if (n > window) {
+    for (t in (window + 1):n) {
+      s2     <- lambda * s2 + (1 - lambda) * r[t]^2
+      out[t] <- sqrt(12 * s2)
+    }
+  }
+  out
+}
+
 # Share of money in the risky portfolio: w = min(cap, target / sigma_hat). NA stays NA (no signal yet).
 # sigma_hat = 0 gives target / 0 = Inf, so w = cap.
 target_weight <- function(sigma_hat, target = 0.10, cap = 1) {

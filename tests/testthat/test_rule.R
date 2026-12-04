@@ -120,3 +120,36 @@ test_that("w is always between 0 and 1", {
   expect_equal(target_weight(0), 1)                          # zero forecast volatility -> capped at 1
   expect_equal(range(target_weight(c(0.01, 0.10, 0.5, 2))), c(0.05, 1))
 })
+
+# ---- f) EWMA volatility forecast (team decisions: lambda 0.90, mean 0) --------------
+# Start at the end of the first full window: s2 = mean(r^2) of that window.
+# Then s2(t) = lambda * s2(t-1) + (1 - lambda) * r(t)^2; sigma_hat = sqrt(12 * s2(t)).
+# Hand values: tests/hand calc/Hand calculation.xlsx, columns J-L.
+
+test_that("Toy EWMA: sigma_hat and w at end of months 3..7 (lambda 0.90, window 3)", {
+  s <- vol_forecast_ewma(toy_port, lambda = 0.90, window = 3)
+  expect_length(s, 7)
+  expect_true(all(is.na(s[1:2])))                            # no value before the first full window
+  # s2 = sigma_hat^2 / 12: 0.0007, 0.00072, 0.001008, 0.0009472, 0.00086248
+  expect_equal(s[3:7]^2 / 12, c(0.0007, 0.00072, 0.001008, 0.0009472, 0.00086248), tolerance = tol)
+  expect_equal(s[3:7], c(0.0916515138991168, 0.092951600308978, 0.10998181667894015,
+                         0.10661331999332917, 0.10173377020439182), tolerance = tol)
+  w <- target_weight(s, target = 0.10, cap = 1)
+  expect_equal(w[3:7], c(1, 1, 0.9092412093166351, 0.9379691018557254, 0.9829577710438872),
+               tolerance = tol)
+})
+
+test_that("Canary EWMA: changing returns after month k does not change sigma_hat up to month k", {
+  set.seed(20261205)
+  n <- 60; k <- 30
+  r  <- rnorm(n, 0.006, 0.035)                               # SYNTHETIC
+  s  <- vol_forecast_ewma(r, lambda = 0.90, window = 12)
+  r2 <- r
+  r2[(k + 1):n] <- rnorm(n - k, -0.05, 0.20)                 # SYNTHETIC: a very different future
+  s2 <- vol_forecast_ewma(r2, lambda = 0.90, window = 12)
+  expect_equal(s2[1:k], s[1:k], tolerance = tol)
+  expect_false(isTRUE(all.equal(s2[(k + 1):n], s[(k + 1):n])))   # the future did change
+  r3 <- r
+  r3[k + 1] <- r[k + 1] + 0.30                               # SYNTHETIC: only month k+1 changes
+  expect_equal(vol_forecast_ewma(r3, lambda = 0.90, window = 12)[k], s[k], tolerance = tol)
+})
