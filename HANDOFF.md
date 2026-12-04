@@ -54,3 +54,8 @@ Untested / next: run.command not run on a Mac and not executable yet (chmod +x n
 Changed: put project under Git (no code changed): .gitignore (+ ~$*); commit c7aef67 on main with all 54 files incl. data/raw/ 10-19 and 10-22 pulls, tag ga1; pushed main + ga1 to github.com/DD55-arch/qim-btc-sleeve; new branch ga2 pushed; repo-local author Daniyar Abdukarimov with GitHub noreply email
 Tests: not run (no code changed)
 Untested / next: GA2 work goes on branch ga2; main and tag ga1 stay as the GA1 record; run.command still not chmod +x
+
+## 2026-12-04 05:30  Claude Code, Opus 5.5  (student: Daniyar Abdukarimov)
+Changed: trials.csv (header only); REUSE_CHANGES.md (GA1 core.R functions reused unchanged; Changes empty); www/rule_lab.html (layout-only placeholder, no JS, no numbers); www/index.html (link to Rule Lab). Data check from data/raw (scratch DB, no download): SPY/BOND/BTC/SHV common panel 2014-09-30 to 2026-09-30, 144 monthly returns (train 75, validation 24, test 45)
+Tests: 104 expectations passed, 0 failed
+Untested / next: rule logic (signal, position, strategy returns) not written, waits for the team's hand-calculated toy example; Rule Lab page not wired to the API; DECISIONS.md says ~70 train returns, data gives 75
