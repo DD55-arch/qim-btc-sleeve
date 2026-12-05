@@ -19,7 +19,9 @@ Rules we kept for the assistant (AGENTS.md): it never saw a `.env` file (there i
 never changed a test's expected value to make it pass, and proposed methodological choices for DECISIONS.md instead
 of deciding them.
 
-[team: add the name of the student who ran each turn, and any code you edited by hand.]
+All Claude Code turns were run by Daniyar Abdukarimov. No code was edited
+by hand; every code change came from Claude Code after the team's hand
+values, and the team reviewed each diff.
 
 ## GA2 — The Rule Desk (draft for the team to check and complete)
 
