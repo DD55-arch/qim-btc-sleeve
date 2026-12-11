@@ -104,3 +104,8 @@ Untested / next: run.R online would add new dated raw files (append-only) that t
 Changed: tests/testthat/test_rule.R (new canary i: a crash in month k must not change the position or turnover in month k). Checked in a scratch copy with the one-month shift broken (h_t = w_t): new canary fails 2 of 3 checks, the two older canaries pass, toy and cost tests fail. No change to R/core.R
 Tests: 378 expectations passed, 0 failed on the real code
 Untested / next: nothing open from this request
+
+## 2026-12-11  Claude Code, Opus 5.5  (student: Daniyar Abdukarimov)
+Changed: new R/diagnostics_fns.R, R/diagnostics.R, R/forward_ledger.R, tests/testthat/test_diagnostics.R; new evidence/diagnostics.csv, rolling_corr.csv, rolling_vol.csv; new forward_ledger.csv; DECISIONS.md (post-freeze note). No change to R/core.R, parameters, trials.csv or data/raw
+Tests: 425 expectations passed, 0 failed, 0 skipped (60 tests, all 7 test files)
+Untested / next: forward_ledger.csv needs a new line after each new data pull (Rscript R/forward_ledger.R); freeze-w13 tag does not exist (freeze tag is freeze-ga2)

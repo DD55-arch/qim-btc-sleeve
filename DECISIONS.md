@@ -110,3 +110,42 @@ report this.
 
 After freeze-ga2 we added one canary test (same-month
 position) found by review; no change to core.R, parameters or evidence.
+
+
+## Final project — post-freeze diagnostics and forward ledger (11 Dec 2026)
+
+Post-freeze diagnostics added after GA2 feedback (professor asked about
+autocorrelation, heteroskedasticity and correlations). Descriptive only; rule
+and parameters unchanged; not counted as trials because no configuration was
+changed. Note: 144 monthly observations, tests have low power.
+
+Freeze tag: tag freeze-w13 does not exist in this repository; our freeze tag
+is freeze-ga2. R/core.R and evidence/evidence.json are identical to freeze-ga2.
+
+What was added (one command: Rscript R/diagnostics.R; base R only):
+- R/diagnostics_fns.R (new pure functions: ljung_box, arch_lm, rolling_cor,
+  forecast_quality), tested first in tests/testthat/test_diagnostics.R.
+- evidence/diagnostics.csv: Ljung-Box on returns and on squared returns (lags 6
+  and 12), ARCH-LM (r^2 on 6 lags of r^2, LM = n*R^2, chi-square(6), squared
+  returns not demeaned), and forecast quality of the frozen SD(12) forecast vs
+  |r(t+1)|*sqrt(12), compared with a naive constant forecast = annualised SD of
+  the TRAIN returns of the same series. Series: 57/38/5 portfolio, SPY, BOND,
+  BTC. Samples: TRAIN (Oct 2014 - Dec 2020, 75 returns) and FULL (Oct 2014 -
+  Sep 2026, 144 returns). Forecasts are judged from Oct 2015 (first 12 months
+  have no forecast).
+- evidence/rolling_corr.csv: 24-month rolling correlations SPY-BTC, SPY-BOND,
+  BTC-BOND on LOG returns (our GA1 rule for correlations, Mukherji 2022).
+- evidence/rolling_vol.csv: 12-month rolling annualised volatility of the
+  portfolio and BTC (core.R vol_forecast_sd, unchanged).
+- The FULL sample reads the test months again. This is descriptive only: no
+  setting was chosen or changed from it, and trials.csv was not touched.
+- The naive constant uses the TRAIN volatility, so on TRAIN it is an
+  in-sample number (it knows the train average); this favours the naive line.
+
+Forward ledger: forward_ledger.csv, one line per data update, written by
+Rscript R/forward_ledger.R with the frozen functions (no new download).
+First line: data through Sep 2026, so the signal is for Oct 2026, a month that
+has already passed on 11 Dec 2026; it becomes a true forward record only from
+the next data pull. commit_hash is the commit checked out when the line was
+computed (a file cannot contain the hash of the commit that adds it).
+AI: Claude Code wrote the code and tests; team specified the tests and wording.
