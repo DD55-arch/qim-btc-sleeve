@@ -109,3 +109,8 @@ Untested / next: nothing open from this request
 Changed: new R/diagnostics_fns.R, R/diagnostics.R, R/forward_ledger.R, tests/testthat/test_diagnostics.R; new evidence/diagnostics.csv, rolling_corr.csv, rolling_vol.csv; new forward_ledger.csv; DECISIONS.md (post-freeze note). No change to R/core.R, parameters, trials.csv or data/raw
 Tests: 425 expectations passed, 0 failed, 0 skipped (60 tests, all 7 test files)
 Untested / next: forward_ledger.csv needs a new line after each new data pull (Rscript R/forward_ledger.R); freeze-w13 tag does not exist (freeze tag is freeze-ga2)
+
+## 2026-12-11  Claude Code, Opus 5.5  (student: Daniyar Abdukarimov)
+Changed: new R/fresh_fns.R, R/run_fresh.R, tests/testthat/test_fresh.R, DATA_CONTRACT.md, data/rehearsal/ (GLD rehearsal CSV + builder), evidence/fresh/ (GLD rehearsal output); DECISIONS.md. No change to R/core.R, parameters, trials.csv or data/raw
+Tests: 477 expectations passed, 0 failed, 0 skipped (69 tests, all 8 test files)
+Untested / next: a real unseen file from the examiner; non-ISO date formats stop the run by design

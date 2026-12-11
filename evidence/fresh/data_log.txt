@@ -1,0 +1,33 @@
+[INFO] Fresh-series run, 2026-12-11 08:11:33 UTC. Rule ga2-v1 (frozen): SD of last 12 monthly returns x sqrt(12), target 0.1, cap 1, cost 0.001 per unit of turnover, position before first signal 0.
+[INFO] File: data/rehearsal/GLD_daily_public_style.csv (3472 rows, separator ',', columns: Date, Open, High, Low, Close, Adj Close, Volume)
+[INFO] Date column: 'Date'. Price column used: 'Adj Close'.
+[CHECK] Dates: all 3472 dates read (2013-01-02 to 2026-10-21).
+[CHECK] Missing values: none.
+[CHECK] Non-numeric prices: none.
+[CHECK] Non-positive prices: none.
+[CHECK] Unsorted dates: none (already in date order).
+[CHECK] Duplicate dates: none.
+[CHECK] Frequency: daily (median gap 1 calendar days, 3472 valid prices).
+[CHECK] Gaps: none longer than 5 days for daily data.
+[CHECK] Last month: 2026-10 looks unfinished (last daily price on 2026-10-21).
+[ACTION] Month 2026-10 is dropped.
+[CHECK] Missing months: none.
+[INFO] Month-end prices: 165 (2013-01 to 2026-09); monthly returns: 164 (2013-02 to 2026-09).
+[CHECK] Extreme returns: none beyond +-50% in a month (largest +12.3% in 2026-01).
+[INFO] (rf) File: /home/user/qim-btc-sleeve/data/raw/yahoo_SHV_2026-10-22.csv (3472 rows, separator ',', columns: date, open, high, low, close, adj_close, volume)
+[INFO] (rf) Date column: 'date'. Price column used: 'adj_close'.
+[CHECK] (rf) Dates: all 3472 dates read (2013-01-02 to 2026-10-21).
+[CHECK] (rf) Missing values: none.
+[CHECK] (rf) Non-numeric prices: none.
+[CHECK] (rf) Non-positive prices: none.
+[CHECK] (rf) Unsorted dates: none (already in date order).
+[CHECK] (rf) Duplicate dates: none.
+[CHECK] (rf) Frequency: daily (median gap 1 calendar days, 3472 valid prices).
+[CHECK] (rf) Gaps: none longer than 5 days for daily data.
+[CHECK] (rf) Last month: 2026-10 looks unfinished (last daily price on 2026-10-21).
+[ACTION] (rf) Month 2026-10 is dropped.
+[CHECK] (rf) Missing months: none.
+[INFO] Risk-free: SHV (yahoo_SHV_2026-10-22.csv) monthly returns for 164 of 164 months.
+[INFO] Evaluated months (rule and buy-and-hold, same months): 2014-02 to 2026-09 (152); the first 12 months only warm up the forecast.
+[INFO] Wrote E1.csv, monthly.csv, wealth.png. Bootstrap: block 6, B 2000, seed 20261204.
+[INFO] Historical simulation, not a forecast, not investment advice.

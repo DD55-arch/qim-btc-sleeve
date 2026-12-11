@@ -149,3 +149,31 @@ has already passed on 11 Dec 2026; it becomes a true forward record only from
 the next data pull. commit_hash is the commit checked out when the line was
 computed (a file cannot contain the hash of the commit that adds it).
 AI: Claude Code wrote the code and tests; team specified the tests and wording.
+
+
+## Final project — fresh-series pipeline (11 Dec 2026)
+
+Post-freeze, descriptive. The frozen rule runs on one unseen price CSV with one
+command: Rscript R/run_fresh.R <csv> [--rf path]. Contract and checks: DATA_CONTRACT.md.
+Rule and parameters unchanged (read from evidence/evidence.json; formulas from
+R/core.R, unchanged since freeze-ga2). Not counted as trials: no configuration
+was changed or chosen; trials.csv is not touched.
+
+Choices made by Claude Code for this pipeline (team to accept or reject):
+- Data problems are never fixed silently. Missing / non-numeric prices: row
+  dropped and logged. Unsorted: sorted and logged. Duplicate dates with the same
+  price: one copy kept, logged. Stop (with the reason in the log) for: bad dates,
+  non-positive prices, duplicate dates with different prices, a whole calendar
+  month without a price, unknown frequency, fewer than 24 monthly returns.
+- Extreme months (beyond +-50%) are listed and kept, not removed.
+- Month-end = last valid price in each calendar month (not SPY trading days,
+  because the fresh series may have its own calendar). An unfinished last month
+  of daily/weekly data is dropped and logged.
+- 24 monthly returns minimum: 12 to warm up SD-12, at least 12 to judge.
+- Evaluated months start at month 13 for both rule and buy-and-hold, as in GA2.
+- rf: --rf file if given; else SHV from data/raw; months without rf get rf = 0,
+  logged.
+- Rehearsal on GLD (daily, built from data/raw, Yahoo download layout),
+  Feb 2014 - Sep 2026, 152 evaluated months. This re-uses data we already had;
+  it is a rehearsal of the pipeline, not new evidence for the rule.
+AI: Claude Code wrote the code, tests and DATA_CONTRACT.md; team specified the checks.
