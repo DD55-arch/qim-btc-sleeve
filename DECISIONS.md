@@ -205,3 +205,32 @@ Choices made by Claude Code (team to accept or reject):
   Rebuild docs/ after any change to the app, the evidence or the data.
 R/core.R, parameters and evidence files unchanged.
 AI: Claude Code wrote the build, the static layer and the tests.
+
+
+## Final project — RU / EN language switch (11 Dec 2026)
+
+A RU / EN switch in the header of every page, in the local app and the static
+copy (same files: www/i18n.js, www/i18n.json, copied to docs/). Default EN;
+the choice is kept in localStorage (inside try/catch: without localStorage the
+page works in English and the switch still works for that visit).
+Choices made by Claude Code (team to accept or reject):
+- Words only: numbers are formatted by the page scripts the same way in both
+  languages (English number format, decimal point). Sentences with numbers
+  that come from the API (headline, honesty panel) are translated by patterns
+  that copy the matched parts unchanged.
+- Team texts stay in English as written (verdict from RESULT_CARD.md, the R1
+  question from RULE_CARD.md). In Russian mode a one-line Russian summary is
+  shown under them, marked "перевод / translation". The summaries are written
+  by Claude Code, contain no numbers, and are shown only while the team text is
+  exactly the text they were written for (a changed verdict shows no summary
+  until i18n.json is updated; tests/testthat/test_i18n.R fails as a reminder).
+- Not translated: tickers, file names, dates, technical names (e.g. ARCH-LM),
+  the month names inside the browser's own month inputs, and rare API error
+  messages other than the window errors.
+- Tests: test_i18n.R checks both languages for every key, the same numbers in
+  Russian and English text, a Russian version of every sentence the pages show,
+  and runs tests/browser/i18n_numbers.js (Playwright; skipped if Node.js or
+  Playwright is missing): every number and chart identical in RU and EN.
+No change to R/core.R, R/api.R, parameters or evidence files.
+AI: Claude Code wrote the switch, the Russian text and the tests; the team should
+read the Russian text once.

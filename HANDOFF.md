@@ -124,3 +124,8 @@ Untested / next: nothing open from this request
 Changed: new R/build_static.R, static_src/ (static_api.js, about.html, about.js), docs/ (built site, 101 JSON answers), tests/testthat/test_static.R; R/api.R (optional QIM_DB, one line); README.md (public link, rebuild); DECISIONS.md. No change to R/core.R, parameters, evidence, trials.csv or data/raw
 Tests: 1008 expectations passed, 0 failed, 0 skipped (77 tests, all 9 test files). Browser (docs/ served from a sub-folder like GitHub Pages): slider 0/5/10%, KZT, buy-and-hold, paper window, Rule Lab, About; no console errors
 Untested / next: turn on GitHub Pages (Settings > Pages > branch ga2, folder /docs); rebuild docs/ after any change
+
+## 2026-12-11  Claude Code, Opus 5.5  (student: Daniyar Abdukarimov)
+Changed: new www/i18n.js, www/i18n.json, tests/testthat/test_i18n.R, tests/browser/i18n_numbers.js; www/index.html, www/rule_lab.html, www/app.js, www/rule_lab.js, www/style.css (switch, text through i18n); static_src/ (about page, static layer); R/build_static.R (banner, copies i18n files); docs/ rebuilt; README.md, DECISIONS.md. No change to R/core.R, R/api.R, parameters or evidence
+Tests: 2288 expectations passed, 0 failed, 0 skipped (85 tests, all 10 test files; browser test ran). Local app checked in the browser: RU/EN on both pages, same numbers, no console errors
+Untested / next: team to read the Russian text once; update ru_summary in i18n.json if the verdict or R1 text changes

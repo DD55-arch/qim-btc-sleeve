@@ -54,6 +54,8 @@ Pages: Bitcoin Sleeve Lab (`index.html`), Rule Lab (`rule_lab.html`), About (`ab
 - Precomputed: Bitcoin weight 0%..10% (step 1%), USD and KZT, monthly rebalancing and buy-and-hold,
   for two windows: the full window and the paper window. Any other start/end month needs the local app.
 - Data: the saved files in `data/raw/` (no download when building).
+- RU / EN switch in the header of every page (also in the local app); text in `www/i18n.json`. Numbers are the
+  same in both languages; texts written by the team stay in English with a short Russian summary.
 
 Rebuild after any change to the app, the evidence files or the data (one command, from this folder):
 

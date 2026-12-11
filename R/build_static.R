@@ -6,7 +6,7 @@
 #   2. The same plumber API as the local app (R/api.R) answers every request the pages can make; each answer
 #      is saved, byte for byte, as a JSON file in docs/data/. docs/data/manifest.json lists every file and its
 #      HTTP status.
-#   3. The pages are the local pages (www/) plus static_src/static_api.js, which answers the pages' fetch()
+#   3. The pages are the local pages (www/, with the RU/EN switch: i18n.js, i18n.json) plus static_src/static_api.js, which answers the pages' fetch()
 #      calls from those JSON files instead of the API. app.js and rule_lab.js are copied unchanged.
 # Precomputed: BTC weight 0%..10% (step 1%) x USD/KZT x monthly/buy-and-hold x two windows
 # (full window and the paper window). Other windows need the local app (Rscript run.R).
@@ -93,10 +93,12 @@ md_section <- function(path, heading) {
 # Page = the local page + static banner + the static fetch layer before the page script.
 static_page <- function(src, page_script) {
   html <- paste(readLines(src, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
-  banner <- paste0('<div id="static-banner" class="banner banner-info static-banner">Static copy (GitHub Pages): ',
-                   '<span id="static-detail">precomputed results, no live data</span>. ',
-                   '<a href="index.html">Bitcoin Sleeve Lab</a> &middot; <a href="rule_lab.html">Rule Lab</a> &middot; ',
-                   '<a href="about.html">About</a></div>')
+  banner <- paste0('<div id="static-banner" class="banner banner-info static-banner">',
+                   '<span data-i18n="static.copy">Static copy (GitHub Pages)</span>: ',
+                   '<span id="static-detail" data-i18n="static.detail_default">precomputed results, no live data</span>. ',
+                   '<a href="index.html" data-i18n="common.nav_main">Bitcoin Sleeve Lab</a> &middot; ',
+                   '<a href="rule_lab.html" data-i18n="common.nav_rule_lab">Rule Lab</a> &middot; ',
+                   '<a href="about.html" data-i18n="common.nav_about">About</a></div>')
   tag <- sprintf('<script src="%s"></script>', page_script)
   stopifnot(grepl("<body>", html, fixed = TRUE), grepl(tag, html, fixed = TRUE))
   html <- sub("<body>", paste0("<body>\n  ", banner), html, fixed = TRUE, useBytes = TRUE)
@@ -160,7 +162,7 @@ build_static <- function(root = STATIC_ROOT, out = file.path(root, "docs")) {
   # 3. pages
   writeLines(static_page(file.path(root, "www", "index.html"), "app.js"), file.path(out, "index.html"), useBytes = TRUE)
   writeLines(static_page(file.path(root, "www", "rule_lab.html"), "rule_lab.js"), file.path(out, "rule_lab.html"), useBytes = TRUE)
-  for (f in c("app.js", "rule_lab.js", "style.css")) file.copy(file.path(root, "www", f), file.path(out, f))
+  for (f in c("app.js", "rule_lab.js", "i18n.js", "i18n.json", "style.css")) file.copy(file.path(root, "www", f), file.path(out, f))
   dir.create(file.path(out, "vendor"))
   file.copy(list.files(file.path(root, "www", "vendor"), full.names = TRUE), file.path(out, "vendor"))
   for (f in c("static_api.js", "about.html", "about.js")) file.copy(file.path(root, "static_src", f), file.path(out, f))

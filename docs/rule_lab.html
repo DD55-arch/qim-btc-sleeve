@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rule Lab</title>
+  <title data-i18n="rl.title">Rule Lab</title>
   <link rel="stylesheet" href="style.css">
   <style>
     .verdict-text { white-space: pre-wrap; margin: 0; }
@@ -17,108 +17,110 @@
   </style>
 </head>
 <body>
-  <div id="static-banner" class="banner banner-info static-banner">Static copy (GitHub Pages): <span id="static-detail">precomputed results, no live data</span>. <a href="index.html">Bitcoin Sleeve Lab</a> &middot; <a href="rule_lab.html">Rule Lab</a> &middot; <a href="about.html">About</a></div>
+  <div id="static-banner" class="banner banner-info static-banner"><span data-i18n="static.copy">Static copy (GitHub Pages)</span>: <span id="static-detail" data-i18n="static.detail_default">precomputed results, no live data</span>. <a href="index.html" data-i18n="common.nav_main">Bitcoin Sleeve Lab</a> &middot; <a href="rule_lab.html" data-i18n="common.nav_rule_lab">Rule Lab</a> &middot; <a href="about.html" data-i18n="common.nav_about">About</a></div>
   <!-- GA2 Rule Lab. Every number comes from /api/rule_lab, which reads the evidence/ files as they are.
        rule_lab.js only formats (no calculations). -->
   <div id="error-banner" class="banner banner-error" hidden></div>
 
   <header class="page-header">
     <div class="wrap">
-      <h1>Rule Lab</h1>
-      <p class="question">Volatility-targeted 60/40 + 5% BTC (SD of the last 12 months, target 10% a year, no leverage) versus the same portfolio always fully invested.</p>
-      <p class="disclaimer">Historical simulation, not a forecast, not investment advice.</p>
-      <p class="hint"><a href="index.html">&larr; Back to Bitcoin Sleeve Lab</a> · Rules: RULE_CARD.md · Decisions: DECISIONS.md</p>
+      <h1 data-i18n="rl.title">Rule Lab</h1>
+      <p class="question" data-i18n="rl.question">Volatility-targeted 60/40 + 5% BTC (SD of the last 12 months, target 10% a year, no leverage) versus the same portfolio always fully invested.</p>
+      <p class="disclaimer" data-i18n="common.disclaimer">Historical simulation, not a forecast, not investment advice.</p>
+      <p class="hint" data-i18n-html="rl.links"><a href="index.html">&larr; Back to Bitcoin Sleeve Lab</a> · Rules: RULE_CARD.md · Decisions: DECISIONS.md</p>
     </div>
   </header>
 
   <main class="wrap">
     <section class="card controls" aria-label="Inputs">
       <div class="control">
-        <span class="label">Costs per unit of turnover</span>
+        <span class="label" data-i18n="rl.costs">Costs per unit of turnover</span>
         <div class="toggle" role="radiogroup" aria-label="Costs">
-          <label><input type="radio" name="cost" value="gross"> Gross (0%)</label>
-          <label><input type="radio" name="cost" value="c01" checked> 0.1% (main)</label>
-          <label><input type="radio" name="cost" value="c05"> 0.5%</label>
+          <label><input type="radio" name="cost" value="gross"> <span data-i18n="rl.cost_gross">Gross (0%)</span></label>
+          <label><input type="radio" name="cost" value="c01" checked> <span data-i18n="rl.cost_c01">0.1% (main)</span></label>
+          <label><input type="radio" name="cost" value="c05"> <span data-i18n="rl.cost_c05">0.5%</span></label>
         </div>
-        <p class="hint">Changes the rule rows and the rule line. The benchmark never trades, so it pays no cost.</p>
+        <p class="hint" data-i18n="rl.costs_hint">Changes the rule rows and the rule line. The benchmark never trades, so it pays no cost.</p>
       </div>
       <div class="control">
-        <span class="label">Trials logged (trials.csv)</span>
+        <span class="label" data-i18n="rl.trials">Trials logged (trials.csv)</span>
         <p id="trial-counter" class="kpi-value">–</p>
         <p id="trial-detail" class="hint"></p>
       </div>
       <div class="control">
-        <span class="label">Test period</span>
+        <span class="label" data-i18n="rl.test_period">Test period</span>
         <p id="test-opened" class="hint">–</p>
       </div>
     </section>
 
     <section class="card headline" aria-live="polite">
-      <h2>Verdict</h2>
+      <h2 data-i18n="rl.verdict">Verdict</h2>
       <p id="verdict-text" class="verdict-text verdict-empty">Loading…</p>
-      <p class="hint">Written by the team in RESULT_CARD.md (section "Verdict"), shown here as written.</p>
+      <p id="verdict-ru" class="team-summary" hidden></p>
+      <p class="hint" data-i18n="rl.verdict_hint">Written by the team in RESULT_CARD.md (section "Verdict"), shown here as written.</p>
     </section>
 
     <section class="sample-grid" aria-label="Rule versus benchmark">
-      <div class="card"><h2 id="title-train">Train</h2><div class="table-scroll"><table id="table-train"></table></div></div>
-      <div class="card"><h2 id="title-validation">Validation</h2><div class="table-scroll"><table id="table-validation"></table></div></div>
-      <div class="card"><h2 id="title-test">Test</h2><div class="table-scroll"><table id="table-test"></table></div></div>
+      <div class="card"><h2 id="title-train" data-i18n="rl.train">Train</h2><div class="table-scroll"><table id="table-train"></table></div></div>
+      <div class="card"><h2 id="title-validation" data-i18n="rl.validation">Validation</h2><div class="table-scroll"><table id="table-validation"></table></div></div>
+      <div class="card"><h2 id="title-test" data-i18n="rl.test">Test</h2><div class="table-scroll"><table id="table-test"></table></div></div>
     </section>
-    <p class="hint">Sharpe = mean(r − rf) / sd(r) × √12 (GA1, Mukherji 2022), ± Lo (2002) standard error. Interval: paired circular block bootstrap (block 6, 2000 draws). Switches: months where the position moved by more than 5 percentage points. "–" = not computed for this cost in the evidence files.</p>
+    <p class="hint" data-i18n="rl.sharpe_hint">Sharpe = mean(r − rf) / sd(r) × √12 (GA1, Mukherji 2022), ± Lo (2002) standard error. Interval: paired circular block bootstrap (block 6, 2000 draws). Switches: months where the position moved by more than 5 percentage points. "–" = not computed for this cost in the evidence files.</p>
 
     <section class="card">
-      <h2>Growth of $1, Oct 2015 – Sep 2026</h2>
+      <h2 data-i18n="rl.wealth_title">Growth of $1, Oct 2015 – Sep 2026</h2>
       <div class="chart-box chart-box-wide"><canvas id="chart-wealth"></canvas></div>
-      <p class="hint">Train Oct 2015 – Dec 2020, validation Jan 2021 – Dec 2022, test Jan 2023 – Sep 2026 (opened once). Source: evidence/wealth_series.csv.</p>
+      <p class="hint" data-i18n="rl.wealth_hint">Train Oct 2015 – Dec 2020, validation Jan 2021 – Dec 2022, test Jan 2023 – Sep 2026 (opened once). Source: evidence/wealth_series.csv.</p>
     </section>
 
-    <h2 class="section-title">Final project: post-freeze, descriptive only</h2>
-    <p class="hint">Added after GA2 feedback. The rule and its parameters are unchanged (tag freeze-ga2); nothing below was used to choose a setting, and nothing is counted as a trial. Only 144 monthly observations (75 in train): these tests have low power.</p>
+    <h2 class="section-title" data-i18n="rl.final_title">Final project: post-freeze, descriptive only</h2>
+    <p class="hint" data-i18n="rl.final_hint">Added after GA2 feedback. The rule and its parameters are unchanged (tag freeze-ga2); nothing below was used to choose a setting, and nothing is counted as a trial. Only 144 monthly observations (75 in train): these tests have low power.</p>
 
     <section class="card">
-      <h2>Diagnostics</h2>
+      <h2 data-i18n="rl.diag_title">Diagnostics</h2>
       <div class="control">
         <div class="toggle toggle-row" role="radiogroup" aria-label="Sample">
-          <label><input type="radio" name="diag-sample" value="TRAIN" checked> Train (Oct 2014 – Dec 2020)</label>
-          <label><input type="radio" name="diag-sample" value="FULL"> Full (Oct 2014 – Sep 2026)</label>
+          <label><input type="radio" name="diag-sample" value="TRAIN" checked> <span data-i18n="rl.diag_train">Train (Oct 2014 – Dec 2020)</span></label>
+          <label><input type="radio" name="diag-sample" value="FULL"> <span data-i18n="rl.diag_full">Full (Oct 2014 – Sep 2026)</span></label>
         </div>
       </div>
       <div class="table-scroll"><table id="table-diagnostics"></table></div>
-      <p class="hint">Ljung-Box on returns (autocorrelation) and on squared returns (volatility clustering); ARCH-LM (Engle): r² on 6 lags of r², LM = n·R². Forecast rows: frozen SD-12 forecast at month t against |r(t+1)|·√12, versus one constant = train volatility of the same series (in-sample on train). Small p-value = evidence against "no pattern". Source: evidence/diagnostics.csv (R/diagnostics.R).</p>
+      <p class="hint" data-i18n="rl.diag_hint">Ljung-Box on returns (autocorrelation) and on squared returns (volatility clustering); ARCH-LM (Engle): r² on 6 lags of r², LM = n·R². Forecast rows: frozen SD-12 forecast at month t against |r(t+1)|·√12, versus one constant = train volatility of the same series (in-sample on train). Small p-value = evidence against "no pattern". Source: evidence/diagnostics.csv (R/diagnostics.R).</p>
     </section>
 
     <section class="card">
-      <h2>Rolling 24-month correlations (log returns)</h2>
+      <h2 data-i18n="rl.corr_title">Rolling 24-month correlations (log returns)</h2>
       <div class="chart-box chart-box-wide"><canvas id="chart-corr"></canvas></div>
-      <p class="hint">Each point uses the 24 months up to that month only. Source: evidence/rolling_corr.csv.</p>
+      <p class="hint" data-i18n="rl.corr_hint">Each point uses the 24 months up to that month only. Source: evidence/rolling_corr.csv.</p>
     </section>
 
     <section class="card">
-      <h2>Rolling 12-month annualised volatility</h2>
+      <h2 data-i18n="rl.vol_title">Rolling 12-month annualised volatility</h2>
       <div class="chart-box chart-box-wide"><canvas id="chart-vol"></canvas></div>
-      <p class="hint">SD of the last 12 monthly returns × √12, the same number the rule uses as its forecast for the portfolio. The rule's target is 10%. Source: evidence/rolling_vol.csv.</p>
+      <p class="hint" data-i18n="rl.vol_hint">SD of the last 12 monthly returns × √12, the same number the rule uses as its forecast for the portfolio. The rule's target is 10%. Source: evidence/rolling_vol.csv.</p>
     </section>
 
     <section class="card">
-      <h2>Forward ledger</h2>
+      <h2 data-i18n="rl.ledger_title">Forward ledger</h2>
       <div class="table-scroll"><table id="table-ledger"></table></div>
-      <p class="hint">One line per data update, written by R/forward_ledger.R with the frozen rule: signal (forecast σ, annual) at the end of the data month and the position w for the month after it. The first line uses data through Sep 2026, so its month (Oct 2026) had already passed when it was written: it is a true forward record only from the next data pull. Source: forward_ledger.csv.</p>
+      <p class="hint" data-i18n="rl.ledger_hint">One line per data update, written by R/forward_ledger.R with the frozen rule: signal (forecast σ, annual) at the end of the data month and the position w for the month after it. The first line uses data through Sep 2026, so its month (Oct 2026) had already passed when it was written: it is a true forward record only from the next data pull. Source: forward_ledger.csv.</p>
     </section>
 
     <section class="card">
-      <h2>Fresh series (rehearsal)</h2>
+      <h2 data-i18n="rl.fresh_title">Fresh series (rehearsal)</h2>
       <p id="fresh-file" class="hint"></p>
       <div class="table-scroll"><table id="table-fresh"></table></div>
-      <p class="hint">The frozen rule on one other price series versus buy-and-hold of the same series, same months (Rscript R/run_fresh.R; contract in DATA_CONTRACT.md). Rehearsal on GLD built from data we already had: it shows the pipeline works, it is not new evidence for the rule. Source: evidence/fresh/E1.csv; data checks in evidence/fresh/data_log.txt.</p>
+      <p class="hint" data-i18n="rl.fresh_hint">The frozen rule on one other price series versus buy-and-hold of the same series, same months (Rscript R/run_fresh.R; contract in DATA_CONTRACT.md). Rehearsal on GLD built from data we already had: it shows the pipeline works, it is not new evidence for the rule. Source: evidence/fresh/E1.csv; data checks in evidence/fresh/data_log.txt.</p>
     </section>
   </main>
 
   <footer class="wrap page-footer">
-    <p>Source of every number: evidence/ files (R/evidence.R, R/evidence_test.R, R/evidence_series.R) and trials.csv. Data: Yahoo Finance adjusted close, USD, monthly.</p>
-    <p class="disclaimer">Historical simulation, not a forecast, not investment advice.</p>
+    <p data-i18n="rl.footer_source">Source of every number: evidence/ files (R/evidence.R, R/evidence_test.R, R/evidence_series.R) and trials.csv. Data: Yahoo Finance adjusted close, USD, monthly.</p>
+    <p class="disclaimer" data-i18n="common.disclaimer">Historical simulation, not a forecast, not investment advice.</p>
   </footer>
 
   <script src="vendor/chart.umd.min.js"></script>
+  <script src="i18n.js"></script>
   <script src="static_api.js"></script>
   <script src="rule_lab.js"></script>
 </body>

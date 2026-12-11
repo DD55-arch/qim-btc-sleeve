@@ -1,0 +1,898 @@
+{
+ "_about": "Interface text in English (en) and Russian (ru). ui: keys used by the pages (data-i18n in HTML, I18N.t() in JS). phrases: exact English strings from the data files and the API, and their Russian text. patterns: English sentences with numbers from the API; the Russian text copies the matched parts ($1, $2, ...) as they are, so numbers never change. team: texts written by the team stay in English; ru_summary is a one-line Russian summary, shown only while 'en' equals the current text.",
+ "languages": [
+  "en",
+  "ru"
+ ],
+ "default": "en",
+ "ui": {
+  "common.disclaimer": {
+   "en": "Historical simulation, not a forecast, not investment advice.",
+   "ru": "Историческая симуляция, не прогноз и не инвестиционный совет."
+  },
+  "common.loading": {
+   "en": "Loading…",
+   "ru": "Загрузка…"
+  },
+  "common.translation": {
+   "en": "перевод / translation",
+   "ru": "перевод / translation"
+  },
+  "common.cagr": {
+   "en": "CAGR",
+   "ru": "CAGR"
+  },
+  "common.ann_return": {
+   "en": "Annualised return (CAGR)",
+   "ru": "Годовая доходность (CAGR)"
+  },
+  "common.ann_vol": {
+   "en": "Annualised volatility",
+   "ru": "Годовая волатильность"
+  },
+  "common.mdd": {
+   "en": "Maximum drawdown",
+   "ru": "Максимальная просадка"
+  },
+  "common.worst_month": {
+   "en": "Worst month",
+   "ru": "Худший месяц"
+  },
+  "common.pp": {
+   "en": " pp",
+   "ru": " п.п."
+  },
+  "common.none": {
+   "en": "None.",
+   "ru": "Нет."
+  },
+  "common.nav_main": {
+   "en": "Bitcoin Sleeve Lab",
+   "ru": "Bitcoin Sleeve Lab"
+  },
+  "common.nav_rule_lab": {
+   "en": "Rule Lab",
+   "ru": "Лаборатория правила"
+  },
+  "common.nav_about": {
+   "en": "About",
+   "ru": "О проекте"
+  },
+  "static.copy": {
+   "en": "Static copy (GitHub Pages)",
+   "ru": "Статическая копия (GitHub Pages)"
+  },
+  "static.detail_default": {
+   "en": "precomputed results, no live data",
+   "ru": "заранее рассчитанные результаты, без живых данных"
+  },
+  "static.detail": {
+   "en": "built {built} UTC from data pulled on {pulled}; windows {fs} to {fe} and {ps} to {pe}; no live data",
+   "ru": "собрана {built} UTC из данных, загруженных {pulled}; окна {fs} – {fe} и {ps} – {pe}; без живых данных"
+  },
+  "static.lock_title": {
+   "en": "Static copy: use the Full window or Paper window button.",
+   "ru": "Статическая копия: используйте кнопку «Всё окно» или «Окно статьи»."
+  },
+  "static.lock_hint": {
+   "en": "Static copy: windows are limited to the two buttons. Any window: run the app locally.",
+   "ru": "Статическая копия: доступны только окна двух кнопок. Любое окно — в локальном приложении."
+  },
+  "static.not_precomputed": {
+   "en": "This choice is not precomputed in the static copy: it has the full window and the paper window only (use the two buttons). For any other window run the app locally: Rscript run.R.",
+   "ru": "Этот вариант не рассчитан в статической копии: в ней есть только полное окно и окно статьи (две кнопки). Для другого окна запустите приложение локально: Rscript run.R."
+  },
+  "static.not_available": {
+   "en": "Not available in the static copy: {path}",
+   "ru": "Недоступно в статической копии: {path}"
+  },
+  "static.read_error": {
+   "en": "Could not read {file} ({status})",
+   "ru": "Не удалось прочитать {file} ({status})"
+  },
+  "idx.title": {
+   "en": "Bitcoin Sleeve Lab",
+   "ru": "Bitcoin Sleeve Lab"
+  },
+  "idx.question": {
+   "en": "What does adding 0–10% Bitcoin do to a 60/40 stock–bond portfolio's return, volatility and worst fall?",
+   "ru": "Что делает добавление 0–10% биткоина с доходностью, волатильностью и худшим падением портфеля 60/40 из акций и облигаций?"
+  },
+  "idx.link_rule_lab": {
+   "en": "Rule Lab (GA2)",
+   "ru": "Лаборатория правила (GA2)"
+  },
+  "idx.btc_weight": {
+   "en": "Bitcoin weight:",
+   "ru": "Доля биткоина:"
+  },
+  "idx.start_month": {
+   "en": "Start month",
+   "ru": "Начальный месяц"
+  },
+  "idx.end_month": {
+   "en": "End month",
+   "ru": "Конечный месяц"
+  },
+  "idx.window_presets": {
+   "en": "Window presets",
+   "ru": "Готовые окна"
+  },
+  "idx.paper_window": {
+   "en": "Paper window (2014-10 to 2021-04)",
+   "ru": "Окно статьи (2014-10 – 2021-04)"
+  },
+  "idx.full_window": {
+   "en": "Full window",
+   "ru": "Всё окно"
+  },
+  "idx.rebalancing": {
+   "en": "Rebalancing",
+   "ru": "Ребалансировка"
+  },
+  "idx.monthly": {
+   "en": "Monthly",
+   "ru": "Ежемесячно"
+  },
+  "idx.buy_hold": {
+   "en": "Buy-and-hold",
+   "ru": "Купить и держать"
+  },
+  "idx.currency": {
+   "en": "Currency",
+   "ru": "Валюта"
+  },
+  "idx.kzt": {
+   "en": "KZT (tenge)",
+   "ru": "KZT (тенге)"
+  },
+  "idx.headline": {
+   "en": "Headline",
+   "ru": "Главный вывод"
+  },
+  "idx.kpi_dd": {
+   "en": "Change in max drawdown",
+   "ru": "Изменение макс. просадки"
+  },
+  "idx.kpi_cagr": {
+   "en": "Change in annualised return (CAGR)",
+   "ru": "Изменение годовой доходности (CAGR)"
+  },
+  "idx.kpi_vol": {
+   "en": "Change in annualised volatility",
+   "ru": "Изменение годовой волатильности"
+  },
+  "idx.kpi_hint": {
+   "en": "Changes are versus plain 60/40 with 0% Bitcoin, in percentage points (pp).",
+   "ru": "Изменения — по сравнению с обычным 60/40 с 0% биткоина, в процентных пунктах (п.п.)."
+  },
+  "idx.growth_title": {
+   "en": "Growth of {unit} ({cur})",
+   "ru": "Рост {unit} ({cur})"
+  },
+  "idx.unit_usd": {
+   "en": "$1",
+   "ru": "$1"
+  },
+  "idx.unit_kzt": {
+   "en": "1 tenge",
+   "ru": "1 тенге"
+  },
+  "idx.drawdown_title": {
+   "en": "Drawdown from previous peak",
+   "ru": "Просадка от предыдущего пика"
+  },
+  "idx.sweep_title": {
+   "en": "0–10% Bitcoin: return, volatility and worst fall",
+   "ru": "0–10% биткоина: доходность, волатильность и худшее падение"
+  },
+  "idx.sweep_hint": {
+   "en": "Each point is one 60/40 + w% BTC portfolio over the chosen window. The marked point is the slider weight.",
+   "ru": "Каждая точка — один портфель 60/40 + w% BTC за выбранное окно. Выделенная точка — доля с ползунка."
+  },
+  "idx.sweep_axis": {
+   "en": "Bitcoin weight in the portfolio",
+   "ru": "Доля биткоина в портфеле"
+  },
+  "idx.metrics_title": {
+   "en": "Metric comparison",
+   "ru": "Сравнение показателей"
+  },
+  "idx.metrics_hint": {
+   "en": "Sharpe and Sortino follow Mukherji (2022): Sharpe divides mean excess return by the SD of returns. Monthly ratios × √12 are labelled \"annualised\". Risk-free: SHV monthly return.\n        <strong>Sharpe, Sortino and upside potential are shown in USD only</strong>, because the risk-free rate (SHV) is a dollar rate; in the KZT view they read \"USD only\".",
+   "ru": "Шарп и Сортино — как у Mukherji (2022): Шарп делит среднюю избыточную доходность на SD доходностей. Месячные коэффициенты × √12 подписаны как «годовые». Безрисковая ставка: месячная доходность SHV.\n        <strong>Шарп, Сортино и коэффициент потенциала роста показаны только в USD</strong>, потому что безрисковая ставка (SHV) долларовая; в режиме KZT там написано «только USD»."
+  },
+  "idx.assets_title": {
+   "en": "Per-asset statistics (USD)",
+   "ru": "Статистика по активам (USD)"
+  },
+  "idx.corr_title": {
+   "en": "Correlation matrix (log returns, USD)",
+   "ru": "Матрица корреляций (лог-доходности, USD)"
+  },
+  "idx.corr_hint": {
+   "en": "Pearson correlation of monthly log returns over the chosen window, as in Mukherji (2022) Table 3.",
+   "ru": "Корреляция Пирсона месячных лог-доходностей за выбранное окно, как в Mukherji (2022), таблица 3."
+  },
+  "idx.honesty": {
+   "en": "Honesty panel",
+   "ru": "Панель честности"
+  },
+  "idx.h_currency": {
+   "en": "Currency",
+   "ru": "Валюта"
+  },
+  "idx.h_frequency": {
+   "en": "Frequency",
+   "ru": "Частота"
+  },
+  "idx.h_riskfree": {
+   "en": "Risk-free",
+   "ru": "Безрисковая ставка"
+  },
+  "idx.h_window": {
+   "en": "Window shown",
+   "ru": "Показанное окно"
+  },
+  "idx.h_available": {
+   "en": "Data available",
+   "ru": "Доступные данные"
+  },
+  "idx.h_dropped": {
+   "en": "Dates dropped in joins",
+   "ru": "Даты, выпавшие при объединении"
+  },
+  "idx.h_survivorship": {
+   "en": "Survivorship",
+   "ru": "Ошибка выжившего"
+  },
+  "idx.h_paper": {
+   "en": "Paper replication",
+   "ru": "Повторение статьи"
+  },
+  "idx.h_status": {
+   "en": "Data status",
+   "ru": "Статус данных"
+  },
+  "idx.fx_title": {
+   "en": "USD/KZT exchange rate (KZT view)",
+   "ru": "Курс USD/KZT (режим KZT)"
+  },
+  "idx.fx_source": {
+   "en": "Source",
+   "ru": "Источник"
+  },
+  "idx.fx_file": {
+   "en": "Raw file, pull date",
+   "ru": "Исходный файл, дата загрузки"
+  },
+  "idx.fx_used": {
+   "en": "Dates used",
+   "ru": "Использованные даты"
+  },
+  "idx.fx_timing": {
+   "en": "Rate timing",
+   "ru": "Время установления курса"
+  },
+  "idx.fx_missing": {
+   "en": "Missing dates",
+   "ru": "Пропущенные даты"
+  },
+  "idx.fx_manual": {
+   "en": "Hand-entered rate",
+   "ru": "Курс, введённый вручную"
+  },
+  "idx.fx_notused": {
+   "en": "Not used",
+   "ru": "Не используется"
+  },
+  "idx.footer_method": {
+   "en": "Method: Mukherji, S. (2022). The Asset Class of Bitcoin and Its Contributions to Investment Portfolios. <em>Journal of Business and Accounting</em>, 15(1), 2–19.",
+   "ru": "Метод: Mukherji, S. (2022). The Asset Class of Bitcoin and Its Contributions to Investment Portfolios. <em>Journal of Business and Accounting</em>, 15(1), 2–19."
+  },
+  "app.metric": {
+   "en": "Metric",
+   "ru": "Показатель"
+  },
+  "app.usd_only": {
+   "en": "USD only",
+   "ru": "только USD"
+  },
+  "app.start_of_window": {
+   "en": "start of window",
+   "ru": "начало окна"
+  },
+  "app.not_recovered": {
+   "en": "not recovered",
+   "ru": "не восстановилась"
+  },
+  "app.g_return": {
+   "en": "Return",
+   "ru": "Доходность"
+  },
+  "app.arith_mean": {
+   "en": "Arithmetic mean return × 12",
+   "ru": "Средняя арифметическая доходность × 12"
+  },
+  "app.g_risk": {
+   "en": "Risk",
+   "ru": "Риск"
+  },
+  "app.vol_ann": {
+   "en": "Annualised volatility (SD × √12)",
+   "ru": "Годовая волатильность (SD × √12)"
+  },
+  "app.vol_month": {
+   "en": "Monthly volatility (SD)",
+   "ru": "Месячная волатильность (SD)"
+  },
+  "app.dd_peak": {
+   "en": "Drawdown peak (month-end)",
+   "ru": "Пик перед просадкой (конец месяца)"
+  },
+  "app.dd_trough": {
+   "en": "Drawdown trough (month-end)",
+   "ru": "Дно просадки (конец месяца)"
+  },
+  "app.dd_recovery": {
+   "en": "Recovered to peak (month-end)",
+   "ru": "Восстановление до пика (конец месяца)"
+  },
+  "app.worst_month_date": {
+   "en": "Worst month date",
+   "ru": "Дата худшего месяца"
+  },
+  "app.beta": {
+   "en": "Beta vs SPY",
+   "ru": "Бета к SPY"
+  },
+  "app.beta_se": {
+   "en": "Beta standard error",
+   "ru": "Стандартная ошибка беты"
+  },
+  "app.g_risk_adj": {
+   "en": "Risk-adjusted",
+   "ru": "С поправкой на риск"
+  },
+  "app.sharpe_ann": {
+   "en": "Sharpe ratio (annualised)",
+   "ru": "Коэффициент Шарпа (годовой)"
+  },
+  "app.sharpe_m": {
+   "en": "Sharpe ratio (monthly)",
+   "ru": "Коэффициент Шарпа (месячный)"
+  },
+  "app.sortino_ann": {
+   "en": "Sortino ratio (annualised)",
+   "ru": "Коэффициент Сортино (годовой)"
+  },
+  "app.sortino_m": {
+   "en": "Sortino ratio (monthly)",
+   "ru": "Коэффициент Сортино (месячный)"
+  },
+  "app.upr": {
+   "en": "Upside potential ratio",
+   "ru": "Коэффициент потенциала роста"
+  },
+  "app.g_dist": {
+   "en": "Distribution",
+   "ru": "Распределение"
+  },
+  "app.skew": {
+   "en": "Skewness",
+   "ru": "Асимметрия"
+  },
+  "app.kurt": {
+   "en": "Excess kurtosis",
+   "ru": "Эксцесс"
+  },
+  "app.jb": {
+   "en": "Jarque–Bera statistic",
+   "ru": "Статистика Жарка–Бера"
+  },
+  "app.jb_p": {
+   "en": "Jarque–Bera p-value",
+   "ru": "p-значение Жарка–Бера"
+  },
+  "app.weights": {
+   "en": "Weights: SPY {spy}, BOND {bond}, BTC {btc} (the 60:40 split of the rest is kept).",
+   "ru": "Веса: SPY {spy}, BOND {bond}, BTC {btc} (остаток делится в пропорции 60:40)."
+  },
+  "app.h_window": {
+   "en": "{label} ({n} monthly returns; growth starts at {unit} on {date}), {reb}, {cur}.",
+   "ru": "{label} (месячных доходностей: {n}; рост начинается с {unit} на {date}), {reb}, {cur}."
+  },
+  "app.reb_monthly": {
+   "en": "monthly rebalancing",
+   "ru": "ежемесячная ребалансировка"
+  },
+  "app.reb_none": {
+   "en": "buy-and-hold",
+   "ru": "купить и держать"
+  },
+  "app.h_currency_kzt": {
+   "en": "KZT: USD results converted with the National Bank of Kazakhstan official USD/KZT rate (see below).",
+   "ru": "KZT: результаты в USD пересчитаны по официальному курсу USD/KZT Национального банка Казахстана (см. ниже)."
+  },
+  "app.src_series": {
+   "en": "Series",
+   "ru": "Ряд"
+  },
+  "app.src_ticker": {
+   "en": "Ticker",
+   "ru": "Тикер"
+  },
+  "app.src_source": {
+   "en": "Source",
+   "ru": "Источник"
+  },
+  "app.src_adjusted": {
+   "en": "Adjusted",
+   "ru": "Скорректирован"
+  },
+  "app.src_currency": {
+   "en": "Currency",
+   "ru": "Валюта"
+  },
+  "app.src_pulled": {
+   "en": "Pulled at (UTC)",
+   "ru": "Загружено (UTC)"
+  },
+  "app.src_raw": {
+   "en": "Raw file",
+   "ru": "Исходный файл"
+  },
+  "app.h_available": {
+   "en": "{first} to {last} ({n} monthly returns).",
+   "ru": "{first} – {last} (месячных доходностей: {n})."
+  },
+  "app.online": {
+   "en": "Online: data pulled {date} (UTC).",
+   "ru": "Онлайн: данные загружены {date} (UTC)."
+  },
+  "app.fx_file": {
+   "en": "{file}, pulled {date}{off}",
+   "ru": "{file}, загружен {date}{off}"
+  },
+  "app.fx_offline": {
+   "en": " (offline: saved file)",
+   "ru": " (офлайн: сохранённый файл)"
+  },
+  "app.fx_off": {
+   "en": "No USD/KZT data available: the KZT view is off.",
+   "ru": "Нет данных USD/KZT: режим KZT выключен."
+  },
+  "app.no_result": {
+   "en": "No result for this choice: see the message above.",
+   "ru": "Нет результата для этого выбора: см. сообщение выше."
+  },
+  "app.no_api": {
+   "en": "Could not reach the API: {msg}. Start the app with \"Rscript run.R\".",
+   "ru": "Не удалось связаться с API: {msg}. Запустите приложение командой «Rscript run.R»."
+  },
+  "rl.title": {
+   "en": "Rule Lab",
+   "ru": "Лаборатория правила"
+  },
+  "rl.question": {
+   "en": "Volatility-targeted 60/40 + 5% BTC (SD of the last 12 months, target 10% a year, no leverage) versus the same portfolio always fully invested.",
+   "ru": "60/40 + 5% BTC с таргетированием волатильности (SD последних 12 месяцев, цель 10% в год, без плеча) против того же портфеля, всегда вложенного полностью."
+  },
+  "rl.links": {
+   "en": "<a href=\"index.html\">&larr; Back to Bitcoin Sleeve Lab</a> · Rules: RULE_CARD.md · Decisions: DECISIONS.md",
+   "ru": "<a href=\"index.html\">&larr; Назад в Bitcoin Sleeve Lab</a> · Правила: RULE_CARD.md · Решения: DECISIONS.md"
+  },
+  "rl.costs": {
+   "en": "Costs per unit of turnover",
+   "ru": "Издержки на единицу оборота"
+  },
+  "rl.cost_gross": {
+   "en": "Gross (0%)",
+   "ru": "Без издержек (0%)"
+  },
+  "rl.cost_c01": {
+   "en": "0.1% (main)",
+   "ru": "0.1% (основной)"
+  },
+  "rl.cost_c05": {
+   "en": "0.5%",
+   "ru": "0.5%"
+  },
+  "rl.costs_hint": {
+   "en": "Changes the rule rows and the rule line. The benchmark never trades, so it pays no cost.",
+   "ru": "Меняет строки и линию правила. Бенчмарк никогда не торгует, поэтому издержек не платит."
+  },
+  "rl.trials": {
+   "en": "Trials logged (trials.csv)",
+   "ru": "Записано попыток (trials.csv)"
+  },
+  "rl.test_period": {
+   "en": "Test period",
+   "ru": "Тестовый период"
+  },
+  "rl.verdict": {
+   "en": "Verdict",
+   "ru": "Вердикт"
+  },
+  "rl.verdict_hint": {
+   "en": "Written by the team in RESULT_CARD.md (section \"Verdict\"), shown here as written.",
+   "ru": "Написан командой в RESULT_CARD.md (раздел «Verdict»), показан как есть, на английском."
+  },
+  "rl.train": {
+   "en": "Train",
+   "ru": "Обучение"
+  },
+  "rl.validation": {
+   "en": "Validation",
+   "ru": "Валидация"
+  },
+  "rl.test": {
+   "en": "Test",
+   "ru": "Тест"
+  },
+  "rl.sharpe_hint": {
+   "en": "Sharpe = mean(r − rf) / sd(r) × √12 (GA1, Mukherji 2022), ± Lo (2002) standard error. Interval: paired circular block bootstrap (block 6, 2000 draws). Switches: months where the position moved by more than 5 percentage points. \"–\" = not computed for this cost in the evidence files.",
+   "ru": "Шарп = mean(r − rf) / sd(r) × √12 (GA1, Mukherji 2022), ± стандартная ошибка Lo (2002). Интервал: парный круговой блочный бутстрэп (блок 6, 2000 выборок). Переключения: месяцы, когда позиция изменилась больше чем на 5 процентных пунктов. «–» = для этих издержек не рассчитано в файлах evidence."
+  },
+  "rl.wealth_title": {
+   "en": "Growth of $1, Oct 2015 – Sep 2026",
+   "ru": "Рост $1, окт 2015 – сен 2026"
+  },
+  "rl.wealth_hint": {
+   "en": "Train Oct 2015 – Dec 2020, validation Jan 2021 – Dec 2022, test Jan 2023 – Sep 2026 (opened once). Source: evidence/wealth_series.csv.",
+   "ru": "Обучение окт 2015 – дек 2020, валидация янв 2021 – дек 2022, тест янв 2023 – сен 2026 (открыт один раз). Источник: evidence/wealth_series.csv."
+  },
+  "rl.final_title": {
+   "en": "Final project: post-freeze, descriptive only",
+   "ru": "Финальный проект: после заморозки, только описательно"
+  },
+  "rl.final_hint": {
+   "en": "Added after GA2 feedback. The rule and its parameters are unchanged (tag freeze-ga2); nothing below was used to choose a setting, and nothing is counted as a trial. Only 144 monthly observations (75 in train): these tests have low power.",
+   "ru": "Добавлено после отзыва на GA2. Правило и его параметры не менялись (тег freeze-ga2); ничто ниже не использовалось для выбора настроек и не считается попыткой. Всего 144 месячных наблюдения (75 в обучении): мощность этих тестов низкая."
+  },
+  "rl.diag_title": {
+   "en": "Diagnostics",
+   "ru": "Диагностика"
+  },
+  "rl.diag_train": {
+   "en": "Train (Oct 2014 – Dec 2020)",
+   "ru": "Обучение (окт 2014 – дек 2020)"
+  },
+  "rl.diag_full": {
+   "en": "Full (Oct 2014 – Sep 2026)",
+   "ru": "Вся выборка (окт 2014 – сен 2026)"
+  },
+  "rl.diag_hint": {
+   "en": "Ljung-Box on returns (autocorrelation) and on squared returns (volatility clustering); ARCH-LM (Engle): r² on 6 lags of r², LM = n·R². Forecast rows: frozen SD-12 forecast at month t against |r(t+1)|·√12, versus one constant = train volatility of the same series (in-sample on train). Small p-value = evidence against \"no pattern\". Source: evidence/diagnostics.csv (R/diagnostics.R).",
+   "ru": "Льюнг–Бокс на доходностях (автокорреляция) и на квадратах доходностей (кластеризация волатильности); ARCH-LM (Энгл): r² на 6 лагах r², LM = n·R². Строки прогноза: замороженный прогноз SD-12 в месяц t против |r(t+1)|·√12, в сравнении с одной константой = волатильность того же ряда в обучении (на обучении — внутри выборки). Малое p-значение = свидетельство против «нет закономерности». Источник: evidence/diagnostics.csv (R/diagnostics.R)."
+  },
+  "rl.corr_title": {
+   "en": "Rolling 24-month correlations (log returns)",
+   "ru": "Скользящие 24-месячные корреляции (лог-доходности)"
+  },
+  "rl.corr_hint": {
+   "en": "Each point uses the 24 months up to that month only. Source: evidence/rolling_corr.csv.",
+   "ru": "Каждая точка использует только 24 месяца до этого месяца включительно. Источник: evidence/rolling_corr.csv."
+  },
+  "rl.vol_title": {
+   "en": "Rolling 12-month annualised volatility",
+   "ru": "Скользящая 12-месячная годовая волатильность"
+  },
+  "rl.vol_hint": {
+   "en": "SD of the last 12 monthly returns × √12, the same number the rule uses as its forecast for the portfolio. The rule's target is 10%. Source: evidence/rolling_vol.csv.",
+   "ru": "SD последних 12 месячных доходностей × √12 — то же число, которое правило использует как прогноз для портфеля. Цель правила — 10%. Источник: evidence/rolling_vol.csv."
+  },
+  "rl.ledger_title": {
+   "en": "Forward ledger",
+   "ru": "Журнал сигналов вперёд"
+  },
+  "rl.ledger_hint": {
+   "en": "One line per data update, written by R/forward_ledger.R with the frozen rule: signal (forecast σ, annual) at the end of the data month and the position w for the month after it. The first line uses data through Sep 2026, so its month (Oct 2026) had already passed when it was written: it is a true forward record only from the next data pull. Source: forward_ledger.csv.",
+   "ru": "Одна строка на каждое обновление данных, пишет R/forward_ledger.R замороженным правилом: сигнал (прогноз σ, годовой) в конце месяца данных и позиция w на следующий месяц. Первая строка использует данные по сен 2026, поэтому её месяц (окт 2026) уже прошёл, когда она была записана: настоящей записью «вперёд» журнал станет со следующей загрузки данных. Источник: forward_ledger.csv."
+  },
+  "rl.fresh_title": {
+   "en": "Fresh series (rehearsal)",
+   "ru": "Новый ряд (репетиция)"
+  },
+  "rl.fresh_hint": {
+   "en": "The frozen rule on one other price series versus buy-and-hold of the same series, same months (Rscript R/run_fresh.R; contract in DATA_CONTRACT.md). Rehearsal on GLD built from data we already had: it shows the pipeline works, it is not new evidence for the rule. Source: evidence/fresh/E1.csv; data checks in evidence/fresh/data_log.txt.",
+   "ru": "Замороженное правило на другом ценовом ряде против стратегии «купить и держать» того же ряда за те же месяцы (Rscript R/run_fresh.R; контракт в DATA_CONTRACT.md). Репетиция на GLD из уже имевшихся данных: показывает, что конвейер работает, но не является новым свидетельством в пользу правила. Источник: evidence/fresh/E1.csv; проверки данных в evidence/fresh/data_log.txt."
+  },
+  "rl.footer_source": {
+   "en": "Source of every number: evidence/ files (R/evidence.R, R/evidence_test.R, R/evidence_series.R) and trials.csv. Data: Yahoo Finance adjusted close, USD, monthly.",
+   "ru": "Источник каждого числа: файлы evidence/ (R/evidence.R, R/evidence_test.R, R/evidence_series.R) и trials.csv. Данные: скорректированные цены закрытия Yahoo Finance, USD, помесячно."
+  },
+  "rl.time_in_market": {
+   "en": "Time in market (avg. w)",
+   "ru": "Время в рынке (средняя w)"
+  },
+  "rl.turnover": {
+   "en": "Turnover per year",
+   "ru": "Оборот в год"
+  },
+  "rl.switches": {
+   "en": "Switches > 5 pp",
+   "ru": "Переключения > 5 п.п."
+  },
+  "rl.sharpe_se": {
+   "en": "Sharpe ± SE (annual)",
+   "ru": "Шарп ± SE (годовой)"
+  },
+  "rl.rule": {
+   "en": "Rule",
+   "ru": "Правило"
+  },
+  "rl.benchmark": {
+   "en": "Benchmark",
+   "ru": "Бенчмарк"
+  },
+  "rl.sharpe_diff": {
+   "en": "Sharpe difference (rule − benchmark) [95% interval]",
+   "ru": "Разница Шарпа (правило − бенчмарк) [95% интервал]"
+  },
+  "rl.sample_title": {
+   "en": "{sample}: {start} to {end} ({n} months)",
+   "ru": "{sample}: {start} – {end} ({n} мес.)"
+  },
+  "rl.rule_line": {
+   "en": "Rule ({cost})",
+   "ru": "Правило ({cost})"
+  },
+  "rl.bench_line": {
+   "en": "Benchmark 57/38/5, always invested",
+   "ru": "Бенчмарк 57/38/5, всегда вложен"
+  },
+  "rl.trial_detail": {
+   "en": "train {a} · validation {b} · test {c}",
+   "ru": "обучение {a} · валидация {b} · тест {c}"
+  },
+  "rl.test_opened": {
+   "en": "Opened once on {d}, after tag freeze-ga2.",
+   "ru": "Открыт один раз {d}, после тега freeze-ga2."
+  },
+  "rl.verdict_missing": {
+   "en": "Not written yet: the team writes the verdict in RESULT_CARD.md, section \"Verdict\".",
+   "ru": "Ещё не написан: команда пишет вердикт в RESULT_CARD.md, раздел «Verdict»."
+  },
+  "rl.load_error": {
+   "en": "Could not load the Rule Lab data: {msg}",
+   "ru": "Не удалось загрузить данные лаборатории правила: {msg}"
+  },
+  "rl.diag_missing": {
+   "en": "evidence/diagnostics.csv not found.",
+   "ru": "Файл evidence/diagnostics.csv не найден."
+  },
+  "rl.d_series": {
+   "en": "Series",
+   "ru": "Ряд"
+  },
+  "rl.d_test": {
+   "en": "Test",
+   "ru": "Тест"
+  },
+  "rl.d_lag": {
+   "en": "Lag",
+   "ru": "Лаг"
+  },
+  "rl.d_stat": {
+   "en": "Statistic / value",
+   "ru": "Статистика / значение"
+  },
+  "rl.d_p": {
+   "en": "p-value",
+   "ru": "p-значение"
+  },
+  "rl.l_written": {
+   "en": "Written",
+   "ru": "Записано"
+  },
+  "rl.l_through": {
+   "en": "Data through",
+   "ru": "Данные по"
+  },
+  "rl.l_signal": {
+   "en": "Signal: forecast σ (annual)",
+   "ru": "Сигнал: прогноз σ (годовой)"
+  },
+  "rl.l_position": {
+   "en": "Position w next month",
+   "ru": "Позиция w на следующий месяц"
+  },
+  "rl.l_commit": {
+   "en": "Commit",
+   "ru": "Коммит"
+  },
+  "rl.var5": {
+   "en": "5% VaR (monthly)",
+   "ru": "5% VaR (месячный)"
+  },
+  "rl.diff_bh": {
+   "en": "Sharpe difference vs buy-and-hold [95% interval]",
+   "ru": "Разница Шарпа с «купить и держать» [95% интервал]"
+  },
+  "rl.fresh_file": {
+   "en": "File: {file} · months {a} to {b} ({n})",
+   "ru": "Файл: {file} · месяцы {a} – {b} ({n})"
+  },
+  "ab.title": {
+   "en": "About: Bitcoin Sleeve Lab",
+   "ru": "О проекте: Bitcoin Sleeve Lab"
+  },
+  "ab.h1": {
+   "en": "About",
+   "ru": "О проекте"
+  },
+  "ab.q_ga1": {
+   "en": "Question (Bitcoin Sleeve Lab)",
+   "ru": "Вопрос (Bitcoin Sleeve Lab)"
+  },
+  "ab.q_rule": {
+   "en": "Question (Rule Lab)",
+   "ru": "Вопрос (лаборатория правила)"
+  },
+  "ab.rule": {
+   "en": "The rule in one sentence",
+   "ru": "Правило одним предложением"
+  },
+  "ab.verdict": {
+   "en": "Verdict",
+   "ru": "Вердикт"
+  },
+  "ab.docs": {
+   "en": "Documents and code",
+   "ru": "Документы и код"
+  },
+  "ab.verdict_source": {
+   "en": "Source: {src}, as written by the team.",
+   "ru": "Источник: {src}, как написала команда (на английском)."
+  },
+  "ab.local_app": {
+   "en": "Full local app: {x}.",
+   "ru": "Полное локальное приложение: {x}."
+  },
+  "ab.load_error": {
+   "en": "Could not load the About data: {msg}",
+   "ru": "Не удалось загрузить данные страницы: {msg}"
+  },
+  "ab.not_written": {
+   "en": "Not written yet.",
+   "ru": "Ещё не написан."
+  }
+ },
+ "phrases": {
+  "Jan": "янв",
+  "Feb": "фев",
+  "Mar": "мар",
+  "Apr": "апр",
+  "May": "май",
+  "Jun": "июн",
+  "Jul": "июл",
+  "Aug": "авг",
+  "Sep": "сен",
+  "Oct": "окт",
+  "Nov": "ноя",
+  "Dec": "дек",
+  "Historical simulation, not a forecast, not investment advice.": "Историческая симуляция, не прогноз и не инвестиционный совет.",
+  " in tenge": " в тенге",
+  ", KZT at the NBK official rate": ", KZT по официальному курсу НБК",
+  "monthly rebalancing": "ежемесячная ребалансировка",
+  "buy-and-hold (no rebalancing)": "купить и держать (без ребалансировки)",
+  "Returns, volatility, drawdowns and growth are in tenge: each month's USD return is converted with the NBK official USD/KZT rate on the month-end dates. Sharpe, Sortino and upside potential are shown in USD only, because the risk-free rate (SHV) is a dollar rate. Beta is against SPY in tenge.": "Доходности, волатильность, просадки и рост — в тенге: долларовая доходность каждого месяца пересчитана по официальному курсу USD/KZT НБК на даты конца месяца. Шарп, Сортино и коэффициент потенциала роста показаны только в USD, потому что безрисковая ставка (SHV) долларовая. Бета — к SPY в тенге.",
+  "USD": "USD",
+  "Monthly. Month-end = last SPY trading day of each complete month; BTC close on that day.": "Помесячно. Конец месяца = последний торговый день SPY в каждом полном месяце; цена закрытия BTC в этот день.",
+  "SHV (iShares Short Treasury Bond ETF) monthly return.": "Месячная доходность SHV (iShares Short Treasury Bond ETF).",
+  "SPY, BOND, SHV, GLD are surviving ETFs; BTC is the surviving leading cryptocurrency: thousands of others failed.": "SPY, BOND, SHV, GLD — выжившие ETF; BTC — выжившая ведущая криптовалюта: тысячи других исчезли.",
+  "Method follows Mukherji (2022). Our window starts Oct 2014 (Yahoo BTC data), not May 2013, and uses Yahoo BTC-USD instead of CoinMarketCap, so numbers will not equal the paper's tables exactly. Weights are a fixed 0-10% grid, not optimised.": "Метод следует Mukherji (2022). Наше окно начинается в окт 2014 (данные BTC на Yahoo), а не в мае 2013, и использует Yahoo BTC-USD вместо CoinMarketCap, поэтому числа не совпадут с таблицами статьи точно. Веса — фиксированная сетка 0-10%, без оптимизации.",
+  "Yahoo Finance via quantmod::getSymbols": "Yahoo Finance через quantmod::getSymbols",
+  "yes (adjusted close)": "да (скорректированная цена закрытия)",
+  "n/a (no dividends or splits)": "н/п (нет дивидендов и сплитов)",
+  "USD/KZT (tenge per 1 US dollar)": "USD/KZT (тенге за 1 доллар США)",
+  "National Bank of Kazakhstan, official rate, https://nationalbank.kz/rss/get_rates.cfm?fdate=DD.MM.YYYY": "Национальный банк Казахстана, официальный курс, https://nationalbank.kz/rss/get_rates.cfm?fdate=DD.MM.YYYY",
+  "The NBK official rate for date D is set the day before (on D − 1).": "Официальный курс НБК на дату D устанавливается накануне (в день D − 1).",
+  "Yahoo KZT=X is not used: it disagrees with the official NBK rate.": "Yahoo KZT=X не используется: он расходится с официальным курсом НБК.",
+  "No month-end dates are missing.": "Пропущенных дат конца месяца нет.",
+  "Gross (0%)": "Без издержек (0%)",
+  "Net 0.1% (main)": "С издержками 0.1% (основной)",
+  "Net 0.5%": "С издержками 0.5%",
+  "Ljung-Box returns": "Льюнг–Бокс, доходности",
+  "Ljung-Box squared returns": "Льюнг–Бокс, квадраты доходностей",
+  "ARCH-LM (n*R^2)": "ARCH-LM (n*R^2)",
+  "Forecast SD12: corr(sigma_hat_t, |r_t+1|*sqrt12)": "Прогноз SD12: corr(sigma_hat_t, |r_t+1|*sqrt12)",
+  "Forecast SD12: RMSE": "Прогноз SD12: RMSE",
+  "Forecast naive constant: corr": "Наивная константа: corr",
+  "Forecast naive constant: RMSE": "Наивная константа: RMSE",
+  "Portfolio 57/38/5": "Портфель 57/38/5",
+  "Rule SD-12 net 0.1%": "Правило SD-12, издержки 0.1%",
+  "Rule SD-12 gross": "Правило SD-12, без издержек",
+  "Buy-and-hold": "Купить и держать",
+  "What does adding 0-10% Bitcoin do to a 60/40 stock-bond portfolio's return, volatility and worst fall?": "Что делает добавление 0-10% биткоина с доходностью, волатильностью и худшим падением портфеля 60/40 из акций и облигаций?",
+  "At the end of each month, hold min(1, 10% / sigma_hat) of the 57% SPY / 38% BOND / 5% BTC portfolio for the next month and the rest in SHV (cash), where sigma_hat = standard deviation of the portfolio's last 12 monthly returns x sqrt(12); cost 0.1% per unit of turnover; no leverage.": "В конце каждого месяца держать на следующий месяц долю min(1, 10% / sigma_hat) в портфеле 57% SPY / 38% BOND / 5% BTC, а остаток — в SHV (кэш), где sigma_hat = стандартное отклонение последних 12 месячных доходностей портфеля x sqrt(12); издержки 0.1% на единицу оборота; без плеча.",
+  "RESULT_CARD.md, section Verdict": "RESULT_CARD.md, раздел Verdict",
+  "Repository (branch ga2)": "Репозиторий (ветка ga2)",
+  "Rscript run.R (full app with any start and end month; see README.md)": "Rscript run.R (полное приложение с любым начальным и конечным месяцем; см. README.md)"
+ },
+ "patterns": [
+  {
+   "name": "headline",
+   "re": "^With (\\S+%) Bitcoin, the worst fall( in tenge)? was (\\S+%) instead of (\\S+%) \\((\\S+) pp\\), (.+?), (monthly rebalancing|buy-and-hold \\(no rebalancing\\))(, KZT at the NBK official rate)?\\.$",
+   "ru": "С долей биткоина $1 худшее падение$2 составило $3 вместо $4 ($5 п.п.), $6, $7$8."
+  },
+  {
+   "name": "detail",
+   "re": "^Annualised return \\(CAGR\\) (\\S+%) vs (\\S+%) \\((\\S+) pp\\); annualised volatility (\\S+%) vs (\\S+%) \\((\\S+) pp\\)\\.$",
+   "ru": "Годовая доходность (CAGR) $1 против $2 ($3 п.п.); годовая волатильность $4 против $5 ($6 п.п.)."
+  },
+  {
+   "name": "window_label",
+   "re": "^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\\d{4}) – (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\\d{4})$",
+   "ru": "$1 $2 – $3 $4"
+  },
+  {
+   "name": "dates_dropped",
+   "re": "^(\\d+) month-end dates were dropped in the join \\((\\d+) of them inside the window\\); months before the first common month have no Bitcoin price on Yahoo \\(BTC-USD starts (\\d+) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\\d{4})\\)\\.$",
+   "ru": "При объединении выпали даты конца месяца: $1 (внутри окна: $2); для месяцев до первого общего месяца на Yahoo нет цены биткоина (BTC-USD начинается $3 $4 $5)."
+  },
+  {
+   "name": "fx_used",
+   "re": "^Exact month-end dates only, (\\S+) to (\\S+); a missing official rate is never filled\\.$",
+   "ru": "Только точные даты конца месяца, $1 – $2; пропущенный официальный курс никогда не заполняется."
+  },
+  {
+   "name": "fx_manual",
+   "re": "^Entered by hand \\(the NBK RSS feed returns no rate for this date\\): (\\S+) = (\\S+) KZT per USD, official NBK rate as published at (\\S+) \\(raw file (\\S+)\\)\\. The last rate the feed does return, (\\S+) = (\\S+), differs by (\\S+)\\.$",
+   "ru": "Введён вручную (RSS-лента НБК не отдаёт курс на эту дату): $1 = $2 KZT за USD, официальный курс НБК, опубликованный на $3 (исходный файл $4). Последний курс, который лента отдаёт, $5 = $6, отличается на $7."
+  },
+  {
+   "name": "fx_missing",
+   "re": "^No NBK rate for (.+): a KZT window cannot include that month-end\\.$",
+   "ru": "Нет курса НБК на $1: окно в KZT не может включать эту дату конца месяца."
+  },
+  {
+   "name": "offline_both",
+   "re": "^(Offline: using saved data pulled on \\S+\\.) (Offline: USD/KZT from the saved file .+)$",
+   "ru": "$1 $2"
+  },
+  {
+   "name": "offline",
+   "re": "^Offline: using saved data pulled on (\\S+)\\.$",
+   "ru": "Офлайн: используются сохранённые данные, загруженные $1."
+  },
+  {
+   "name": "offline_fx",
+   "re": "^Offline: USD/KZT from the saved file (\\S+) \\(pulled on (\\S+)\\)\\.$",
+   "ru": "Офлайн: USD/KZT из сохранённого файла $1 (загружен $2)."
+  },
+  {
+   "name": "err_short",
+   "re": "^The window has (\\d+) months; at least (\\d+) are needed\\.$",
+   "ru": "В окне месяцев: $1; нужно не меньше $2."
+  },
+  {
+   "name": "err_order",
+   "re": "^start \\((\\S+)\\) must be before end \\((\\S+)\\)\\.$",
+   "ru": "Начало ($1) должно быть раньше конца ($2)."
+  },
+  {
+   "name": "err_range",
+   "re": "^The window must lie between (\\S+) and (\\S+)\\.$",
+   "ru": "Окно должно лежать между $1 и $2."
+  },
+  {
+   "name": "err_kzt",
+   "re": "^KZT view: the National Bank of Kazakhstan has no official USD/KZT rate for (.+), so this window cannot be shown in tenge\\. Choose a window that does not include that month-end, or switch to USD\\.$",
+   "ru": "Режим KZT: у Национального банка Казахстана нет официального курса USD/KZT на $1, поэтому это окно нельзя показать в тенге. Выберите окно без этой даты конца месяца или переключитесь на USD."
+  }
+ ],
+ "team": {
+  "verdict": {
+   "source": "RESULT_CARD.md, section Verdict",
+   "en": "The difference in Sharpe (-0.066, interval [-0.180, 0.060]) is not distinguishable from zero. The rule mainly changes risk. Survives start dates: yes – at all three start dates in E4 (-0.063, -0.131, -0.166) the Sharpe difference stays negative, so the conclusion that the rule lags does not change. Neighbours: plateau – the 12-month window is not an isolated lucky peak: in train it is close to the 6-month window (-0.108 vs -0.142), and in validation close to the 24-month window (-0.109 vs -0.078) and even behind the 6-month window (+0.117). By our R8 we drop the rule.",
+   "ru_summary": "Разница коэффициентов Шарпа неотличима от нуля; правило в основном меняет риск; вывод не меняется ни от даты старта, ни от соседних окон; по нашему правилу отказа мы отказываемся от правила."
+  },
+  "question_rule": {
+   "source": "RULE_CARD.md, section R1 Question",
+   "en": "If we had held 60/40 + 5% BTC, but moved part of the money to cash\nwhenever the forecast volatility of the portfolio was above 10% a year,\nwould we have been better off than always holding the portfolio fully,\nand how sure are we?",
+   "ru_summary": "Было бы нам лучше, если бы при высокой прогнозной волатильности часть денег уходила в кэш, по сравнению с портфелем, всегда вложенным полностью, и насколько мы в этом уверены?"
+  }
+ }
+}

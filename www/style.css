@@ -111,3 +111,9 @@ tr.group td { font-weight: 700; background: var(--bg); text-align: left; }
   .facts { grid-template-columns: 1fr; }
   .facts dd { margin-bottom: 6px; }
 }
+
+/* RU / EN language switch (www/i18n.js) */
+.lang-switch { float: right; display: flex; gap: 4px; margin-top: 4px; }
+.lang-switch button { padding: 3px 10px; font-size: 0.85rem; background: transparent; color: var(--text); border: 1px solid var(--muted); border-radius: 6px; cursor: pointer; }
+.lang-switch button[aria-pressed="true"] { background: var(--base); color: #fff; border-color: var(--base); }
+.team-summary { margin: 6px 0 0; font-style: italic; color: var(--muted); }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About: Bitcoin Sleeve Lab</title>
+  <title data-i18n="ab.title">About: Bitcoin Sleeve Lab</title>
   <link rel="stylesheet" href="style.css">
   <style>
     .about-text { white-space: pre-wrap; margin: 0; }
@@ -11,41 +11,44 @@
   </style>
 </head>
 <body>
-  <div class="banner banner-info static-banner">Static copy (GitHub Pages). <a href="index.html">Bitcoin Sleeve Lab</a> · <a href="rule_lab.html">Rule Lab</a> · <a href="about.html">About</a></div>
+  <div class="banner banner-info static-banner"><span data-i18n="static.copy">Static copy (GitHub Pages)</span>. <a href="index.html" data-i18n="common.nav_main">Bitcoin Sleeve Lab</a> · <a href="rule_lab.html" data-i18n="common.nav_rule_lab">Rule Lab</a> · <a href="about.html" data-i18n="common.nav_about">About</a></div>
   <div id="error-banner" class="banner banner-error" hidden></div>
   <header class="page-header">
     <div class="wrap">
-      <h1>About</h1>
-      <p class="disclaimer">Historical simulation, not a forecast, not investment advice.</p>
+      <h1 data-i18n="ab.h1">About</h1>
+      <p class="disclaimer" data-i18n="common.disclaimer">Historical simulation, not a forecast, not investment advice.</p>
     </div>
   </header>
   <main class="wrap">
     <section class="card">
-      <h2>Question (Bitcoin Sleeve Lab)</h2>
-      <p id="q-ga1" class="about-text">Loading…</p>
+      <h2 data-i18n="ab.q_ga1">Question (Bitcoin Sleeve Lab)</h2>
+      <p id="q-ga1" class="about-text" data-i18n="common.loading">Loading…</p>
     </section>
     <section class="card">
-      <h2>Question (Rule Lab)</h2>
+      <h2 data-i18n="ab.q_rule">Question (Rule Lab)</h2>
       <p id="q-rule" class="about-text"></p>
+      <p id="q-rule-ru" class="team-summary" hidden></p>
     </section>
     <section class="card">
-      <h2>The rule in one sentence</h2>
+      <h2 data-i18n="ab.rule">The rule in one sentence</h2>
       <p id="rule" class="about-text"></p>
     </section>
     <section class="card headline">
-      <h2>Verdict</h2>
+      <h2 data-i18n="ab.verdict">Verdict</h2>
       <p id="verdict" class="about-text"></p>
+      <p id="verdict-ru" class="team-summary" hidden></p>
       <p id="verdict-source" class="hint"></p>
     </section>
     <section class="card">
-      <h2>Documents and code</h2>
+      <h2 data-i18n="ab.docs">Documents and code</h2>
       <ul id="links" class="about-links"></ul>
       <p id="local-app" class="hint"></p>
     </section>
   </main>
   <footer class="wrap page-footer">
-    <p class="disclaimer">Historical simulation, not a forecast, not investment advice.</p>
+    <p class="disclaimer" data-i18n="common.disclaimer">Historical simulation, not a forecast, not investment advice.</p>
   </footer>
+  <script src="i18n.js"></script>
   <script src="about.js"></script>
 </body>
 </html>
