@@ -114,3 +114,8 @@ Untested / next: forward_ledger.csv needs a new line after each new data pull (R
 Changed: new R/fresh_fns.R, R/run_fresh.R, tests/testthat/test_fresh.R, DATA_CONTRACT.md, data/rehearsal/ (GLD rehearsal CSV + builder), evidence/fresh/ (GLD rehearsal output); DECISIONS.md. No change to R/core.R, parameters, trials.csv or data/raw
 Tests: 477 expectations passed, 0 failed, 0 skipped (69 tests, all 8 test files)
 Untested / next: a real unseen file from the examiner; non-ISO date formats stop the run by design
+
+## 2026-12-11  Claude Code, Opus 5.5  (student: Daniyar Abdukarimov)
+Changed: R/api.R (/api/rule_lab gains "final": diagnostics, rolling_corr, rolling_vol, ledger, fresh_e1 read as files); www/rule_lab.html, www/rule_lab.js (Diagnostics table with train/full toggle, rolling correlation and volatility charts, forward ledger, fresh series; formatting only); tests/testthat/test_rule_lab.R (page numbers = files); AI_USE.md (Final section). No change to R/core.R, parameters, evidence files or trials.csv
+Tests: 532 expectations passed, 0 failed, 0 skipped (71 tests, all 8 test files). Browser: Rule Lab loads with no console errors; train/full toggle switches the 36 diagnostics rows
+Untested / next: nothing open from this request

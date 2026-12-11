@@ -26,7 +26,7 @@ const ROWS = [
   ["Switches > 5 pp", (m) => fmtInt(m.sw_5pp)],
 ];
 
-const state = { data: null, cost: "c01", chart: null };
+const state = { data: null, cost: "c01", chart: null, diagSample: "TRAIN" };
 
 function drawTables() {
   const d = state.data;
@@ -84,6 +84,81 @@ function drawStatic() {
   }
 }
 
+// ---- Final project sections (files shown as they are; formatting only) -------------------------
+const fmtP = (x) => (isNum(x) ? (x < 0.0001 ? "< 0.0001" : x.toFixed(4)) : "–");
+const lineChart = (canvas, labels, series, yFmt) => new Chart($(canvas), {
+  type: "line",
+  data: { labels, datasets: series.map(([label, data, color]) => ({ label, data, borderColor: color, backgroundColor: color, spanGaps: false })) },
+  options: {
+    responsive: true, maintainAspectRatio: false, animation: false,
+    interaction: { mode: "index", intersect: false },
+    plugins: { legend: { position: "bottom" },
+      tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${yFmt(ctx.parsed.y)}` } } },
+    scales: { x: { ticks: { maxTicksLimit: 12 } }, y: { ticks: { callback: (v) => yFmt(v) } } },
+    elements: { point: { radius: 0 }, line: { borderWidth: 2 } },
+  },
+});
+
+function drawDiagnostics() {
+  const d = state.data.final.diagnostics;
+  if (!d) { $("table-diagnostics").innerHTML = "<tbody><tr><td>evidence/diagnostics.csv not found.</td></tr></tbody>"; return; }
+  let body = "";
+  for (let i = 0; i < d.sample.length; i += 1) {
+    if (d.sample[i] !== state.diagSample) continue;
+    const isForecast = d.test[i].startsWith("Forecast");
+    const stat = isForecast && d.test[i].endsWith("RMSE") ? fmtNum(d.statistic[i], 4)
+      : isForecast ? fmtNum(d.statistic[i], 3) : fmtNum(d.statistic[i], 2);
+    body += `<tr><td>${escapeHtml(d.series[i])}</td><td>${escapeHtml(d.test[i])}</td>` +
+      `<td class="cell-num">${fmtInt(d.lag[i])}</td><td class="cell-num">${fmtInt(d.n[i])}</td>` +
+      `<td class="cell-num">${stat}</td><td class="cell-num">${fmtP(d.p_value[i])}</td></tr>`;
+  }
+  $("table-diagnostics").innerHTML =
+    "<thead><tr><th>Series</th><th>Test</th><th>Lag</th><th>n</th><th>Statistic / value</th><th>p-value</th></tr></thead>" +
+    `<tbody>${body}</tbody>`;
+}
+
+function drawFinal() {
+  const f = state.data.final;
+  drawDiagnostics();
+  if (f.rolling_corr) {
+    const c = f.rolling_corr;
+    lineChart("chart-corr", c.date, [["SPY–BTC", c.SPY_BTC, "#b5651d"], ["SPY–BOND", c.SPY_BOND, "#2f5d8a"],
+      ["BTC–BOND", c.BTC_BOND, "#6b8e23"]], (v) => fmtNum(v));
+  }
+  if (f.rolling_vol) {
+    const v = f.rolling_vol;
+    lineChart("chart-vol", v.date, [["Portfolio 57/38/5", v.portfolio_57_38_5, "#2f5d8a"], ["BTC", v.BTC, "#b5651d"]],
+      (y) => fmtPct(y, 0));
+  }
+  if (f.ledger) {
+    const l = f.ledger;
+    const rows = l.date.map((_, i) => `<tr><td>${escapeHtml(l.date[i])}</td><td>${escapeHtml(l.data_through[i])}</td>` +
+      `<td class="cell-num">${fmtPct(l.signal_sigma_hat[i])}</td><td class="cell-num">${fmtPct(l.position_w[i], 1)}</td>` +
+      `<td><code>${escapeHtml(l.commit_hash[i].slice(0, 7))}</code></td></tr>`).join("");
+    $("table-ledger").innerHTML = "<thead><tr><th>Written</th><th>Data through</th><th>Signal: forecast σ (annual)</th>" +
+      "<th>Position w next month</th><th>Commit</th></tr></thead>" + `<tbody>${rows}</tbody>`;
+  }
+  if (f.fresh_e1) {
+    const e = f.fresh_e1;
+    $("fresh-file").textContent = `File: ${f.fresh_file || "–"} · months ${e.window_start[0]} to ${e.window_end[0]} (${e.n[0]})`;
+    const FRESH_ROWS = [
+      ["CAGR", (i) => fmtPct(e.cagr[i])],
+      ["Annualised volatility", (i) => fmtPct(e.vol[i])],
+      ["Sharpe ± SE (annual)", (i) => fmtSharpe(e.sharpe[i], e.sharpe_se[i])],
+      ["Maximum drawdown", (i) => fmtPct(e.mdd[i])],
+      ["Worst month", (i) => `${fmtPct(e.worst_month[i])} (${escapeHtml(e.worst_month_date[i])})`],
+      ["5% VaR (monthly)", (i) => fmtPct(e.var_5[i])],
+      ["Time in market (avg. w)", (i) => fmtPct(e.avg_position[i], 1)],
+      ["Sharpe difference vs buy-and-hold [95% interval]",
+        (i) => fmtInterval({ diff: e.sharpe_diff_vs_bh[i], lower: e.diff_ci_lower[i], upper: e.diff_ci_upper[i] })],
+    ];
+    const head = e.series.map((s) => `<th>${escapeHtml(s)}</th>`).join("");
+    const body = FRESH_ROWS.map(([label, g]) =>
+      `<tr><td>${label}</td>${e.series.map((_, i) => `<td class="cell-num">${g(i)}</td>`).join("")}</tr>`).join("");
+    $("table-fresh").innerHTML = `<thead><tr><th></th>${head}</tr></thead><tbody>${body}</tbody>`;
+  }
+}
+
 async function init() {
   try {
     const response = await fetch("/api/rule_lab");
@@ -93,9 +168,16 @@ async function init() {
     drawStatic();
     drawTables();
     drawChart();
+    drawFinal();
   } catch (e) {
     $("error-banner").textContent = `Could not load the Rule Lab data: ${e.message}`;
     $("error-banner").hidden = false;
+  }
+  for (const r of document.querySelectorAll('input[name="diag-sample"]')) {
+    r.addEventListener("change", () => {
+      state.diagSample = r.value;
+      if (state.data && state.data.final) drawDiagnostics();
+    });
   }
   for (const r of document.querySelectorAll('input[name="cost"]')) {
     r.addEventListener("change", () => {

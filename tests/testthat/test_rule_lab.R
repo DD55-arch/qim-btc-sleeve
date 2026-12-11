@@ -105,3 +105,47 @@ test_that("wealth_series.csv reproduces the frozen CAGRs of E1 and E3 on every s
     expect_equal(g("rule_net_0.005"), e3$cagr_rule[e3$sample == s & e3$cost == 0.005], tolerance = 1e-10)
   }
 })
+
+# ---- Final project (post-freeze, descriptive): page numbers = files ------------------------------
+test_that("/api/rule_lab final: diagnostics, rolling charts, forward ledger and fresh E1 equal their files", {
+  router <- plumber::pr(file.path(root, "R", "api.R"))
+  out <- rl_get(router, "/api/rule_lab")
+  expect_equal(out$status, 200)
+  f <- out$json$final
+  as_num <- function(v) vapply(v, num, 0)
+  as_chr <- function(v) vapply(v, function(x) if (is.null(x)) NA_character_ else as.character(x), "")
+
+  same_file <- function(api, file, info) {
+    expect_setequal(names(api), names(file))
+    for (k in names(file)) {
+      if (is.numeric(file[[k]]) || is.logical(file[[k]])) {
+        expect_identical(as_num(api[[k]]), as.numeric(file[[k]]), info = paste(info, k))
+      } else {
+        expect_identical(as_chr(api[[k]]), file[[k]], info = paste(info, k))
+      }
+    }
+  }
+  same_file(f$diagnostics, ev("diagnostics.csv"), "diagnostics")
+  same_file(f$rolling_corr, ev("rolling_corr.csv"), "rolling_corr")
+  same_file(f$rolling_vol, ev("rolling_vol.csv"), "rolling_vol")
+  same_file(f$fresh_e1, ev(file.path("fresh", "E1.csv")), "fresh E1")
+
+  led <- read.csv(file.path(root, "forward_ledger.csv"), stringsAsFactors = FALSE,
+                  colClasses = c(date = "character", data_through = "character", commit_hash = "character"))
+  same_file(f$ledger, led, "ledger")
+  expect_equal(length(f$ledger$date), nrow(led))                 # one row stays an array (not unboxed)
+  expect_true(all(nchar(as_chr(f$ledger$commit_hash)) == 40))
+
+  log1 <- grep("^\\[INFO\\] File: ", readLines(file.path(root, "evidence", "fresh", "data_log.txt")), value = TRUE)[1]
+  expect_equal(f$fresh_file, sub("^\\[INFO\\] File: ", "", log1))
+})
+
+test_that("Rule Lab page has the Final sections and rule_lab.js draws them from the API only", {
+  html <- paste(readLines(file.path(root, "www", "rule_lab.html"), warn = FALSE), collapse = "\n")
+  for (id in c("table-diagnostics", "chart-corr", "chart-vol", "table-ledger", "table-fresh")) {
+    expect_true(grepl(sprintf('id="%s"', id), html, fixed = TRUE), info = id)
+  }
+  js <- paste(readLines(file.path(root, "www", "rule_lab.js"), warn = FALSE), collapse = "\n")
+  expect_false(grepl("fetch\\((?!\"/api/rule_lab\")", js, perl = TRUE))   # the only data source is /api/rule_lab
+  expect_false(grepl("XMLHttpRequest|fetch\\([^)]*\\.csv", js))                # no file is read in the browser
+})

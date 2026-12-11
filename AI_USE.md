@@ -40,3 +40,13 @@ values, and the team reviewed each diff.
 [team: add the name of the student who ran each turn, and any text you edited by hand.]
 
 Report template and defense prep sheet drafted by Claude (chat), 4 Dec 2026; the team wrote the report and studied the prep sheet.
+
+## Final project
+
+| Date | Tool | Task | Where |
+|---|---|---|---|
+| 11 Dec 2026 | Claude (chat) | Drafted the Final DOSSIER (D1-D6) and decision memo; AI use permitted by the instructor for the retake. | DOSSIER, decision memo |
+| 11 Dec 2026 | Claude Code | Diagnostics, forward ledger, fresh-series pipeline, Rule Lab update. | R/diagnostics.R, R/diagnostics_fns.R, R/forward_ledger.R, R/fresh_fns.R, R/run_fresh.R, R/api.R, www/rule_lab.*, tests/testthat/test_diagnostics.R, test_fresh.R, test_rule_lab.R |
+
+11 Dec 2026, Claude (chat): drafted the Final DOSSIER (D1-D6) and decision memo; AI use permitted by the instructor for the retake.
+Claude Code: diagnostics, forward ledger, fresh-series pipeline, Rule Lab update.

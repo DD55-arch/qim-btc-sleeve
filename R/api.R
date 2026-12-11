@@ -369,6 +369,30 @@ verdict_text <- function() {
   trimws(paste(body[!grepl("^<!--.*-->$", trimws(body))], collapse = "\n"))
 }
 
+# Final project (post-freeze, descriptive): the files as they are, column by column. NA -> null. No maths here.
+# evidence/diagnostics.csv, rolling_corr.csv, rolling_vol.csv (R/diagnostics.R), forward_ledger.csv
+# (R/forward_ledger.R), evidence/fresh/E1.csv (R/run_fresh.R, GLD rehearsal). A missing file gives NULL.
+final_files <- function() {
+  cols <- function(path) {
+    if (!file.exists(path)) return(NULL)
+    x <- read.csv(path, stringsAsFactors = FALSE, check.names = FALSE)
+    lapply(as.list(x), I)                       # I(): keep arrays even for one row (unboxedJSON)
+  }
+  led_path <- file.path(QIM_ROOT, "forward_ledger.csv")
+  ledger <- if (file.exists(led_path)) {
+    l <- read.csv(led_path, stringsAsFactors = FALSE, colClasses = c(date = "character", data_through = "character",
+                                                                     commit_hash = "character"))
+    lapply(as.list(l), I)
+  } else NULL
+  fresh_log <- file.path(EV_DIR, "fresh", "data_log.txt")
+  list(diagnostics  = cols(file.path(EV_DIR, "diagnostics.csv")),
+       rolling_corr = cols(file.path(EV_DIR, "rolling_corr.csv")),
+       rolling_vol  = cols(file.path(EV_DIR, "rolling_vol.csv")),
+       ledger       = ledger,
+       fresh_e1     = cols(file.path(EV_DIR, "fresh", "E1.csv")),
+       fresh_file   = if (file.exists(fresh_log)) sub("^\\[INFO\\] File: ", "", grep("^\\[INFO\\] File: ", readLines(fresh_log), value = TRUE)[1]) else NULL)
+}
+
 #* Rule Lab: E1 (train / validation / test) by cost, Sharpe differences, trial counter, wealth series, verdict
 #* @get /api/rule_lab
 #* @serializer unboxedJSON list(digits = NA, na = "null")
@@ -406,6 +430,7 @@ function(res) {
                   c01 = w[["rule_net_0.001"]], c05 = w[["rule_net_0.005"]]),
     verdict = list(text = verdict, written = nchar(verdict) > 0, source = "RESULT_CARD.md, section Verdict"),
     test_opened_at = meta_test$opened_at,
+    final = final_files(),
     note = "Historical simulation, not a forecast, not investment advice."
   )
 }
