@@ -1,0 +1,27 @@
+{
+  "question_ga1": "What does adding 0-10% Bitcoin do to a 60/40 stock-bond portfolio's return, volatility and worst fall?",
+  "question_rule": "If we had held 60/40 + 5% BTC, but moved part of the money to cash\nwhenever the forecast volatility of the portfolio was above 10% a year,\nwould we have been better off than always holding the portfolio fully,\nand how sure are we?",
+  "rule_sentence": "At the end of each month, hold min(1, 10% / sigma_hat) of the 57% SPY / 38% BOND / 5% BTC portfolio for the next month and the rest in SHV (cash), where sigma_hat = standard deviation of the portfolio's last 12 monthly returns x sqrt(12); cost 0.1% per unit of turnover; no leverage.",
+  "verdict": "The difference in Sharpe (-0.066, interval [-0.180, 0.060]) is not distinguishable from zero. The rule mainly changes risk. Survives start dates: yes – at all three start dates in E4 (-0.063, -0.131, -0.166) the Sharpe difference stays negative, so the conclusion that the rule lags does not change. Neighbours: plateau – the 12-month window is not an isolated lucky peak: in train it is close to the 6-month window (-0.108 vs -0.142), and in validation close to the 24-month window (-0.109 vs -0.078) and even behind the 6-month window (+0.117). By our R8 we drop the rule.",
+  "verdict_source": "RESULT_CARD.md, section Verdict",
+  "links": [
+    {
+      "label": "RULE_CARD.md",
+      "url": "https://github.com/DD55-arch/qim-btc-sleeve/blob/ga2/RULE_CARD.md"
+    },
+    {
+      "label": "RESULT_CARD.md",
+      "url": "https://github.com/DD55-arch/qim-btc-sleeve/blob/ga2/RESULT_CARD.md"
+    },
+    {
+      "label": "DECISIONS.md",
+      "url": "https://github.com/DD55-arch/qim-btc-sleeve/blob/ga2/DECISIONS.md"
+    },
+    {
+      "label": "Repository (branch ga2)",
+      "url": "https://github.com/DD55-arch/qim-btc-sleeve/tree/ga2"
+    }
+  ],
+  "local_app": "Rscript run.R (full app with any start and end month; see README.md)",
+  "note": "Historical simulation, not a forecast, not investment advice."
+}

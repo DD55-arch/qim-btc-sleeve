@@ -177,3 +177,31 @@ Choices made by Claude Code for this pipeline (team to accept or reject):
   Feb 2014 - Sep 2026, 152 evaluated months. This re-uses data we already had;
   it is a rehearsal of the pipeline, not new evidence for the rule.
 AI: Claude Code wrote the code, tests and DATA_CONTRACT.md; team specified the checks.
+
+
+## Final project — public static copy on GitHub Pages (11 Dec 2026)
+
+Goal: anyone can open the product by link without R. The local app
+(Rscript run.R) is unchanged. Build: Rscript R/build_static.R -> docs/.
+Choices made by Claude Code (team to accept or reject):
+- No new formulas: the build asks the same API (R/api.R) every question the
+  pages can ask and saves each answer as a JSON file (docs/data/). The pages
+  are the local www/ pages with app.js and rule_lab.js unchanged, plus
+  static_src/static_api.js, which answers fetch("/api/...") from those files.
+- Precomputed: BTC weight 0-10% x USD/KZT x monthly/buy-and-hold x two windows
+  (full Oct 2014 - Sep 2026, and the paper window Oct 2014 - Apr 2021) = 88
+  result answers. Free start/end months are locked in the static copy
+  (about 7,400 windows x 44 would be needed); any window: run the app locally.
+- Data: a temporary database built from data/raw (no download);
+  data/qim.sqlite is not touched. R/api.R got one line: an optional QIM_DB
+  environment variable naming that database (default unchanged).
+- The build switches R to UTF-8 and defines `%||%` only if R is older than
+  4.4 (needed in this container, R 4.3.3; README asks for R 4.5.3).
+- manifest.json records the commit checked out at build time (the commit
+  before the one that adds docs/), as in forward_ledger.csv.
+- tests/testthat/test_static.R: every docs/data answer equals the API answer
+  (byte for byte), GA1 headline numbers are recomputed from data/raw with
+  core.R, Rule Lab and About data equal the evidence and Markdown files.
+  Rebuild docs/ after any change to the app, the evidence or the data.
+R/core.R, parameters and evidence files unchanged.
+AI: Claude Code wrote the build, the static layer and the tests.

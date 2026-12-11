@@ -8,7 +8,8 @@ QIM_ROOT <- Sys.getenv("QIM_ROOT", unset = normalizePath(".."))
 source(file.path(QIM_ROOT, "R", "core.R"))
 local({ old <- setwd(QIM_ROOT); on.exit(setwd(old)); source(file.path("R", "data.R")) })
 
-DB      <- file.path(QIM_ROOT, "data", "qim.sqlite")
+# QIM_DB (optional): another database built from the same data/raw files (used by R/build_static.R).
+DB      <- Sys.getenv("QIM_DB", unset = file.path(QIM_ROOT, "data", "qim.sqlite"))
 SERIES  <- c("SPY", "BOND", "SHV", "BTC", "GLD")
 ASSETS  <- c("SPY", "BOND", "BTC", "GLD")        # Mukherji Table 1/2 assets (SHV is the risk-free)
 MIN_MONTHS <- 24

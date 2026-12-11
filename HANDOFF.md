@@ -119,3 +119,8 @@ Untested / next: a real unseen file from the examiner; non-ISO date formats stop
 Changed: R/api.R (/api/rule_lab gains "final": diagnostics, rolling_corr, rolling_vol, ledger, fresh_e1 read as files); www/rule_lab.html, www/rule_lab.js (Diagnostics table with train/full toggle, rolling correlation and volatility charts, forward ledger, fresh series; formatting only); tests/testthat/test_rule_lab.R (page numbers = files); AI_USE.md (Final section). No change to R/core.R, parameters, evidence files or trials.csv
 Tests: 532 expectations passed, 0 failed, 0 skipped (71 tests, all 8 test files). Browser: Rule Lab loads with no console errors; train/full toggle switches the 36 diagnostics rows
 Untested / next: nothing open from this request
+
+## 2026-12-11  Claude Code, Opus 5.5  (student: Daniyar Abdukarimov)
+Changed: new R/build_static.R, static_src/ (static_api.js, about.html, about.js), docs/ (built site, 101 JSON answers), tests/testthat/test_static.R; R/api.R (optional QIM_DB, one line); README.md (public link, rebuild); DECISIONS.md. No change to R/core.R, parameters, evidence, trials.csv or data/raw
+Tests: 1008 expectations passed, 0 failed, 0 skipped (77 tests, all 9 test files). Browser (docs/ served from a sub-folder like GitHub Pages): slider 0/5/10%, KZT, buy-and-hold, paper window, Rule Lab, About; no console errors
+Untested / next: turn on GitHub Pages (Settings > Pages > branch ga2, folder /docs); rebuild docs/ after any change

@@ -44,6 +44,26 @@ If `Rscript` is not found on Windows, use its full path, e.g. `"C:\Program Files
 
 Only install the packages: `Rscript install.R`.
 
+## Public static copy (no R needed)
+
+**Link: https://dd55-arch.github.io/qim-btc-sleeve/** (GitHub Pages, served from the `docs/` folder of branch `ga2`).
+Pages: Bitcoin Sleeve Lab (`index.html`), Rule Lab (`rule_lab.html`), About (`about.html`).
+
+- Every number is precomputed by the same R code as the local app and saved as JSON in `docs/data/`;
+  the pages only read those files (no server, no maths in JavaScript).
+- Precomputed: Bitcoin weight 0%..10% (step 1%), USD and KZT, monthly rebalancing and buy-and-hold,
+  for two windows: the full window and the paper window. Any other start/end month needs the local app.
+- Data: the saved files in `data/raw/` (no download when building).
+
+Rebuild after any change to the app, the evidence files or the data (one command, from this folder):
+
+```
+Rscript R/build_static.R
+```
+
+Then run the tests (`tests/testthat/test_static.R` checks that every number in `docs/` equals its source)
+and commit `docs/`.
+
 ## Run the tests
 
 After `run.R` has built the database once (the real-data tests use it; without it they are skipped):

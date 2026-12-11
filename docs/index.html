@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bitcoin Sleeve Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="static-banner" class="banner banner-info static-banner">Static copy (GitHub Pages): <span id="static-detail">precomputed results, no live data</span>. <a href="index.html">Bitcoin Sleeve Lab</a> &middot; <a href="rule_lab.html">Rule Lab</a> &middot; <a href="about.html">About</a></div>
+  <div id="offline-banner" class="banner banner-offline" hidden></div>
+
+  <header class="page-header">
+    <div class="wrap">
+      <h1>Bitcoin Sleeve Lab</h1>
+      <p class="question">What does adding 0–10% Bitcoin do to a 60/40 stock–bond portfolio's return, volatility and worst fall?</p>
+      <p class="disclaimer">Historical simulation, not a forecast, not investment advice.</p>
+      <p class="hint"><a href="rule_lab.html">Rule Lab (GA2)</a></p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Inputs -->
+    <section class="card controls" aria-label="Inputs">
+      <div class="control control-slider">
+        <label for="btc">Bitcoin weight: <strong id="btc-label">5%</strong></label>
+        <input id="btc" type="range" min="0" max="0.10" step="0.01" value="0.05">
+        <div class="slider-scale"><span>0%</span><span>5%</span><span>10%</span></div>
+        <p class="hint" id="weights-label"></p>
+      </div>
+      <div class="control">
+        <label for="start">Start month</label>
+        <input id="start" type="month">
+      </div>
+      <div class="control">
+        <label for="end">End month</label>
+        <input id="end" type="month">
+      </div>
+      <div class="control">
+        <span class="label">Window presets</span>
+        <div class="button-row">
+          <button id="paper-window" type="button">Paper window (2014-10 to 2021-04)</button>
+          <button id="full-window" type="button" class="secondary">Full window</button>
+        </div>
+      </div>
+      <div class="control">
+        <span class="label">Rebalancing</span>
+        <div class="toggle" role="radiogroup" aria-label="Rebalancing">
+          <label><input type="radio" name="rebalance" value="monthly" checked> Monthly</label>
+          <label><input type="radio" name="rebalance" value="none"> Buy-and-hold</label>
+        </div>
+      </div>
+      <div class="control">
+        <span class="label">Currency</span>
+        <div class="toggle" role="radiogroup" aria-label="Currency">
+          <label><input type="radio" name="currency" value="USD" checked> USD</label>
+          <label><input type="radio" name="currency" value="KZT" id="currency-kzt"> KZT (tenge)</label>
+        </div>
+      </div>
+    </section>
+
+    <p id="currency-note" class="banner banner-info" hidden></p>
+
+    <div id="error-banner" class="banner banner-error" hidden></div>
+
+    <!-- Headline -->
+    <section class="card headline" aria-live="polite">
+      <h2>Headline</h2>
+      <p id="headline-sentence" class="headline-sentence">Loading…</p>
+      <p id="headline-detail" class="headline-detail"></p>
+      <div class="kpis">
+        <div class="kpi"><span class="kpi-label">Change in max drawdown</span><span id="kpi-dd" class="kpi-value">–</span></div>
+        <div class="kpi"><span class="kpi-label">Change in annualised return (CAGR)</span><span id="kpi-cagr" class="kpi-value">–</span></div>
+        <div class="kpi"><span class="kpi-label">Change in annualised volatility</span><span id="kpi-vol" class="kpi-value">–</span></div>
+      </div>
+      <p class="hint">Changes are versus plain 60/40 with 0% Bitcoin, in percentage points (pp).</p>
+    </section>
+
+    <!-- Charts -->
+    <section class="grid-2">
+      <div class="card">
+        <h2 id="growth-title">Growth of $1</h2>
+        <div class="chart-box"><canvas id="chart-growth"></canvas></div>
+      </div>
+      <div class="card">
+        <h2>Drawdown from previous peak</h2>
+        <div class="chart-box"><canvas id="chart-drawdown"></canvas></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>0–10% Bitcoin: return, volatility and worst fall</h2>
+      <p class="hint">Each point is one 60/40 + w% BTC portfolio over the chosen window. The marked point is the slider weight.</p>
+      <div class="chart-box chart-box-wide"><canvas id="chart-sweep"></canvas></div>
+    </section>
+
+    <!-- Tables -->
+    <section class="card">
+      <h2>Metric comparison</h2>
+      <div class="table-scroll"><table id="table-metrics"></table></div>
+      <p class="hint">Sharpe and Sortino follow Mukherji (2022): Sharpe divides mean excess return by the SD of returns. Monthly ratios × √12 are labelled "annualised". Risk-free: SHV monthly return.
+        <strong>Sharpe, Sortino and upside potential are shown in USD only</strong>, because the risk-free rate (SHV) is a dollar rate; in the KZT view they read "USD only".</p>
+    </section>
+
+    <section class="card">
+      <h2>Per-asset statistics (USD)</h2>
+      <div class="table-scroll"><table id="table-assets"></table></div>
+    </section>
+
+    <section class="card">
+      <h2>Correlation matrix (log returns, USD)</h2>
+      <div class="table-scroll"><table id="table-corr" class="table-narrow"></table></div>
+      <p class="hint">Pearson correlation of monthly log returns over the chosen window, as in Mukherji (2022) Table 3.</p>
+    </section>
+
+    <!-- Honesty panel -->
+    <section class="card honesty" id="honesty">
+      <h2>Honesty panel</h2>
+      <p class="disclaimer">Historical simulation, not a forecast, not investment advice.</p>
+      <div class="table-scroll"><table id="table-sources"></table></div>
+      <dl class="facts">
+        <dt>Currency</dt><dd id="h-currency">–</dd>
+        <dt>Frequency</dt><dd id="h-frequency">–</dd>
+        <dt>Risk-free</dt><dd id="h-riskfree">–</dd>
+        <dt>Window shown</dt><dd id="h-window">–</dd>
+        <dt>Data available</dt><dd id="h-available">–</dd>
+        <dt>Dates dropped in joins</dt><dd id="h-dropped">–</dd>
+        <dt>Survivorship</dt><dd id="h-survivorship">–</dd>
+        <dt>Paper replication</dt><dd id="h-paper">–</dd>
+        <dt>Data status</dt><dd id="h-offline">–</dd>
+      </dl>
+      <h3>USD/KZT exchange rate (KZT view)</h3>
+      <dl class="facts" id="fx-facts">
+        <dt>Source</dt><dd id="fx-source">–</dd>
+        <dt>Raw file, pull date</dt><dd id="fx-file">–</dd>
+        <dt>Dates used</dt><dd id="fx-used">–</dd>
+        <dt>Rate timing</dt><dd id="fx-timing">–</dd>
+        <dt>Missing dates</dt><dd id="fx-missing">–</dd>
+        <dt>Hand-entered rate</dt><dd id="fx-manual">–</dd>
+        <dt>Not used</dt><dd id="fx-notused">–</dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="wrap page-footer">
+    <p>Method: Mukherji, S. (2022). The Asset Class of Bitcoin and Its Contributions to Investment Portfolios. <em>Journal of Business and Accounting</em>, 15(1), 2–19.</p>
+    <p class="disclaimer">Historical simulation, not a forecast, not investment advice.</p>
+  </footer>
+
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="static_api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
