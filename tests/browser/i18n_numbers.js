@@ -88,7 +88,7 @@ async function compareState(page, name) {
 
     // Choice remembered after a reload, on every page.
     await setLang(page, "ru");
-    for (const p of ["index.html", "rule_lab.html", "about.html"]) {
+    for (const p of ["index.html", "rule_lab.html", "final.html", "about.html"]) {
       await page.goto(`${base}${p}`); await page.waitForTimeout(1200);
       check((await snapshot(page)).lang === "ru", `${p}: Russian remembered after reload`);
     }
@@ -100,16 +100,39 @@ async function compareState(page, name) {
     page = await ctx.newPage(); watch(page);
     await page.goto(`${base}rule_lab.html`); await page.waitForTimeout(1500);
     await compareState(page, "rule_lab default");
-    await page.check('input[name="cost"][value="c05"]'); await page.check('input[name="diag-sample"][value="FULL"]');
+    await page.check('input[name="cost"][value="c05"]');
     await page.waitForTimeout(500);
-    await compareState(page, "rule_lab cost 0.5% full sample");
+    await compareState(page, "rule_lab cost 0.5%");
     await setLang(page, "ru");
     check(await page.$eval("#verdict-ru", (e) => !e.hidden && e.textContent.startsWith("перевод / translation")),
       "rule_lab: Russian summary of the verdict, marked перевод / translation");
     check(await page.$eval("#verdict-text", (e) => /^The difference in Sharpe/.test(e.textContent)), "rule_lab: verdict stays in English");
     await setLang(page, "en");
+    await page.goto(`${base}final.html`); await page.waitForTimeout(1500);
+    await compareState(page, "final default (train)");
+    await page.check('input[name="diag-sample"][value="FULL"]'); await page.waitForTimeout(500);
+    await compareState(page, "final full sample");
     await page.goto(`${base}about.html`); await page.waitForTimeout(1000);
     await compareState(page, "about");
+    await ctx.close();
+
+    // Top menu on every page (four tabs, current one marked) and a phone-size screen: no sideways scrolling.
+    ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    page = await ctx.newPage(); watch(page);
+    const PAGES = ["index.html", "rule_lab.html", "final.html", "about.html"];
+    for (const p of PAGES) {
+      await page.goto(`${base}${p}`); await page.waitForTimeout(1200);
+      const nav = await page.evaluate(() => ({
+        tabs: [...document.querySelectorAll(".topnav .tab")].map((a) => a.getAttribute("href")),
+        current: (document.querySelector('.topnav .tab[aria-current="page"]') || {}).textContent,
+        lang: !!document.querySelector(".topnav .lang-switch"),
+        overflow: document.documentElement.scrollWidth - window.innerWidth,
+      }));
+      check(JSON.stringify(nav.tabs) === JSON.stringify(PAGES), `${p}: menu tabs ${nav.tabs.join(",")}`);
+      check(nav.current === ["Portfolio (GA1)", "Rule Lab (GA2)", "Final", "About"][PAGES.indexOf(p)], `${p}: current tab marked (${nav.current})`);
+      check(nav.lang, `${p}: RU/EN switch in the menu`);
+      check(nav.overflow <= 0, `${p}: phone width, page wider than the screen by ${nav.overflow}px`);
+    }
     await ctx.close();
 
     // No localStorage (blocked): still works, in English.

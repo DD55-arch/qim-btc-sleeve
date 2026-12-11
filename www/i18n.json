@@ -50,14 +50,6 @@
    "en": "Bitcoin Sleeve Lab",
    "ru": "Bitcoin Sleeve Lab"
   },
-  "common.nav_rule_lab": {
-   "en": "Rule Lab",
-   "ru": "Лаборатория правила"
-  },
-  "common.nav_about": {
-   "en": "About",
-   "ru": "О проекте"
-  },
   "static.copy": {
    "en": "Static copy (GitHub Pages)",
    "ru": "Статическая копия (GitHub Pages)"
@@ -97,10 +89,6 @@
   "idx.question": {
    "en": "What does adding 0–10% Bitcoin do to a 60/40 stock–bond portfolio's return, volatility and worst fall?",
    "ru": "Что делает добавление 0–10% биткоина с доходностью, волатильностью и худшим падением портфеля 60/40 из акций и облигаций?"
-  },
-  "idx.link_rule_lab": {
-   "en": "Rule Lab (GA2)",
-   "ru": "Лаборатория правила (GA2)"
   },
   "idx.btc_weight": {
    "en": "Bitcoin weight:",
@@ -386,14 +374,6 @@
    "en": "Excess kurtosis",
    "ru": "Эксцесс"
   },
-  "app.jb": {
-   "en": "Jarque–Bera statistic",
-   "ru": "Статистика Жарка–Бера"
-  },
-  "app.jb_p": {
-   "en": "Jarque–Bera p-value",
-   "ru": "p-значение Жарка–Бера"
-  },
   "app.weights": {
    "en": "Weights: SPY {spy}, BOND {bond}, BTC {btc} (the 60:40 split of the rest is kept).",
    "ru": "Веса: SPY {spy}, BOND {bond}, BTC {btc} (остаток делится в пропорции 60:40)."
@@ -479,8 +459,8 @@
    "ru": "60/40 + 5% BTC с таргетированием волатильности (SD последних 12 месяцев, цель 10% в год, без плеча) против того же портфеля, всегда вложенного полностью."
   },
   "rl.links": {
-   "en": "<a href=\"index.html\">&larr; Back to Bitcoin Sleeve Lab</a> · Rules: RULE_CARD.md · Decisions: DECISIONS.md",
-   "ru": "<a href=\"index.html\">&larr; Назад в Bitcoin Sleeve Lab</a> · Правила: RULE_CARD.md · Решения: DECISIONS.md"
+   "en": "Rules: RULE_CARD.md · Decisions: DECISIONS.md",
+   "ru": "Правила: RULE_CARD.md · Решения: DECISIONS.md"
   },
   "rl.costs": {
    "en": "Costs per unit of turnover",
@@ -757,6 +737,106 @@
   "ab.not_written": {
    "en": "Not written yet.",
    "ru": "Ещё не написан."
+  },
+  "nav.ga1": {
+   "en": "Portfolio (GA1)",
+   "ru": "Портфель (GA1)"
+  },
+  "nav.ga2": {
+   "en": "Rule Lab (GA2)",
+   "ru": "Лаборатория правила (GA2)"
+  },
+  "nav.final": {
+   "en": "Final",
+   "ru": "Финал"
+  },
+  "nav.about": {
+   "en": "About",
+   "ru": "О проекте"
+  },
+  "fin.title": {
+   "en": "Final project",
+   "ru": "Финальный проект"
+  },
+  "fin.changed_title": {
+   "en": "What changed after GA2",
+   "ru": "Что изменилось после GA2"
+  },
+  "fin.changed_rule": {
+   "en": "The rule and its parameters did not change: still the frozen SD-12 rule (tag freeze-ga2). Nothing on this page counts as a trial.",
+   "ru": "Правило и его параметры не менялись: это всё то же замороженное правило SD-12 (тег freeze-ga2). Ничто на этой странице не считается попыткой."
+  },
+  "fin.changed_diag": {
+   "en": "Diagnostics: tests for autocorrelation and for clusters of big moves, and a check of the rule's volatility forecast (R/diagnostics.R).",
+   "ru": "Диагностика: тесты на автокорреляцию и на скопления крупных движений, а также проверка прогноза волатильности правила (R/diagnostics.R)."
+  },
+  "fin.changed_roll": {
+   "en": "Two charts: rolling correlations between the assets and rolling volatility.",
+   "ru": "Два графика: скользящие корреляции между активами и скользящая волатильность."
+  },
+  "fin.changed_ledger": {
+   "en": "Forward ledger: at each data update, the rule's signal and position are written down with the commit (forward_ledger.csv).",
+   "ru": "Журнал вперёд: при каждом обновлении данных сигнал и позиция правила записываются вместе с коммитом (forward_ledger.csv)."
+  },
+  "fin.changed_fresh": {
+   "en": "Fresh-series pipeline: one command runs the frozen rule on a new price file and logs every data problem (R/run_fresh.R); rehearsed on GLD.",
+   "ru": "Конвейер для нового ряда: одна команда запускает замороженное правило на новом файле цен и записывает в журнал каждую проблему данных (R/run_fresh.R); репетиция на GLD."
+  },
+  "fin.changed_site": {
+   "en": "Public static copy on GitHub Pages, RU/EN switch, top menu and gold theme.",
+   "ru": "Публичная статическая копия на GitHub Pages, переключатель RU/EN, верхнее меню и золотая тема."
+  },
+  "fin.changed_jb": {
+   "en": "Jarque–Bera test hidden from the pages on 11 Dec 2026 (team choice); still computed in core.R.",
+   "ru": "Тест Жарка–Бера скрыт со страниц 11 декабря 2026 (решение команды); он по-прежнему вычисляется в core.R."
+  },
+  "fin.d_what": {
+   "en": "What it checks",
+   "ru": "Что проверяет"
+  },
+  "fin.x_lb": {
+   "en": "Do returns repeat a pattern from earlier months? Small p-value = yes.",
+   "ru": "Повторяют ли доходности картину прошлых месяцев? Малое p-значение = да."
+  },
+  "fin.x_lb2": {
+   "en": "Do big moves come in clusters (calm periods and wild periods)? Small p-value = yes.",
+   "ru": "Идут ли крупные движения скоплениями (спокойные и бурные периоды)? Малое p-значение = да."
+  },
+  "fin.x_arch": {
+   "en": "A second check for clusters of big moves: do past squared returns explain this month's? Small p-value = yes.",
+   "ru": "Вторая проверка скоплений крупных движений: объясняют ли прошлые квадраты доходностей текущий? Малое p-значение = да."
+  },
+  "fin.x_fc_corr": {
+   "en": "Does the rule's volatility forecast go up and down with the size of next month's move? Higher = better.",
+   "ru": "Растёт и падает ли прогноз волатильности правила вместе с размером движения следующего месяца? Больше = лучше."
+  },
+  "fin.x_fc_rmse": {
+   "en": "Typical size of the rule's forecast error. Lower = better.",
+   "ru": "Типичный размер ошибки прогноза правила. Меньше = лучше."
+  },
+  "fin.x_naive_corr": {
+   "en": "The same for one fixed forecast: a constant cannot move, so there is no number.",
+   "ru": "То же для одного постоянного прогноза: константа не меняется, поэтому числа нет."
+  },
+  "fin.x_naive_rmse": {
+   "en": "Error of one fixed forecast (train volatility); compare with the rule's row above. Lower = better.",
+   "ru": "Ошибка одного постоянного прогноза (волатильность на обучении); сравните со строкой правила выше. Меньше = лучше."
+  },
+  "fin.fresh_chart": {
+   "en": "Growth of $1: rule (net 0.1%) and buy-and-hold",
+   "ru": "Рост $1: правило (с издержками 0.1%) и «купить и держать»"
+  },
+  "fin.fresh_chart_hint": {
+   "en": "Chart: growth_index() from R/core.R on the evaluated months of evidence/fresh/monthly.csv (the same months as the table).",
+   "ru": "График: growth_index() из R/core.R на оцениваемых месяцах evidence/fresh/monthly.csv (те же месяцы, что в таблице)."
+  },
+  "fin.footer_source": {
+   "en": "Source of every number: evidence/diagnostics.csv, rolling_corr.csv, rolling_vol.csv (R/diagnostics.R), forward_ledger.csv (R/forward_ledger.R) and evidence/fresh/ (R/run_fresh.R).",
+   "ru": "Источник каждого числа: evidence/diagnostics.csv, rolling_corr.csv, rolling_vol.csv (R/diagnostics.R), forward_ledger.csv (R/forward_ledger.R) и evidence/fresh/ (R/run_fresh.R)."
+  },
+  "fin.load_error": {
+   "en": "Could not load the Final project data: {msg}",
+   "ru": "Не удалось загрузить данные финального проекта: {msg}"
   }
  },
  "phrases": {
@@ -809,7 +889,8 @@
   "At the end of each month, hold min(1, 10% / sigma_hat) of the 57% SPY / 38% BOND / 5% BTC portfolio for the next month and the rest in SHV (cash), where sigma_hat = standard deviation of the portfolio's last 12 monthly returns x sqrt(12); cost 0.1% per unit of turnover; no leverage.": "В конце каждого месяца держать на следующий месяц долю min(1, 10% / sigma_hat) в портфеле 57% SPY / 38% BOND / 5% BTC, а остаток — в SHV (кэш), где sigma_hat = стандартное отклонение последних 12 месячных доходностей портфеля x sqrt(12); издержки 0.1% на единицу оборота; без плеча.",
   "RESULT_CARD.md, section Verdict": "RESULT_CARD.md, раздел Verdict",
   "Repository (branch ga2)": "Репозиторий (ветка ga2)",
-  "Rscript run.R (full app with any start and end month; see README.md)": "Rscript run.R (полное приложение с любым начальным и конечным месяцем; см. README.md)"
+  "Rscript run.R (full app with any start and end month; see README.md)": "Rscript run.R (полное приложение с любым начальным и конечным месяцем; см. README.md)",
+  "No final block in /api/rule_lab": "Нет блока final в /api/rule_lab"
  },
  "patterns": [
   {

@@ -6,8 +6,9 @@
 #   2. The same plumber API as the local app (R/api.R) answers every request the pages can make; each answer
 #      is saved, byte for byte, as a JSON file in docs/data/. docs/data/manifest.json lists every file and its
 #      HTTP status.
-#   3. The pages are the local pages (www/, with the RU/EN switch: i18n.js, i18n.json) plus static_src/static_api.js, which answers the pages' fetch()
-#      calls from those JSON files instead of the API. app.js and rule_lab.js are copied unchanged.
+#   3. The pages are the four local pages (www/: index, rule_lab, final, about; top menu nav.js; RU/EN switch
+#      i18n.js, i18n.json) plus static_src/static_api.js, which answers the pages' fetch() calls from those JSON
+#      files instead of the API. Every www/ script and the style sheet are copied unchanged.
 # Precomputed: BTC weight 0%..10% (step 1%) x USD/KZT x monthly/buy-and-hold x two windows
 # (full window and the paper window). Other windows need the local app (Rscript run.R).
 # R/core.R, parameters and evidence/ files are not changed.
@@ -31,15 +32,16 @@ STATIC_ROOT <- local({
   a <- grep("^--file=", commandArgs(FALSE), value = TRUE)
   if (length(a) == 1) normalizePath(file.path(dirname(sub("^--file=", "", a)), "..")) else normalizePath(".")
 })
-REPO_URL  <- "https://github.com/DD55-arch/qim-btc-sleeve"
-PAGES_URL <- "https://dd55-arch.github.io/qim-btc-sleeve/"
-BRANCH    <- "ga2"
 PAPER_WINDOW <- c(start = "2014-10", end = "2021-04")     # = PAPER_WINDOW in www/app.js
 
 # Parameters of each endpoint, in the order used for file names (static_src/static_api.js uses the same order).
-STATIC_PARAMS <- list(meta = character(0), honesty = character(0), rule_lab = character(0),
+STATIC_PARAMS <- list(meta = character(0), honesty = character(0), rule_lab = character(0), about = character(0),
                       assets = c("start", "end"), sweep = c("start", "end", "rebalance", "currency"),
                       results = c("btc", "start", "end", "rebalance", "currency"))
+
+# Pages (file -> its page script) and the other www/ files copied unchanged.
+STATIC_PAGES <- c(index.html = "app.js", rule_lab.html = "rule_lab.js", final.html = "final.js", about.html = "about.js")
+STATIC_COPY  <- c(unname(STATIC_PAGES), "nav.js", "i18n.js", "i18n.json", "style.css")
 
 static_file <- function(endpoint, params = list()) {
   keys <- STATIC_PARAMS[[endpoint]]
@@ -66,7 +68,7 @@ static_get <- function(router, endpoint, params = list()) {
 static_plan <- function(first_month, last_month) {
   windows <- list(full = c(start = first_month, end = last_month), paper = PAPER_WINDOW)
   plan <- list(list(endpoint = "meta", params = list()), list(endpoint = "honesty", params = list()),
-               list(endpoint = "rule_lab", params = list()))
+               list(endpoint = "rule_lab", params = list()), list(endpoint = "about", params = list()))
   for (w in windows) {
     plan[[length(plan) + 1]] <- list(endpoint = "assets", params = list(start = w[["start"]], end = w[["end"]]))
     for (rb in c("monthly", "none")) for (cur in c("USD", "KZT")) {
@@ -80,25 +82,12 @@ static_plan <- function(first_month, last_month) {
   plan
 }
 
-# Text of a "## Heading" section of a Markdown file (up to the next "## "), HTML comment lines left out.
-md_section <- function(path, heading) {
-  x <- readLines(path, warn = FALSE, encoding = "UTF-8")
-  s <- grep(paste0("^## ", heading), x)
-  if (length(s) != 1) return("")
-  nxt <- grep("^## ", x); nxt <- nxt[nxt > s]
-  body <- x[(s + 1):(if (length(nxt)) nxt[1] - 1 else length(x))]
-  trimws(paste(body[!grepl("^<!--.*-->$", trimws(body))], collapse = "\n"))
-}
-
 # Page = the local page + static banner + the static fetch layer before the page script.
 static_page <- function(src, page_script) {
   html <- paste(readLines(src, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
   banner <- paste0('<div id="static-banner" class="banner banner-info static-banner">',
                    '<span data-i18n="static.copy">Static copy (GitHub Pages)</span>: ',
-                   '<span id="static-detail" data-i18n="static.detail_default">precomputed results, no live data</span>. ',
-                   '<a href="index.html" data-i18n="common.nav_main">Bitcoin Sleeve Lab</a> &middot; ',
-                   '<a href="rule_lab.html" data-i18n="common.nav_rule_lab">Rule Lab</a> &middot; ',
-                   '<a href="about.html" data-i18n="common.nav_about">About</a></div>')
+                   '<span id="static-detail" data-i18n="static.detail_default">precomputed results, no live data</span>.</div>')
   tag <- sprintf('<script src="%s"></script>', page_script)
   stopifnot(grepl("<body>", html, fixed = TRUE), grepl(tag, html, fixed = TRUE))
   html <- sub("<body>", paste0("<body>\n  ", banner), html, fixed = TRUE, useBytes = TRUE)
@@ -132,24 +121,6 @@ build_static <- function(root = STATIC_ROOT, out = file.path(root, "docs")) {
     status[[f]] <- r$status
   }
 
-  # About page data: text taken from the project files, not typed here.
-  rl <- fromJSON(file.path(out, "data", "rule_lab.json"), simplifyVector = FALSE)
-  about <- list(
-    question_ga1 = "What does adding 0-10% Bitcoin do to a 60/40 stock-bond portfolio's return, volatility and worst fall?",
-    question_rule = md_section(file.path(root, "RULE_CARD.md"), "R1 Question"),
-    rule_sentence = paste0("At the end of each month, hold min(1, 10% / sigma_hat) of the 57% SPY / 38% BOND / 5% BTC portfolio ",
-                           "for the next month and the rest in SHV (cash), where sigma_hat = standard deviation of the ",
-                           "portfolio's last 12 monthly returns x sqrt(12); cost 0.1% per unit of turnover; no leverage."),
-    verdict = rl$verdict$text,
-    verdict_source = "RESULT_CARD.md, section Verdict",
-    links = list(list(label = "RULE_CARD.md", url = sprintf("%s/blob/%s/RULE_CARD.md", REPO_URL, BRANCH)),
-                 list(label = "RESULT_CARD.md", url = sprintf("%s/blob/%s/RESULT_CARD.md", REPO_URL, BRANCH)),
-                 list(label = "DECISIONS.md", url = sprintf("%s/blob/%s/DECISIONS.md", REPO_URL, BRANCH)),
-                 list(label = "Repository (branch ga2)", url = sprintf("%s/tree/%s", REPO_URL, BRANCH))),
-    local_app = "Rscript run.R (full app with any start and end month; see README.md)",
-    note = "Historical simulation, not a forecast, not investment advice.")
-  writeLines(toJSON(about, auto_unbox = TRUE, pretty = TRUE), file.path(out, "data", "about.json"), useBytes = TRUE)
-
   windows <- list(full = list(start = meta$first_month, end = meta$last_month),
                   paper = list(start = PAPER_WINDOW[["start"]], end = PAPER_WINDOW[["end"]]))
   manifest <- list(built_at_utc = format(Sys.time(), "%Y-%m-%d %H:%M:%S", tz = "UTC"),
@@ -159,19 +130,20 @@ build_static <- function(root = STATIC_ROOT, out = file.path(root, "docs")) {
                    params = STATIC_PARAMS, files = status)
   writeLines(toJSON(manifest, auto_unbox = TRUE, pretty = TRUE), file.path(out, "data", "manifest.json"))
 
-  # 3. pages
-  writeLines(static_page(file.path(root, "www", "index.html"), "app.js"), file.path(out, "index.html"), useBytes = TRUE)
-  writeLines(static_page(file.path(root, "www", "rule_lab.html"), "rule_lab.js"), file.path(out, "rule_lab.html"), useBytes = TRUE)
-  for (f in c("app.js", "rule_lab.js", "i18n.js", "i18n.json", "style.css")) file.copy(file.path(root, "www", f), file.path(out, f))
+  # 3. pages: the four local pages (top menu: www/nav.js), each with the static fetch layer
+  for (pg in names(STATIC_PAGES)) {
+    writeLines(static_page(file.path(root, "www", pg), STATIC_PAGES[[pg]]), file.path(out, pg), useBytes = TRUE)
+  }
+  for (f in STATIC_COPY) file.copy(file.path(root, "www", f), file.path(out, f))
   dir.create(file.path(out, "vendor"))
   file.copy(list.files(file.path(root, "www", "vendor"), full.names = TRUE), file.path(out, "vendor"))
-  for (f in c("static_api.js", "about.html", "about.js")) file.copy(file.path(root, "static_src", f), file.path(out, f))
+  file.copy(file.path(root, "static_src", "static_api.js"), file.path(out, "static_api.js"))
   file.create(file.path(out, ".nojekyll"))                 # serve files as they are (no Jekyll)
 
   if (any(unlist(status) >= 500)) stop("Server error in: ", paste(names(status)[unlist(status) >= 500], collapse = ", "), call. = FALSE)
   n_ok <- sum(unlist(status) == 200)
-  cat(sprintf("Static site in %s: %d JSON answers (%d with HTTP 200, %d with an error message), pages index.html, rule_lab.html, about.html.\n",
-              out, length(status), n_ok, length(status) - n_ok))
+  cat(sprintf("Static site in %s: %d JSON answers (%d with HTTP 200, %d with an error message), pages %s.\n",
+              out, length(status), n_ok, length(status) - n_ok, paste(names(STATIC_PAGES), collapse = ", ")))
   invisible(status)
 }
 

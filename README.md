@@ -47,7 +47,8 @@ Only install the packages: `Rscript install.R`.
 ## Public static copy (no R needed)
 
 **Link: https://dd55-arch.github.io/qim-btc-sleeve/** (GitHub Pages, served from the `docs/` folder of branch `ga2`).
-Pages: Bitcoin Sleeve Lab (`index.html`), Rule Lab (`rule_lab.html`), About (`about.html`).
+Top menu on every page (also in the local app): Portfolio (GA1) (`index.html`) | Rule Lab (GA2) (`rule_lab.html`) |
+Final (`final.html`: diagnostics, rolling charts, forward ledger, fresh-series rehearsal) | About (`about.html`).
 
 - Every number is precomputed by the same R code as the local app and saved as JSON in `docs/data/`;
   the pages only read those files (no server, no maths in JavaScript).

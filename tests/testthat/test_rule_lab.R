@@ -140,12 +140,68 @@ test_that("/api/rule_lab final: diagnostics, rolling charts, forward ledger and 
   expect_equal(f$fresh_file, sub("^\\[INFO\\] File: ", "", log1))
 })
 
-test_that("Rule Lab page has the Final sections and rule_lab.js draws them from the API only", {
-  html <- paste(readLines(file.path(root, "www", "rule_lab.html"), warn = FALSE), collapse = "\n")
-  for (id in c("table-diagnostics", "chart-corr", "chart-vol", "table-ledger", "table-fresh")) {
+test_that("/api/rule_lab final: GLD growth of $1 = cumulative product of monthly.csv; ends at the E1 CAGRs", {
+  router <- plumber::pr(file.path(root, "R", "api.R"))
+  w <- rl_get(router, "/api/rule_lab")$json$final$fresh_wealth
+  m <- read.csv(file.path(root, "evidence", "fresh", "monthly.csv"), stringsAsFactors = FALSE)
+  e <- ev(file.path("fresh", "E1.csv"))
+  i <- which(m$evaluated)
+  n <- e$n[1]
+  expect_equal(length(i), n)                                          # 152 months, as in E1
+  expect_equal(unlist(w$date), m$month[c(i[1] - 1, i)])               # starts the month before the first judged month
+  expect_equal(c(unlist(w$date)[2], tail(unlist(w$date), 1)), c(e$window_start[1], e$window_end[1]))
+  rule <- vapply(w$rule_net, as.numeric, 0); bh <- vapply(w$buy_hold, as.numeric, 0)
+  expect_identical(rule[1], 1); expect_identical(bh[1], 1)
+  expect_equal(rule, c(1, cumprod(1 + m$net[i])), tolerance = 1e-14)
+  expect_equal(bh, c(1, cumprod(1 + m$r[i])), tolerance = 1e-14)
+  expect_equal(tail(rule, 1)^(12 / n) - 1, e$cagr[e$series == "Rule SD-12 net 0.1%"], tolerance = 1e-10)
+  expect_equal(tail(bh, 1)^(12 / n) - 1, e$cagr[e$series == "Buy-and-hold"], tolerance = 1e-10)
+})
+
+test_that("/api/about: question and verdict as written in RULE_CARD.md and RESULT_CARD.md", {
+  router <- plumber::pr(file.path(root, "R", "api.R"))
+  out <- rl_get(router, "/api/about")
+  expect_equal(out$status, 200)
+  section <- function(f, h) {
+    x <- readLines(file.path(root, f), warn = FALSE, encoding = "UTF-8")
+    s <- grep(paste0("^## ", h), x); nxt <- grep("^## ", x); nxt <- nxt[nxt > s]
+    b <- x[(s + 1):(if (length(nxt)) nxt[1] - 1 else length(x))]
+    trimws(paste(b[!grepl("^<!--.*-->$", trimws(b))], collapse = "\n"))
+  }
+  expect_equal(out$json$question_rule, section("RULE_CARD.md", "R1 Question"))
+  expect_equal(out$json$verdict, section("RESULT_CARD.md", "Verdict"))
+  expect_true(all(startsWith(vapply(out$json$links, `[[`, "", "url"), "https://github.com/DD55-arch/qim-btc-sleeve/")))
+})
+
+test_that("Final page has the Final sections and final.js draws them from the API only; Rule Lab no longer has them", {
+  html <- paste(readLines(file.path(root, "www", "final.html"), warn = FALSE), collapse = "\n")
+  for (id in c("table-diagnostics", "chart-corr", "chart-vol", "table-ledger", "table-fresh", "chart-fresh")) {
     expect_true(grepl(sprintf('id="%s"', id), html, fixed = TRUE), info = id)
   }
-  js <- paste(readLines(file.path(root, "www", "rule_lab.js"), warn = FALSE), collapse = "\n")
+  expect_true(grepl('name="diag-sample" value="TRAIN"', html, fixed = TRUE))
+  expect_true(grepl('name="diag-sample" value="FULL"', html, fixed = TRUE))
+  js <- paste(readLines(file.path(root, "www", "final.js"), warn = FALSE), collapse = "\n")
   expect_false(grepl("fetch\\((?!\"/api/rule_lab\")", js, perl = TRUE))   # the only data source is /api/rule_lab
   expect_false(grepl("XMLHttpRequest|fetch\\([^)]*\\.csv", js))                # no file is read in the browser
+  rl <- paste(readLines(file.path(root, "www", "rule_lab.html"), warn = FALSE), collapse = "\n")
+  expect_false(grepl('id="table-diagnostics"', rl, fixed = TRUE))
+  # Every test name in diagnostics.csv has its one-line explanation on the page.
+  for (t in unique(ev("diagnostics.csv")$test)) expect_true(grepl(sprintf('"%s": "fin.x_', t), js, fixed = TRUE), info = t)
+})
+
+test_that("top menu on every page: four tabs in this order, RU/EN switch in the menu; Jarque-Bera not shown", {
+  nav <- paste(readLines(file.path(root, "www", "nav.js"), warn = FALSE), collapse = "\n")
+  tabs <- regmatches(nav, gregexpr('\\["([a-z_]+\\.html)", "nav\\.[a-z0-9]+", "([^"]+)"\\]', nav))[[1]]
+  expect_equal(sub('^.*, "([^"]+)"\\]$', "\\1", tabs), c("Portfolio (GA1)", "Rule Lab (GA2)", "Final", "About"))
+  expect_equal(sub('^\\["([^"]+)".*$', "\\1", tabs), c("index.html", "rule_lab.html", "final.html", "about.html"))
+  for (p in c("index.html", "rule_lab.html", "final.html", "about.html")) {
+    s <- paste(readLines(file.path(root, "www", p), warn = FALSE), collapse = "\n")
+    expect_true(grepl('<script src="nav.js"></script>\\s*<script src="i18n.js"></script>', s), info = p)
+  }
+  expect_true(grepl('.topnav .nav-lang', paste(readLines(file.path(root, "www", "i18n.js")), collapse = "\n"), fixed = TRUE))
+  # JB hidden from the pages only (team choice, 11 Dec 2026): no page reads the API fields; still computed in core.R.
+  for (f in list.files(file.path(root, "www"), pattern = "\\.(html|js)$", full.names = TRUE)) {
+    expect_false(grepl("jarque_bera|jb_p_value", paste(readLines(f, warn = FALSE), collapse = "\n"), ignore.case = TRUE), info = basename(f))
+  }
+  expect_true(exists("jarque_bera", envir = local({ e <- new.env(); sys.source(file.path(root, "R", "core.R"), envir = e); e })))
 })

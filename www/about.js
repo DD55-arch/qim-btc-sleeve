@@ -1,4 +1,4 @@
-// static_src/about.js: fill the About page from data/about.json (written by R/build_static.R). Text only.
+// www/about.js: fill the About page from /api/about (R/api.R; in the static copy docs/data/about.json). Text only.
 // Words come from i18n.json (www/i18n.js). Team texts (Rule Card question, verdict) stay in English as
 // written, with a one-line Russian summary in Russian mode.
 "use strict";
@@ -36,8 +36,8 @@
   await I18N.ready;
   I18N.onChange(draw);
   try {
-    const r = await fetch("data/about.json");
-    if (!r.ok) throw new Error(`data/about.json: ${r.status}`);
+    const r = await fetch("/api/about");
+    if (!r.ok) throw new Error(`/api/about: ${r.status}`);
     a = await r.json();
     draw();
   } catch (e) {

@@ -353,21 +353,36 @@ function(res) {
 # ---- GA2 Rule Lab: numbers are read from evidence/ files as they are (no calculation) -------------
 
 EV_DIR <- file.path(QIM_ROOT, "evidence")
+REPO_URL    <- "https://github.com/DD55-arch/qim-btc-sleeve"
+REPO_BRANCH <- "ga2"
 ev_csv <- function(f) read.csv(file.path(EV_DIR, f), stringsAsFactors = FALSE, check.names = FALSE)
 RULE_COLS <- c("cagr", "vol", "sharpe", "sharpe_se", "mdd", "avg_position", "turnover_per_year",
                "sw_2pp", "sw_5pp", "sw_10pp")
 
-# Text under "## Verdict" in RESULT_CARD.md (up to the next "## " heading), as the team wrote it.
-# One-line HTML comments (template notes) are left out.
-verdict_text <- function() {
-  path <- file.path(QIM_ROOT, "RESULT_CARD.md")
+# Text of a "## Heading" section of a Markdown file (up to the next "## " heading), as the team wrote it.
+# One-line HTML comments (template notes) are left out. "" if the file or the heading is missing.
+md_section <- function(path, heading) {
   if (!file.exists(path)) return("")
-  card  <- readLines(path, warn = FALSE, encoding = "UTF-8")
-  start <- grep("^## Verdict", card)
-  if (length(start) != 1) return("")
-  nxt  <- grep("^## ", card); nxt <- nxt[nxt > start]
-  body <- card[(start + 1):(if (length(nxt)) nxt[1] - 1 else length(card))]
+  x <- readLines(path, warn = FALSE, encoding = "UTF-8")
+  s <- grep(paste0("^## ", heading), x)
+  if (length(s) != 1) return("")
+  nxt <- grep("^## ", x); nxt <- nxt[nxt > s]
+  body <- x[(s + 1):(if (length(nxt)) nxt[1] - 1 else length(x))]
   trimws(paste(body[!grepl("^<!--.*-->$", trimws(body))], collapse = "\n"))
+}
+
+# Text under "## Verdict" in RESULT_CARD.md.
+verdict_text <- function() md_section(file.path(QIM_ROOT, "RESULT_CARD.md"), "Verdict")
+
+# Growth of $1 for the fresh-series chart (Final page): growth_index() from core.R on the evaluated months of
+# evidence/fresh/monthly.csv (R/run_fresh.R): rule net of 0.1% cost ("net") and buy-and-hold ("r").
+# Starts at 1 at the end of the month before the first evaluated month. The same months as evidence/fresh/E1.csv.
+fresh_wealth <- function(path) {
+  if (!file.exists(path)) return(NULL)
+  m <- read.csv(path, stringsAsFactors = FALSE)
+  i <- which(m$evaluated)
+  if (length(i) == 0 || i[1] < 2 || any(diff(i) != 1)) return(NULL)
+  list(date = I(m$month[c(i[1] - 1, i)]), rule_net = I(growth_index(m$net[i])), buy_hold = I(growth_index(m$r[i])))
 }
 
 # Final project (post-freeze, descriptive): the files as they are, column by column. NA -> null. No maths here.
@@ -386,7 +401,8 @@ final_files <- function() {
     lapply(as.list(l), I)
   } else NULL
   fresh_log <- file.path(EV_DIR, "fresh", "data_log.txt")
-  list(diagnostics  = cols(file.path(EV_DIR, "diagnostics.csv")),
+  list(fresh_wealth = fresh_wealth(file.path(EV_DIR, "fresh", "monthly.csv")),
+       diagnostics  = cols(file.path(EV_DIR, "diagnostics.csv")),
        rolling_corr = cols(file.path(EV_DIR, "rolling_corr.csv")),
        rolling_vol  = cols(file.path(EV_DIR, "rolling_vol.csv")),
        ledger       = ledger,
@@ -434,6 +450,26 @@ function(res) {
     final = final_files(),
     note = "Historical simulation, not a forecast, not investment advice."
   )
+}
+
+#* About page: the question, the rule and the verdict, taken from the project files (no numbers computed)
+#* @get /api/about
+#* @serializer unboxedJSON list(digits = NA, na = "null")
+function(res) {
+  list(
+    question_ga1 = "What does adding 0-10% Bitcoin do to a 60/40 stock-bond portfolio's return, volatility and worst fall?",
+    question_rule = md_section(file.path(QIM_ROOT, "RULE_CARD.md"), "R1 Question"),
+    rule_sentence = paste0("At the end of each month, hold min(1, 10% / sigma_hat) of the 57% SPY / 38% BOND / 5% BTC portfolio ",
+                           "for the next month and the rest in SHV (cash), where sigma_hat = standard deviation of the ",
+                           "portfolio's last 12 monthly returns x sqrt(12); cost 0.1% per unit of turnover; no leverage."),
+    verdict = verdict_text(),
+    verdict_source = "RESULT_CARD.md, section Verdict",
+    links = list(list(label = "RULE_CARD.md", url = sprintf("%s/blob/%s/RULE_CARD.md", REPO_URL, REPO_BRANCH)),
+                 list(label = "RESULT_CARD.md", url = sprintf("%s/blob/%s/RESULT_CARD.md", REPO_URL, REPO_BRANCH)),
+                 list(label = "DECISIONS.md", url = sprintf("%s/blob/%s/DECISIONS.md", REPO_URL, REPO_BRANCH)),
+                 list(label = "Repository (branch ga2)", url = sprintf("%s/tree/%s", REPO_URL, REPO_BRANCH))),
+    local_app = "Rscript run.R (full app with any start and end month; see README.md)",
+    note = "Historical simulation, not a forecast, not investment advice.")
 }
 
 #* Front end

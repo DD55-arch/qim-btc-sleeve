@@ -234,3 +234,25 @@ Choices made by Claude Code (team to accept or reject):
 No change to R/core.R, R/api.R, parameters or evidence files.
 AI: Claude Code wrote the switch, the Russian text and the tests; the team should
 read the Russian text once.
+
+## Final project — navigation, Final tab, gold theme (11 Dec 2026)
+JB hidden from the product display on 11 Dec 2026 (team choice); still computed in core.R.
+(Only the two rows "Jarque–Bera statistic" and "Jarque–Bera p-value" were removed from the per-asset table in
+www/app.js. R/core.R, its test T11 and the /api/assets fields jarque_bera, jb_p_value are unchanged.)
+Display only; the rule, its parameters, the evidence files and every number are unchanged (no new trial).
+- Top menu on every page, local app and static copy (www/nav.js): Portfolio (GA1) | Rule Lab (GA2) | Final | About.
+  The RU/EN switch sits at the right end of the menu.
+- Final page (www/final.html, final.js): the Final-project sections moved from the Rule Lab page (diagnostics with
+  the Train/Full switch, rolling correlation and volatility charts, forward ledger, fresh-series GLD rehearsal),
+  plus a one-line plain explanation per test and a "What changed after GA2" list. Data still from /api/rule_lab.
+- New in the API (R/api.R): the growth-of-$1 lines of the GLD rehearsal chart, made with growth_index() from
+  core.R on the evaluated months of evidence/fresh/monthly.csv (rule net 0.1% and buy-and-hold). Tested: equal to
+  the cumulative product of the file and ends at the CAGRs of evidence/fresh/E1.csv.
+- The About page is now part of the local app too (www/about.html, /api/about); the static copy saves that
+  answer as docs/data/about.json (102 JSON answers instead of 101).
+- Gold "bitcoin coin" theme (www/style.css): dark charcoal background, gold #F7931A / #D4A017 accents, a round
+  coin logo with the ₿ sign drawn in SVG (no image file, no brand logo). Chart colours changed only (60/40 + BTC
+  gold, 60/40 light blue, SPY grey); chart data unchanged. Works on a phone (checked at 390 px width).
+Choices made by Claude Code (team to accept or reject): the colours, the text of the explanations and of the
+"What changed" list (English and Russian), and showing the GLD chart from the API rather than the saved PNG.
+

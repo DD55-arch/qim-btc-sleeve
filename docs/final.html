@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="fin.title">Final project</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .cell-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .cell-text { text-align: left; }
+    .cell-wrap { white-space: normal; min-width: 220px; max-width: 380px; color: var(--muted); text-align: left; }
+    .toggle-row { flex-direction: row; flex-wrap: wrap; gap: 18px; margin-bottom: 10px; }
+    .changed-list { margin: 0; padding-left: 20px; }
+    .changed-list li { margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <div id="static-banner" class="banner banner-info static-banner"><span data-i18n="static.copy">Static copy (GitHub Pages)</span>: <span id="static-detail" data-i18n="static.detail_default">precomputed results, no live data</span>.</div>
+  <!-- Final project page (post-freeze, descriptive). Every number comes from /api/rule_lab, which reads the files
+       evidence/diagnostics.csv, rolling_corr.csv, rolling_vol.csv, forward_ledger.csv and evidence/fresh/.
+       final.js only formats (no calculations). -->
+  <div id="error-banner" class="banner banner-error" hidden></div>
+
+  <header class="page-header">
+    <div class="wrap">
+      <h1 data-i18n="rl.final_title">Final project: post-freeze, descriptive only</h1>
+      <p class="question" data-i18n="rl.final_hint">Added after GA2 feedback. The rule and its parameters are unchanged (tag freeze-ga2); nothing below was used to choose a setting, and nothing is counted as a trial. Only 144 monthly observations (75 in train): these tests have low power.</p>
+      <p class="disclaimer" data-i18n="common.disclaimer">Historical simulation, not a forecast, not investment advice.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card headline">
+      <h2 data-i18n="fin.changed_title">What changed after GA2</h2>
+      <ul class="changed-list">
+        <li data-i18n="fin.changed_rule">The rule and its parameters did not change: still the frozen SD-12 rule (tag freeze-ga2). Nothing on this page counts as a trial.</li>
+        <li data-i18n="fin.changed_diag">Diagnostics: tests for autocorrelation and for clusters of big moves, and a check of the rule's volatility forecast (R/diagnostics.R).</li>
+        <li data-i18n="fin.changed_roll">Two charts: rolling correlations between the assets and rolling volatility.</li>
+        <li data-i18n="fin.changed_ledger">Forward ledger: at each data update, the rule's signal and position are written down with the commit (forward_ledger.csv).</li>
+        <li data-i18n="fin.changed_fresh">Fresh-series pipeline: one command runs the frozen rule on a new price file and logs every data problem (R/run_fresh.R); rehearsed on GLD.</li>
+        <li data-i18n="fin.changed_site">Public static copy on GitHub Pages, RU/EN switch, top menu and gold theme.</li>
+        <li data-i18n="fin.changed_jb">Jarque–Bera test hidden from the pages on 11 Dec 2026 (team choice); still computed in core.R.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="rl.diag_title">Diagnostics</h2>
+      <div class="control">
+        <div class="toggle toggle-row" role="radiogroup" aria-label="Sample">
+          <label><input type="radio" name="diag-sample" value="TRAIN" checked> <span data-i18n="rl.diag_train">Train (Oct 2014 – Dec 2020)</span></label>
+          <label><input type="radio" name="diag-sample" value="FULL"> <span data-i18n="rl.diag_full">Full (Oct 2014 – Sep 2026)</span></label>
+        </div>
+      </div>
+      <div class="table-scroll"><table id="table-diagnostics"></table></div>
+      <p class="hint" data-i18n="rl.diag_hint">Ljung-Box on returns (autocorrelation) and on squared returns (volatility clustering); ARCH-LM (Engle): r² on 6 lags of r², LM = n·R². Forecast rows: frozen SD-12 forecast at month t against |r(t+1)|·√12, versus one constant = train volatility of the same series (in-sample on train). Small p-value = evidence against "no pattern". Source: evidence/diagnostics.csv (R/diagnostics.R).</p>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="rl.corr_title">Rolling 24-month correlations (log returns)</h2>
+      <div class="chart-box chart-box-wide"><canvas id="chart-corr"></canvas></div>
+      <p class="hint" data-i18n="rl.corr_hint">Each point uses the 24 months up to that month only. Source: evidence/rolling_corr.csv.</p>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="rl.vol_title">Rolling 12-month annualised volatility</h2>
+      <div class="chart-box chart-box-wide"><canvas id="chart-vol"></canvas></div>
+      <p class="hint" data-i18n="rl.vol_hint">SD of the last 12 monthly returns × √12, the same number the rule uses as its forecast for the portfolio. The rule's target is 10%. Source: evidence/rolling_vol.csv.</p>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="rl.ledger_title">Forward ledger</h2>
+      <div class="table-scroll"><table id="table-ledger"></table></div>
+      <p class="hint" data-i18n="rl.ledger_hint">One line per data update, written by R/forward_ledger.R with the frozen rule: signal (forecast σ, annual) at the end of the data month and the position w for the month after it. The first line uses data through Sep 2026, so its month (Oct 2026) had already passed when it was written: it is a true forward record only from the next data pull. Source: forward_ledger.csv.</p>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="rl.fresh_title">Fresh series (rehearsal)</h2>
+      <p id="fresh-file" class="hint"></p>
+      <div class="table-scroll"><table id="table-fresh"></table></div>
+      <h3 data-i18n="fin.fresh_chart">Growth of $1: rule (net 0.1%) and buy-and-hold</h3>
+      <div class="chart-box chart-box-wide"><canvas id="chart-fresh"></canvas></div>
+      <p class="hint" data-i18n="rl.fresh_hint">The frozen rule on one other price series versus buy-and-hold of the same series, same months (Rscript R/run_fresh.R; contract in DATA_CONTRACT.md). Rehearsal on GLD built from data we already had: it shows the pipeline works, it is not new evidence for the rule. Source: evidence/fresh/E1.csv; data checks in evidence/fresh/data_log.txt.</p>
+      <p class="hint" data-i18n="fin.fresh_chart_hint">Chart: growth_index() from R/core.R on the evaluated months of evidence/fresh/monthly.csv (the same months as the table).</p>
+    </section>
+  </main>
+
+  <footer class="wrap page-footer">
+    <p data-i18n="fin.footer_source">Source of every number: evidence/diagnostics.csv, rolling_corr.csv, rolling_vol.csv (R/diagnostics.R), forward_ledger.csv (R/forward_ledger.R) and evidence/fresh/ (R/run_fresh.R).</p>
+    <p class="disclaimer" data-i18n="common.disclaimer">Historical simulation, not a forecast, not investment advice.</p>
+  </footer>
+
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="nav.js"></script>
+  <script src="i18n.js"></script>
+  <script src="static_api.js"></script>
+  <script src="final.js"></script>
+</body>
+</html>

@@ -129,3 +129,8 @@ Untested / next: turn on GitHub Pages (Settings > Pages > branch ga2, folder /do
 Changed: new www/i18n.js, www/i18n.json, tests/testthat/test_i18n.R, tests/browser/i18n_numbers.js; www/index.html, www/rule_lab.html, www/app.js, www/rule_lab.js, www/style.css (switch, text through i18n); static_src/ (about page, static layer); R/build_static.R (banner, copies i18n files); docs/ rebuilt; README.md, DECISIONS.md. No change to R/core.R, R/api.R, parameters or evidence
 Tests: 2288 expectations passed, 0 failed, 0 skipped (85 tests, all 10 test files; browser test ran). Local app checked in the browser: RU/EN on both pages, same numbers, no console errors
 Untested / next: team to read the Russian text once; update ru_summary in i18n.json if the verdict or R1 text changes
+
+## 2026-12-11  Claude Code, Opus 5.5  (student: Daniyar Abdukarimov)
+Changed: new www/nav.js, www/final.html, www/final.js, tests/testthat/helper_md.R; www/about.* (moved from static_src/, reads /api/about); www/index.html, rule_lab.html, rule_lab.js (Final sections moved out), app.js (JB rows hidden, chart colours), style.css (gold theme), i18n.js, i18n.json; R/api.R (/api/about, md_section, fresh_wealth via growth_index); R/build_static.R; docs/ rebuilt (102 answers); tests test_rule_lab, test_static, test_i18n, browser test (structure only); README, DECISIONS, AI_USE. No change to R/core.R, parameters, evidence or data
+Tests: 2416 expectations passed, 0 failed, 0 skipped (88 tests, all 10 test files; browser test 79 checks incl. phone width). Local app checked: 4 pages, no console errors
+Untested / next: team to read the new explanation lines and the Russian text once; rebuild docs/ after any change (Rscript R/build_static.R)

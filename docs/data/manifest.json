@@ -1,6 +1,6 @@
 {
-  "built_at_utc": "2026-12-11 08:49:40",
-  "commit": "920147ae2dcee2341bcaf3c21b4ef13abeb5bd55",
+  "built_at_utc": "2026-12-11 09:10:29",
+  "commit": "6197bff7f592742bb37e62c109f37f4d097bb037",
   "data_pulled_on": "2026-10-22",
   "windows": {
     "full": {
@@ -17,6 +17,7 @@
     "meta": [],
     "honesty": [],
     "rule_lab": [],
+    "about": [],
     "assets": ["start", "end"],
     "sweep": ["start", "end", "rebalance", "currency"],
     "results": ["btc", "start", "end", "rebalance", "currency"]
@@ -25,6 +26,7 @@
     "data/meta.json": 200,
     "data/honesty.json": 200,
     "data/rule_lab.json": 200,
+    "data/about.json": 200,
     "data/assets_2014-10_2026-09.json": 200,
     "data/sweep_2014-10_2026-09_monthly_USD.json": 200,
     "data/results_0.00_2014-10_2026-09_monthly_USD.json": 200,

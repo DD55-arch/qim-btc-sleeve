@@ -58,7 +58,8 @@ test_that("every key used by the pages exists, and every key in i18n.json is use
     regmatches(src, gregexpr('data-i18n(?:-html|-title)?="\\K[^"]+', src, perl = TRUE))[[1]],
     regmatches(src, gregexpr('I18N\\.t\\("\\K[^"]+', src, perl = TRUE))[[1]],
     regmatches(src, gregexpr('setAttribute\\("data-i18n(?:-title)?", "\\K[^"]+', src, perl = TRUE))[[1]],
-    regmatches(src, gregexpr('\\["?\\K(?:app|common|rl)\\.[a-z0-9_]+(?=")', src, perl = TRUE))[[1]]))   # keys in label lists
+    regmatches(src, gregexpr('\\["?\\K(?:app|common|rl|nav|fin)\\.[a-z0-9_]+(?=")', src, perl = TRUE))[[1]],   # keys in label lists
+    regmatches(src, gregexpr(': "\\K(?:fin)\\.[a-z0-9_]+(?=")', src, perl = TRUE))[[1]]))                       # EXPLAIN map in final.js
   expect_true(length(used) > 100)
   missing <- setdiff(used, names(d$ui))
   expect_equal(missing, character(0))
@@ -67,7 +68,7 @@ test_that("every key used by the pages exists, and every key in i18n.json is use
 })
 
 test_that("English text in the HTML equals the English text in i18n.json", {
-  html <- c(file.path(root, "www", c("index.html", "rule_lab.html")), file.path(root, "static_src", "about.html"))
+  html <- file.path(root, "www", c("index.html", "rule_lab.html", "final.html", "about.html"))
   for (f in html) {
     s <- read_utf8(f)
     m <- regmatches(s, gregexpr('data-i18n="([^"]+)"[^>]*>([^<]*)<', s, perl = TRUE))[[1]]
@@ -130,10 +131,8 @@ test_that("every sentence from the data or the API shown on the pages has Russia
 })
 
 test_that("team texts stay in English; the Russian summaries were written for the current text", {
-  src <- file.path(root, "R", "build_static.R")
-  e <- new.env(); sys.source(src, envir = e, toplevel.env = e)       # md_section() (the build does not run)
-  expect_equal(d$team$verdict$en, e$md_section(file.path(root, "RESULT_CARD.md"), "Verdict"))
-  expect_equal(d$team$question_rule$en, e$md_section(file.path(root, "RULE_CARD.md"), "R1 Question"))
+  expect_equal(d$team$verdict$en, md_section(file.path(root, "RESULT_CARD.md"), "Verdict"))        # tests/testthat/helper_md.R
+  expect_equal(d$team$question_rule$en, md_section(file.path(root, "RULE_CARD.md"), "R1 Question"))
   expect_equal(d$ui[["common.translation"]]$ru, "перевод / translation")
   js <- read_utf8(file.path(root, "www", "rule_lab.js"))
   expect_true(grepl('I18N.team("verdict", d.verdict.text)', js, fixed = TRUE))       # shown as written + summary
@@ -145,7 +144,7 @@ test_that("docs/ has the same switch as the local app (i18n.js, i18n.json copied
   for (f in c("i18n.js", "i18n.json")) {
     expect_identical(unname(tools::md5sum(file.path(root, "docs", f))), unname(tools::md5sum(file.path(root, "www", f))), info = f)
   }
-  for (p in c("index.html", "rule_lab.html", "about.html")) {
+  for (p in c("index.html", "rule_lab.html", "final.html", "about.html")) {
     s <- read_utf8(file.path(root, "docs", p))
     expect_true(grepl('<script src="i18n.js"></script>', s, fixed = TRUE), info = p)
   }

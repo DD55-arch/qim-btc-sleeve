@@ -6,7 +6,7 @@
 "use strict";
 
 const PAPER_WINDOW = { start: "2014-10", end: "2021-04" };
-const COLORS = ["#b5651d", "#2f5d8a", "#7a8696"];   // 60/40 + BTC, 60/40, 100% SPY
+const COLORS = ["#F7931A", "#8fb3d9", "#a9a39a"];   // 60/40 + BTC, 60/40, 100% SPY
 const DASH = [[], [], [6, 4]];
 
 const state = { btc: "0.05", start: "", end: "", rebalance: "monthly", currency: "USD", meta: null, sweep: null,
@@ -137,9 +137,9 @@ function drawSweepChart() {
   const selected = Number(state.btc).toFixed(2);
   const radius = rows.map((r) => (r.w_btc.toFixed(2) === selected ? 7 : 3));
   const series = [
-    [I18N.t("common.ann_return"), "cagr", "#1f7a4d"],
-    [I18N.t("common.ann_vol"), "vol_annual", "#2f5d8a"],
-    [I18N.t("common.mdd"), "max_drawdown", "#b42318"],
+    [I18N.t("common.ann_return"), "cagr", "#D4A017"],
+    [I18N.t("common.ann_vol"), "vol_annual", "#8fb3d9"],
+    [I18N.t("common.mdd"), "max_drawdown", "#ff6b5a"],
   ];
   charts.sweep.data.labels = rows.map((r) => fmtPct(r.w_btc, 0));
   charts.sweep.data.datasets = series.map(([label, key, color]) => ({
@@ -176,8 +176,6 @@ const METRIC_ROWS = [
   ["app.g_dist", null],
   ["app.skew", "skewness", fmtNum],
   ["app.kurt", "excess_kurtosis", fmtNum],
-  ["app.jb", "jarque_bera", fmtNum],
-  ["app.jb_p", "jb_p_value", (x) => fmtNum(x, 3)],
 ];
 
 // usdOnly: metric keys the API leaves empty in the KZT view (they need the USD risk-free rate).

@@ -61,9 +61,9 @@ const I18N = (() => {
     for (const f of hooks) f();
   }
 
-  // The switch goes into the header of the page.
+  // The switch goes into the top menu (nav.js), else into the header of the page.
   function addSwitch() {
-    const host = document.querySelector(".page-header .wrap") || document.body;
+    const host = document.querySelector(".topnav .nav-lang") || document.querySelector(".page-header .wrap") || document.body;
     const box = document.createElement("div");
     box.className = "lang-switch";
     box.setAttribute("role", "group");

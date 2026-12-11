@@ -13,16 +13,17 @@ if (!exists("%||%", mode = "function")) `%||%` <- function(x, y) if (is.null(x))
 for (loc in c("C.UTF-8", "en_US.UTF-8")) if (!l10n_info()$`UTF-8`) suppressWarnings(Sys.setlocale("LC_CTYPE", loc))
 
 source(file.path(root, "R", "build_static.R"))          # static_get(), static_file(), static_page(); does not build
+# md_section(): tests/testthat/helper_md.R
 man  <- jsonlite::fromJSON(file.path(docs, "data", "manifest.json"), simplifyVector = FALSE)
 read_txt <- function(f) { x <- readBin(f, "raw", file.info(f)$size); y <- rawToChar(x); Encoding(y) <- "UTF-8"; y }
 docj <- function(f) jsonlite::fromJSON(file.path(docs, f), simplifyVector = FALSE)
 
-test_that("manifest: 101 answers, all HTTP 200, every file present, no stray data file", {
+test_that("manifest: 102 answers, all HTTP 200, every file present, no stray data file", {
   st <- unlist(man$files)
-  expect_equal(length(st), 3 + 2 + 2 * 2 * 2 + 2 * 2 * 2 * 11)   # meta, honesty, rule_lab; assets; sweep; results
+  expect_equal(length(st), 4 + 2 + 2 * 2 * 2 + 2 * 2 * 2 * 11)   # meta, honesty, rule_lab, about; assets; sweep; results
   expect_true(all(st == 200))
   expect_true(all(file.exists(file.path(docs, names(st)))))
-  on_disk <- paste0("data/", setdiff(list.files(file.path(docs, "data")), c("manifest.json", "about.json")))
+  on_disk <- paste0("data/", setdiff(list.files(file.path(docs, "data")), "manifest.json"))
   expect_setequal(on_disk, names(st))
   expect_equal(unlist(man$btc_weights), sprintf("%.2f", seq(0, 0.10, by = 0.01)))
 })
@@ -101,6 +102,9 @@ test_that("Rule Lab data in docs/ equals the evidence files, trials.csv, forward
   same(j$final$rolling_corr, ev("rolling_corr.csv"), "rolling_corr")
   same(j$final$rolling_vol, ev("rolling_vol.csv"), "rolling_vol")
   same(j$final$fresh_e1, ev(file.path("fresh", "E1.csv")), "fresh E1")
+  m <- read.csv(file.path(root, "evidence", "fresh", "monthly.csv"), stringsAsFactors = FALSE)
+  expect_equal(num(j$final$fresh_wealth$rule_net), c(1, cumprod(1 + m$net[m$evaluated])), tolerance = 1e-14)
+  expect_equal(num(j$final$fresh_wealth$buy_hold), c(1, cumprod(1 + m$r[m$evaluated])), tolerance = 1e-14)
   led <- read.csv(file.path(root, "forward_ledger.csv"), stringsAsFactors = FALSE,
                   colClasses = c(date = "character", data_through = "character", commit_hash = "character"))
   same(j$final$ledger, led, "ledger")
@@ -115,15 +119,16 @@ test_that("About page data comes from RULE_CARD.md and RESULT_CARD.md; links poi
   expect_true(any(grepl("RULE_CARD.md$", urls)) && any(grepl("RESULT_CARD.md$", urls)))
 })
 
-test_that("pages are the local pages: app.js, rule_lab.js, style.css and vendor/ unchanged; no maths in docs/*.js", {
-  for (f in c("app.js", "rule_lab.js", "style.css", file.path("vendor", list.files(file.path(root, "www", "vendor"))))) {
+test_that("pages are the local pages: scripts, style.css and vendor/ unchanged; no maths in docs/*.js", {
+  expect_setequal(names(STATIC_PAGES), c("index.html", "rule_lab.html", "final.html", "about.html"))
+  for (f in c("app.js", "rule_lab.js", "final.js", "about.js", "nav.js", "style.css",
+              file.path("vendor", list.files(file.path(root, "www", "vendor"))))) {
     expect_identical(unname(tools::md5sum(file.path(docs, f))), unname(tools::md5sum(file.path(root, "www", f))), info = f)
   }
-  for (f in c("static_api.js", "about.html", "about.js")) {
-    expect_identical(unname(tools::md5sum(file.path(docs, f))), unname(tools::md5sum(file.path(root, "static_src", f))), info = f)
+  expect_identical(unname(tools::md5sum(file.path(docs, "static_api.js"))), unname(tools::md5sum(file.path(root, "static_src", "static_api.js"))))
+  for (pg in names(STATIC_PAGES)) {
+    expect_identical(read_txt(file.path(docs, pg)), paste0(static_page(file.path(root, "www", pg), STATIC_PAGES[[pg]]), "\n"), info = pg)
   }
-  expect_identical(read_txt(file.path(docs, "index.html")), paste0(static_page(file.path(root, "www", "index.html"), "app.js"), "\n"))
-  expect_identical(read_txt(file.path(docs, "rule_lab.html")), paste0(static_page(file.path(root, "www", "rule_lab.html"), "rule_lab.js"), "\n"))
   for (f in list.files(docs, pattern = "\\.js$", full.names = TRUE)) {
     hits <- grep("Math\\.|reduce\\(|- 1\\)", readLines(f, warn = FALSE), value = TRUE)
     expect_equal(length(hits), 0, info = paste(basename(f), ":", paste(hits, collapse = " | ")))

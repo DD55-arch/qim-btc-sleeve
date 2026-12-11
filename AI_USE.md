@@ -50,3 +50,7 @@ Report template and defense prep sheet drafted by Claude (chat), 4 Dec 2026; the
 
 11 Dec 2026, Claude (chat): drafted the Final DOSSIER (D1-D6) and decision memo; AI use permitted by the instructor for the retake.
 Claude Code: diagnostics, forward ledger, fresh-series pipeline, Rule Lab update.
+Claude Code (11 Dec 2026): top menu, Final page, About page in the local app, JB hidden from the pages, gold theme
+(www/nav.js, www/final.*, www/about.*, www/style.css, R/api.R /api/about and fresh_wealth, R/build_static.R, tests).
+Verified by the test suite (numbers equal to the files) and a browser check of every page on desktop and phone width.
+
