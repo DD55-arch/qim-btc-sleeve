@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="calc.title">Historical calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .calc-controls { display: grid; grid-template-columns: 1.4fr 1.2fr 1.6fr 1fr 1fr; gap: 16px; align-items: start; }
+    .amounts { display: flex; flex-wrap: wrap; gap: 6px; }
+    .amounts label { padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px; cursor: pointer; font-variant-numeric: tabular-nums; }
+    .amounts label:has(input:checked) { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); }
+    .amounts input { accent-color: var(--gold); }
+    .is-off { opacity: 0.45; }
+    .calc-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .kpi-sub { display: block; font-size: 0.82rem; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .kpi-value.pos { color: #7fd17f; }
+    @media (max-width: 900px) {
+      .calc-controls { grid-template-columns: 1fr 1fr; }
+      .calc-kpis { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) { .calc-controls, .calc-kpis { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <!-- Historical calculator. Every number comes from /api/calculator (R/api.R: core.R and R/calculator_fns.R);
+       in the static copy the same answers are saved as JSON for every preset. calculator.js only formats. -->
+  <div class="banner banner-big" role="note" data-i18n="calc.banner">Historical simulation, not a forecast or advice.</div>
+  <div id="error-banner" class="banner banner-error" hidden></div>
+
+  <header class="page-header">
+    <div class="wrap">
+      <h1 data-i18n="calc.h1">Historical calculator</h1>
+      <p class="question" data-i18n="calc.question">If you had put this amount into the portfolio at the start of the window, what would have happened to it?</p>
+      <p class="disclaimer" data-i18n="common.disclaimer">Historical simulation, not a forecast, not investment advice.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card calc-controls" aria-label="Inputs">
+      <div class="control">
+        <span class="label" data-i18n="calc.amount">Amount at the start</span>
+        <div class="amounts" role="radiogroup" aria-label="Amount">
+          <label><input type="radio" name="amount" value="usd1k"> $1,000</label>
+          <label><input type="radio" name="amount" value="usd10k" checked> $10,000</label>
+          <label><input type="radio" name="amount" value="usd100k"> $100,000</label>
+          <label><input type="radio" name="amount" value="kzt1m"> 1,000,000 ₸</label>
+          <label><input type="radio" name="amount" value="kzt5m"> 5,000,000 ₸</label>
+        </div>
+        <p class="hint" data-i18n="calc.amount_hint">Tenge: USD results converted with the official NBK rate (as in GA1).</p>
+      </div>
+      <div class="control control-slider" id="btc-box">
+        <label for="btc"><span data-i18n="idx.btc_weight">Bitcoin weight:</span> <strong id="btc-label">5%</strong></label>
+        <input id="btc" type="range" min="0" max="0.10" step="0.01" value="0.05">
+        <div class="slider-scale"><span>0%</span><span>5%</span><span>10%</span></div>
+        <p class="hint" id="btc-hint"></p>
+      </div>
+      <div class="control">
+        <span class="label" data-i18n="calc.strategy">Strategy</span>
+        <div class="toggle" role="radiogroup" aria-label="Strategy">
+          <label><input type="radio" name="strategy" value="fixed" checked> <span data-i18n="calc.s_fixed">Fixed 60/40 + BTC, rebalanced monthly</span></label>
+          <label><input type="radio" name="strategy" value="bh"> <span data-i18n="calc.s_bh">Buy-and-hold (never rebalanced)</span></label>
+          <label><input type="radio" name="strategy" value="rule"> <span data-i18n="calc.s_rule">Frozen volatility-target rule (GA2)</span></label>
+        </div>
+      </div>
+      <div class="control" id="cost-box">
+        <span class="label" data-i18n="calc.cost">Cost (rule only)</span>
+        <div class="toggle" role="radiogroup" aria-label="Cost">
+          <label><input type="radio" name="cost" value="0"> 0%</label>
+          <label><input type="radio" name="cost" value="0.001" checked> <span data-i18n="rl.cost_c01">0.1% (main)</span></label>
+          <label><input type="radio" name="cost" value="0.005"> 0.5%</label>
+        </div>
+        <p class="hint" data-i18n="calc.cost_hint">Per unit of turnover. Fixed and buy-and-hold pay no costs (as in GA1).</p>
+      </div>
+      <div class="control">
+        <span class="label" data-i18n="calc.window">Window</span>
+        <div class="toggle" role="radiogroup" aria-label="Window">
+          <label><input type="radio" name="window" value="full" checked> <span data-i18n="calc.w_full">Full (Oct 2015 – Sep 2026)</span></label>
+          <label><input type="radio" name="window" value="test"> <span data-i18n="calc.w_test">Test period (Jan 2023 – Sep 2026)</span></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="card headline" aria-live="polite">
+      <h2 data-i18n="calc.result">Result</h2>
+      <p id="calc-sentence" class="headline-sentence" data-i18n="common.loading">Loading…</p>
+      <p id="calc-detail" class="headline-detail"></p>
+      <div class="calc-kpis">
+        <div class="kpi"><span class="kpi-label" data-i18n="calc.k_start">Start value</span><span id="k-start" class="kpi-value">–</span></div>
+        <div class="kpi"><span class="kpi-label" data-i18n="calc.k_end">End value</span><span id="k-end" class="kpi-value">–</span></div>
+        <div class="kpi"><span class="kpi-label" data-i18n="calc.k_gain">Gain</span><span id="k-gain" class="kpi-value">–</span><span id="k-gain-pct" class="kpi-sub"></span></div>
+        <div class="kpi"><span class="kpi-label" data-i18n="calc.k_cagr">Annual growth (CAGR)</span><span id="k-cagr" class="kpi-value">–</span></div>
+        <div class="kpi"><span class="kpi-label" data-i18n="calc.k_vol">Volatility (annual)</span><span id="k-vol" class="kpi-value">–</span></div>
+        <div class="kpi"><span class="kpi-label" data-i18n="calc.k_mdd">Worst fall (max drawdown)</span><span id="k-mdd" class="kpi-value neg">–</span><span id="k-mdd-sub" class="kpi-sub"></span></div>
+        <div class="kpi"><span class="kpi-label" data-i18n="calc.k_worst">Worst month (money)</span><span id="k-worst" class="kpi-value neg">–</span><span id="k-worst-sub" class="kpi-sub"></span></div>
+        <div class="kpi"><span class="kpi-label" data-i18n="calc.k_var">5% VaR (one month)</span><span id="k-var" class="kpi-value neg">–</span><span id="k-var-sub" class="kpi-sub"></span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 id="chart-title" data-i18n="calc.chart">Value of the money over time</h2>
+      <div class="chart-box chart-box-wide"><canvas id="chart-calc"></canvas></div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="calc.how">How to read it</h2>
+      <ul class="hint">
+        <li data-i18n="calc.n_mdd">Worst fall: the biggest drop from a high point to a later low point, in % and in money (value at the low minus value at the high).</li>
+        <li data-i18n="calc.n_worst">Worst month (money): the month with the largest loss in money; its % is shown below it.</li>
+        <li data-i18n="calc.n_var">5% VaR: in 1 month out of 20 the portfolio lost at least this much (historical, monthly), applied to the start amount.</li>
+        <li data-i18n="calc.n_rule">The rule is frozen on 57% SPY / 38% BOND / 5% BTC, so its BTC weight is always 5%. The rest of the money sits in SHV (cash). Its signal uses the 12 months before the window.</li>
+        <li data-i18n="calc.n_windows">Both windows are the same for every strategy: the full window is the rule's whole evaluated period (Oct 2015 – Sep 2026), the test period is GA2's test (Jan 2023 – Sep 2026).</li>
+        <li data-i18n="calc.n_source">Every number is computed in R from core.R (R/api.R, R/calculator_fns.R) from the saved prices in data/raw; the page only formats them. Past results do not tell you the future.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap page-footer">
+    <p class="disclaimer" data-i18n="common.disclaimer">Historical simulation, not a forecast, not investment advice.</p>
+  </footer>
+
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="nav.js"></script>
+  <script src="i18n.js"></script>
+  <script src="calculator.js"></script>
+</body>
+</html>

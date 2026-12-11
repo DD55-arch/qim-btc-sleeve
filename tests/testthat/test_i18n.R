@@ -58,7 +58,7 @@ test_that("every key used by the pages exists, and every key in i18n.json is use
     regmatches(src, gregexpr('data-i18n(?:-html|-title)?="\\K[^"]+', src, perl = TRUE))[[1]],
     regmatches(src, gregexpr('I18N\\.t\\("\\K[^"]+', src, perl = TRUE))[[1]],
     regmatches(src, gregexpr('setAttribute\\("data-i18n(?:-title)?", "\\K[^"]+', src, perl = TRUE))[[1]],
-    regmatches(src, gregexpr('\\["?\\K(?:app|common|rl|nav|fin)\\.[a-z0-9_]+(?=")', src, perl = TRUE))[[1]],   # keys in label lists
+    regmatches(src, gregexpr('\\["?\\K(?:app|common|rl|nav|fin|calc)\\.[a-z0-9_]+(?=")', src, perl = TRUE))[[1]],   # keys in label lists
     regmatches(src, gregexpr(': "\\K(?:fin)\\.[a-z0-9_]+(?=")', src, perl = TRUE))[[1]]))                       # EXPLAIN map in final.js
   expect_true(length(used) > 100)
   missing <- setdiff(used, names(d$ui))
@@ -68,7 +68,7 @@ test_that("every key used by the pages exists, and every key in i18n.json is use
 })
 
 test_that("English text in the HTML equals the English text in i18n.json", {
-  html <- file.path(root, "www", c("index.html", "rule_lab.html", "final.html", "about.html"))
+  html <- file.path(root, "www", c("index.html", "rule_lab.html", "final.html", "calculator.html", "about.html"))
   for (f in html) {
     s <- read_utf8(f)
     m <- regmatches(s, gregexpr('data-i18n="([^"]+)"[^>]*>([^<]*)<', s, perl = TRUE))[[1]]
@@ -144,7 +144,7 @@ test_that("docs/ has the same switch as the local app (i18n.js, i18n.json copied
   for (f in c("i18n.js", "i18n.json")) {
     expect_identical(unname(tools::md5sum(file.path(root, "docs", f))), unname(tools::md5sum(file.path(root, "www", f))), info = f)
   }
-  for (p in c("index.html", "rule_lab.html", "final.html", "about.html")) {
+  for (p in c("index.html", "rule_lab.html", "final.html", "calculator.html", "about.html")) {
     s <- read_utf8(file.path(root, "docs", p))
     expect_true(grepl('<script src="i18n.js"></script>', s, fixed = TRUE), info = p)
   }

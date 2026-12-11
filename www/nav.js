@@ -1,5 +1,5 @@
 // www/nav.js: the top menu of every page (local app and static copy): a gold coin logo (drawn in SVG, no image
-// file, no brand logo) and four tabs. The RU/EN switch (i18n.js) is placed at the right end of this bar.
+// file, no brand logo) and five tabs. The RU/EN switch (i18n.js) is placed at the right end of this bar.
 // Load it after vendor/chart.umd.min.js and before i18n.js. No numbers here: it sets chart colours for the dark
 // theme only (text and grid lines), the data of every chart stays as the API gives it.
 
@@ -10,6 +10,7 @@
     ["index.html", "nav.ga1", "Portfolio (GA1)"],
     ["rule_lab.html", "nav.ga2", "Rule Lab (GA2)"],
     ["final.html", "nav.final", "Final"],
+    ["calculator.html", "nav.calc", "Calculator"],
     ["about.html", "nav.about", "About"],
   ];
   const file = window.location.pathname.split("/").pop() || "index.html";

@@ -81,6 +81,8 @@ button:hover { filter: brightness(1.1); }
 .banner { padding: 10px 16px; font-weight: 600; }
 .banner-offline { background: var(--warn-bg); color: var(--warn); text-align: center; border-bottom: 1px solid #5c4a22; }
 .banner-info { background: var(--gold-soft); color: var(--text); border-radius: var(--radius); margin: 0 0 18px; font-weight: 500; border: 1px solid rgba(247, 147, 26, 0.35); }
+.banner-big { background: linear-gradient(90deg, #8a4b00, #F7931A, #8a4b00); color: #140d02; text-align: center;
+  font-size: 1.25rem; font-weight: 800; letter-spacing: 0.01em; padding: 14px 16px; }
 .static-banner { border-radius: 0; margin: 0; border-left: 0; border-right: 0; font-size: 0.9rem; text-align: center; }
 .honesty h3 { margin: 18px 0 0; font-size: 1rem; }
 .controls { grid-template-columns: 2fr 1fr 1fr 2fr 1.2fr 1.2fr; }
@@ -157,7 +159,9 @@ tbody tr:hover td { background: rgba(247, 147, 26, 0.06); }
   .brand-name { font-size: 0.95rem; }
   .nav-lang { margin-left: auto; }
   .tabs { order: 3; flex-basis: 100%; flex-wrap: nowrap; gap: 2px; justify-content: space-between; }
+  .tabs { flex-wrap: wrap; justify-content: flex-start; }
   .tab { padding: 5px 8px; font-size: 0.8rem; white-space: nowrap; }
+  .banner-big { font-size: 1.05rem; }
   .page-header h1 { font-size: 1.3rem; }
   table.table-narrow { min-width: 0; }
 }

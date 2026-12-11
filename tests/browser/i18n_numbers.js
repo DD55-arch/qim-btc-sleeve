@@ -88,7 +88,7 @@ async function compareState(page, name) {
 
     // Choice remembered after a reload, on every page.
     await setLang(page, "ru");
-    for (const p of ["index.html", "rule_lab.html", "final.html", "about.html"]) {
+    for (const p of ["index.html", "rule_lab.html", "final.html", "calculator.html", "about.html"]) {
       await page.goto(`${base}${p}`); await page.waitForTimeout(1200);
       check((await snapshot(page)).lang === "ru", `${p}: Russian remembered after reload`);
     }
@@ -112,6 +112,16 @@ async function compareState(page, name) {
     await compareState(page, "final default (train)");
     await page.check('input[name="diag-sample"][value="FULL"]'); await page.waitForTimeout(500);
     await compareState(page, "final full sample");
+    await page.goto(`${base}calculator.html`); await page.waitForTimeout(1500);
+    await compareState(page, "calculator default");
+    await page.check('input[name="amount"][value="kzt5m"]'); await page.check('input[name="strategy"][value="bh"]');
+    await page.$eval("#btc", (e) => { e.value = "0.1"; e.dispatchEvent(new Event("input")); });
+    await page.check('input[name="window"][value="test"]'); await page.waitForTimeout(700);
+    await compareState(page, "calculator KZT buy-and-hold 10% test");
+    await page.check('input[name="strategy"][value="rule"]'); await page.check('input[name="cost"][value="0.005"]'); await page.waitForTimeout(700);
+    check(await page.$eval("#btc", (e) => e.disabled) && (await page.textContent("#btc-label")) === "5%", "calculator: rule locks BTC at 5%");
+    check(/^Historical simulation, not a forecast or advice\.$/.test((await page.textContent(".banner-big")).trim()), "calculator: big banner");
+    await compareState(page, "calculator KZT rule 0.5% test");
     await page.goto(`${base}about.html`); await page.waitForTimeout(1000);
     await compareState(page, "about");
     await ctx.close();
@@ -119,7 +129,7 @@ async function compareState(page, name) {
     // Top menu on every page (four tabs, current one marked) and a phone-size screen: no sideways scrolling.
     ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
     page = await ctx.newPage(); watch(page);
-    const PAGES = ["index.html", "rule_lab.html", "final.html", "about.html"];
+    const PAGES = ["index.html", "rule_lab.html", "final.html", "calculator.html", "about.html"];
     for (const p of PAGES) {
       await page.goto(`${base}${p}`); await page.waitForTimeout(1200);
       const nav = await page.evaluate(() => ({
@@ -129,7 +139,7 @@ async function compareState(page, name) {
         overflow: document.documentElement.scrollWidth - window.innerWidth,
       }));
       check(JSON.stringify(nav.tabs) === JSON.stringify(PAGES), `${p}: menu tabs ${nav.tabs.join(",")}`);
-      check(nav.current === ["Portfolio (GA1)", "Rule Lab (GA2)", "Final", "About"][PAGES.indexOf(p)], `${p}: current tab marked (${nav.current})`);
+      check(nav.current === ["Portfolio (GA1)", "Rule Lab (GA2)", "Final", "Calculator", "About"][PAGES.indexOf(p)], `${p}: current tab marked (${nav.current})`);
       check(nav.lang, `${p}: RU/EN switch in the menu`);
       check(nav.overflow <= 0, `${p}: phone width, page wider than the screen by ${nav.overflow}px`);
     }

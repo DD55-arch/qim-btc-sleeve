@@ -837,6 +837,174 @@
   "fin.load_error": {
    "en": "Could not load the Final project data: {msg}",
    "ru": "Не удалось загрузить данные финального проекта: {msg}"
+  },
+  "nav.calc": {
+   "en": "Calculator",
+   "ru": "Калькулятор"
+  },
+  "calc.title": {
+   "en": "Historical calculator",
+   "ru": "Исторический калькулятор"
+  },
+  "calc.h1": {
+   "en": "Historical calculator",
+   "ru": "Исторический калькулятор"
+  },
+  "calc.banner": {
+   "en": "Historical simulation, not a forecast or advice.",
+   "ru": "Историческая симуляция, не прогноз и не совет."
+  },
+  "calc.question": {
+   "en": "If you had put this amount into the portfolio at the start of the window, what would have happened to it?",
+   "ru": "Если бы вы вложили эту сумму в портфель в начале окна, что бы с ней стало?"
+  },
+  "calc.amount": {
+   "en": "Amount at the start",
+   "ru": "Сумма в начале"
+  },
+  "calc.amount_hint": {
+   "en": "Tenge: USD results converted with the official NBK rate (as in GA1).",
+   "ru": "Тенге: результаты в USD пересчитаны по официальному курсу НБК (как в GA1)."
+  },
+  "calc.strategy": {
+   "en": "Strategy",
+   "ru": "Стратегия"
+  },
+  "calc.s_fixed": {
+   "en": "Fixed 60/40 + BTC, rebalanced monthly",
+   "ru": "Фиксированный 60/40 + BTC, ребалансировка каждый месяц"
+  },
+  "calc.s_bh": {
+   "en": "Buy-and-hold (never rebalanced)",
+   "ru": "Купить и держать (без ребалансировки)"
+  },
+  "calc.s_rule": {
+   "en": "Frozen volatility-target rule (GA2)",
+   "ru": "Замороженное правило таргетирования волатильности (GA2)"
+  },
+  "calc.cost": {
+   "en": "Cost (rule only)",
+   "ru": "Издержки (только правило)"
+  },
+  "calc.cost_hint": {
+   "en": "Per unit of turnover. Fixed and buy-and-hold pay no costs (as in GA1).",
+   "ru": "На единицу оборота. Фиксированный портфель и «купить и держать» издержек не платят (как в GA1)."
+  },
+  "calc.window": {
+   "en": "Window",
+   "ru": "Окно"
+  },
+  "calc.w_full": {
+   "en": "Full (Oct 2015 – Sep 2026)",
+   "ru": "Полное (окт 2015 – сен 2026)"
+  },
+  "calc.w_test": {
+   "en": "Test period (Jan 2023 – Sep 2026)",
+   "ru": "Тестовый период (янв 2023 – сен 2026)"
+  },
+  "calc.result": {
+   "en": "Result",
+   "ru": "Результат"
+  },
+  "calc.k_start": {
+   "en": "Start value",
+   "ru": "Начальная стоимость"
+  },
+  "calc.k_end": {
+   "en": "End value",
+   "ru": "Конечная стоимость"
+  },
+  "calc.k_gain": {
+   "en": "Gain",
+   "ru": "Прирост"
+  },
+  "calc.k_cagr": {
+   "en": "Annual growth (CAGR)",
+   "ru": "Годовой рост (CAGR)"
+  },
+  "calc.k_vol": {
+   "en": "Volatility (annual)",
+   "ru": "Волатильность (годовая)"
+  },
+  "calc.k_mdd": {
+   "en": "Worst fall (max drawdown)",
+   "ru": "Худшее падение (макс. просадка)"
+  },
+  "calc.k_worst": {
+   "en": "Worst month (money)",
+   "ru": "Худший месяц (в деньгах)"
+  },
+  "calc.k_var": {
+   "en": "5% VaR (one month)",
+   "ru": "VaR 5% (один месяц)"
+  },
+  "calc.chart": {
+   "en": "Value of the money over time",
+   "ru": "Стоимость денег во времени"
+  },
+  "calc.how": {
+   "en": "How to read it",
+   "ru": "Как это читать"
+  },
+  "calc.n_mdd": {
+   "en": "Worst fall: the biggest drop from a high point to a later low point, in % and in money (value at the low minus value at the high).",
+   "ru": "Худшее падение: самое большое снижение от максимума до последующего минимума, в % и в деньгах (стоимость в минимуме минус стоимость в максимуме)."
+  },
+  "calc.n_worst": {
+   "en": "Worst month (money): the month with the largest loss in money; its % is shown below it.",
+   "ru": "Худший месяц (в деньгах): месяц с самым большим убытком в деньгах; его % показан под ним."
+  },
+  "calc.n_var": {
+   "en": "5% VaR: in 1 month out of 20 the portfolio lost at least this much (historical, monthly), applied to the start amount.",
+   "ru": "VaR 5%: в 1 месяце из 20 портфель терял не меньше этого (исторически, помесячно), применено к начальной сумме."
+  },
+  "calc.n_rule": {
+   "en": "The rule is frozen on 57% SPY / 38% BOND / 5% BTC, so its BTC weight is always 5%. The rest of the money sits in SHV (cash). Its signal uses the 12 months before the window.",
+   "ru": "Правило заморожено на 57% SPY / 38% BOND / 5% BTC, поэтому его доля BTC всегда 5%. Остальные деньги лежат в SHV (кэш). Его сигнал использует 12 месяцев до окна."
+  },
+  "calc.n_windows": {
+   "en": "Both windows are the same for every strategy: the full window is the rule's whole evaluated period (Oct 2015 – Sep 2026), the test period is GA2's test (Jan 2023 – Sep 2026).",
+   "ru": "Оба окна одинаковы для всех стратегий: полное окно — весь оцениваемый период правила (окт 2015 – сен 2026), тестовый период — тест GA2 (янв 2023 – сен 2026)."
+  },
+  "calc.n_source": {
+   "en": "Every number is computed in R from core.R (R/api.R, R/calculator_fns.R) from the saved prices in data/raw; the page only formats them. Past results do not tell you the future.",
+   "ru": "Каждое число вычислено в R функциями core.R (R/api.R, R/calculator_fns.R) по сохранённым ценам из data/raw; страница только форматирует их. Прошлые результаты не говорят о будущем."
+  },
+  "calc.btc_rule_hint": {
+   "en": "The frozen rule uses 5% BTC only; other weights would be a new, untested rule.",
+   "ru": "Замороженное правило использует только 5% BTC; другие доли были бы новым, непроверенным правилом."
+  },
+  "calc.sentence": {
+   "en": "{start} put in at the start of {from} would have been worth {end} at the end of {to}.",
+   "ru": "{start}, вложенные в начале {from}, стоили бы {end} в конце {to}."
+  },
+  "calc.detail": {
+   "en": "{strategy}; SPY {spy} / BOND {bond} / BTC {btc}; cost {cost}; {n} months; currency {cur}.",
+   "ru": "{strategy}; SPY {spy} / BOND {bond} / BTC {btc}; издержки {cost}; месяцев: {n}; валюта {cur}."
+  },
+  "calc.no_cost": {
+   "en": "none",
+   "ru": "нет"
+  },
+  "calc.mdd_sub": {
+   "en": "{pct} · high {peak} → low {trough}",
+   "ru": "{pct} · максимум {peak} → минимум {trough}"
+  },
+  "calc.worst_sub": {
+   "en": "{pct} in {month}",
+   "ru": "{pct} в {month}"
+  },
+  "calc.var_sub": {
+   "en": "{pct} of the start amount",
+   "ru": "{pct} от начальной суммы"
+  },
+  "calc.series": {
+   "en": "Value ({cur})",
+   "ru": "Стоимость ({cur})"
+  },
+  "calc.load_error": {
+   "en": "Could not load the calculator data: {msg}",
+   "ru": "Не удалось загрузить данные калькулятора: {msg}"
   }
  },
  "phrases": {

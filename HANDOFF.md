@@ -134,3 +134,8 @@ Untested / next: team to read the Russian text once; update ru_summary in i18n.j
 Changed: new www/nav.js, www/final.html, www/final.js, tests/testthat/helper_md.R; www/about.* (moved from static_src/, reads /api/about); www/index.html, rule_lab.html, rule_lab.js (Final sections moved out), app.js (JB rows hidden, chart colours), style.css (gold theme), i18n.js, i18n.json; R/api.R (/api/about, md_section, fresh_wealth via growth_index); R/build_static.R; docs/ rebuilt (102 answers); tests test_rule_lab, test_static, test_i18n, browser test (structure only); README, DECISIONS, AI_USE. No change to R/core.R, parameters, evidence or data
 Tests: 2416 expectations passed, 0 failed, 0 skipped (88 tests, all 10 test files; browser test 79 checks incl. phone width). Local app checked: 4 pages, no console errors
 Untested / next: team to read the new explanation lines and the Russian text once; rebuild docs/ after any change (Rscript R/build_static.R)
+
+## 2026-12-11  Claude Code, Opus 5.5  (student: Daniyar Abdukarimov)
+Changed: new R/calculator_fns.R, www/calculator.html, www/calculator.js, tests/testthat/test_calculator_fns.R, test_calculator.R; R/api.R (/api/calculator); R/build_static.R (250 calculator answers, 352 in all); www/nav.js (Calculator tab), style.css, i18n.json; structure tests (test_rule_lab, test_static, test_i18n, browser test); docs/ rebuilt; README, DECISIONS, AI_USE. No change to R/core.R, parameters, evidence or data
+Tests: 5689 expectations passed, 0 failed, 0 skipped (97 tests, all 12 test files; browser test 104 checks). Local app: Calculator, Portfolio, About load with no console errors
+Untested / next: team to accept or reject the calculator choices in DECISIONS.md (rule locked at 5% BTC, common windows, money definitions)

@@ -48,7 +48,8 @@ Only install the packages: `Rscript install.R`.
 
 **Link: https://dd55-arch.github.io/qim-btc-sleeve/** (GitHub Pages, served from the `docs/` folder of branch `ga2`).
 Top menu on every page (also in the local app): Portfolio (GA1) (`index.html`) | Rule Lab (GA2) (`rule_lab.html`) |
-Final (`final.html`: diagnostics, rolling charts, forward ledger, fresh-series rehearsal) | About (`about.html`).
+Final (`final.html`: diagnostics, rolling charts, forward ledger, fresh-series rehearsal) |
+Calculator (`calculator.html`: a preset amount in USD or tenge through a strategy and window; historical only) | About (`about.html`).
 
 - Every number is precomputed by the same R code as the local app and saved as JSON in `docs/data/`;
   the pages only read those files (no server, no maths in JavaScript).

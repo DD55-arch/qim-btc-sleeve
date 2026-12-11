@@ -189,12 +189,12 @@ test_that("Final page has the Final sections and final.js draws them from the AP
   for (t in unique(ev("diagnostics.csv")$test)) expect_true(grepl(sprintf('"%s": "fin.x_', t), js, fixed = TRUE), info = t)
 })
 
-test_that("top menu on every page: four tabs in this order, RU/EN switch in the menu; Jarque-Bera not shown", {
+test_that("top menu on every page: five tabs in this order, RU/EN switch in the menu; Jarque-Bera not shown", {
   nav <- paste(readLines(file.path(root, "www", "nav.js"), warn = FALSE), collapse = "\n")
   tabs <- regmatches(nav, gregexpr('\\["([a-z_]+\\.html)", "nav\\.[a-z0-9]+", "([^"]+)"\\]', nav))[[1]]
-  expect_equal(sub('^.*, "([^"]+)"\\]$', "\\1", tabs), c("Portfolio (GA1)", "Rule Lab (GA2)", "Final", "About"))
-  expect_equal(sub('^\\["([^"]+)".*$', "\\1", tabs), c("index.html", "rule_lab.html", "final.html", "about.html"))
-  for (p in c("index.html", "rule_lab.html", "final.html", "about.html")) {
+  expect_equal(sub('^.*, "([^"]+)"\\]$', "\\1", tabs), c("Portfolio (GA1)", "Rule Lab (GA2)", "Final", "Calculator", "About"))
+  expect_equal(sub('^\\["([^"]+)".*$', "\\1", tabs), c("index.html", "rule_lab.html", "final.html", "calculator.html", "about.html"))
+  for (p in c("index.html", "rule_lab.html", "final.html", "calculator.html", "about.html")) {
     s <- paste(readLines(file.path(root, "www", p), warn = FALSE), collapse = "\n")
     expect_true(grepl('<script src="nav.js"></script>\\s*<script src="i18n.js"></script>', s), info = p)
   }

@@ -6,6 +6,7 @@
 # plumber parses this file with the working directory set to R/, so the project root is "..".
 QIM_ROOT <- Sys.getenv("QIM_ROOT", unset = normalizePath(".."))
 source(file.path(QIM_ROOT, "R", "core.R"))
+source(file.path(QIM_ROOT, "R", "calculator_fns.R"))
 local({ old <- setwd(QIM_ROOT); on.exit(setwd(old)); source(file.path("R", "data.R")) })
 
 # QIM_DB (optional): another database built from the same data/raw files (used by R/build_static.R).
@@ -470,6 +471,70 @@ function(res) {
                  list(label = "Repository (branch ga2)", url = sprintf("%s/tree/%s", REPO_URL, REPO_BRANCH))),
     local_app = "Rscript run.R (full app with any start and end month; see README.md)",
     note = "Historical simulation, not a forecast, not investment advice.")
+}
+
+# ---- Historical calculator (Calculator tab; DECISIONS.md) ------------------------------------------
+# A preset amount, run through one strategy over one window: every number from core.R (and calc_summary() in
+# R/calculator_fns.R). Strategies: fixed 60/40 + BTC rebalanced monthly, buy-and-hold (GA1 portfolio_returns;
+# no trading costs, as in GA1), or the frozen GA2 rule (settings from evidence/evidence.json; 57/38/5 only,
+# so BTC is 5%; cost 0, 0.1% or 0.5% per unit of turnover). The rule runs on the whole history (its signal needs
+# the 12 months before the window), then the window's months are taken.
+# KZT: the GA1 tenge conversion (core.R to_kzt_returns with the NBK rate): fixed and buy-and-hold convert every
+# asset's return first, as GA1 does; the rule's signal is computed in USD and its monthly result is converted.
+CALC_AMOUNTS <- list(usd1k = list(value = 1000, currency = "USD"), usd10k = list(value = 10000, currency = "USD"),
+                     usd100k = list(value = 100000, currency = "USD"),
+                     kzt1m = list(value = 1000000, currency = "KZT"), kzt5m = list(value = 5000000, currency = "KZT"))
+# Same months for every strategy: "full" = the rule's whole evaluated period (GA2 train start to test end),
+# "test" = the GA2 test period. Months of evidence/wealth_series.csv and test_E1_performance.csv.
+CALC_WINDOWS <- list(full = c(start = "2015-10", end = "2026-09"), test = c(start = "2023-01", end = "2026-09"))
+CALC_COSTS   <- c("0", "0.001", "0.005")
+CALC_RULE_BTC <- 0.05
+CALC_FROZEN <- jsonlite::fromJSON(file.path(EV_DIR, "evidence.json"), simplifyVector = TRUE)$meta
+stopifnot(CALC_FROZEN$chosen_forecast == "SD")
+CALC_PORT <- portfolio_returns(RET[, c("SPY", "BOND", "BTC")], weights_60_40(CALC_RULE_BTC), "monthly")
+CALC_W    <- target_weight(vol_forecast_sd(CALC_PORT, CALC_FROZEN$main_window), CALC_FROZEN$target, CALC_FROZEN$cap)
+
+calc_returns <- function(win, btc, strategy, cost, currency) {
+  if (strategy == "rule") {
+    net <- rule_returns(CALC_PORT, RET$SHV, CALC_W, cost = cost, w0 = CALC_FROZEN$w0)$net[win$idx]
+    if (currency == "USD") return(net)
+    fx <- FX_AT[c(win$idx[1], win$idx + 1)]
+    if (anyNA(fx)) bad_request("KZT view: the NBK has no official USD/KZT rate for a month-end in this window.")
+    return(to_kzt_returns(net, fx))
+  }
+  R <- window_returns(win, currency)
+  portfolio_returns(R[, c("SPY", "BOND", "BTC")], weights_60_40(btc), if (strategy == "fixed") "monthly" else "none")
+}
+
+#* Historical calculator: one preset amount, strategy, cost and window (historical simulation only)
+#* @get /api/calculator
+#* @serializer unboxedJSON list(digits = NA, na = "null")
+function(res, amount = "usd10k", btc = "0.05", strategy = "fixed", cost = "0", window = "full") {
+  respond(res, {
+    if (!amount %in% names(CALC_AMOUNTS)) bad_request(sprintf("amount must be one of %s, got '%s'.", paste(names(CALC_AMOUNTS), collapse = ", "), amount))
+    if (!strategy %in% c("fixed", "bh", "rule")) bad_request(sprintf("strategy must be 'fixed', 'bh' or 'rule', got '%s'.", strategy))
+    if (!window %in% names(CALC_WINDOWS)) bad_request(sprintf("window must be 'full' or 'test', got '%s'.", window))
+    if (!cost %in% CALC_COSTS) bad_request(sprintf("cost must be 0, 0.001 or 0.005, got '%s'.", cost))
+    w_btc <- parse_btc(btc)
+    if (abs(w_btc * 100 - round(w_btc * 100)) > 1e-9) bad_request(sprintf("btc must be a whole percent (0.00 to 0.10), got %s.", btc))
+    if (strategy == "rule" && abs(w_btc - CALC_RULE_BTC) > 1e-9) bad_request("The frozen rule is defined on 57/38/5 only: btc must be 0.05.")
+    if (strategy != "rule" && cost != "0") bad_request("Costs apply to the rule only: cost must be 0 for this strategy.")
+    a   <- CALC_AMOUNTS[[amount]]
+    cw  <- CALC_WINDOWS[[window]]
+    win <- parse_window(cw[["start"]], cw[["end"]])
+    if (win$start != cw[["start"]] || win$end != cw[["end"]] || MONTHS[win$idx[1]] != cw[["start"]]) bad_request("Window is not in the data.")
+    r <- calc_returns(win, w_btc, strategy, as.numeric(cost), a$currency)
+    s <- calc_summary(r, a$value, MONTHS[win$idx], substr(win$start_price_date, 1, 7))
+    list(
+      amount   = list(id = amount, value = a$value, currency = a$currency),
+      btc      = w_btc, strategy = strategy, cost = as.numeric(cost),
+      weights  = as.list(weights_60_40(w_btc)),
+      window   = list(id = window, start = win$start, end = win$end, n_months = win$n_months),
+      values   = s[setdiff(names(s), c("wealth_date", "wealth_value"))],
+      wealth   = list(date = I(s$wealth_date), value = I(s$wealth_value)),
+      note     = "Historical simulation, not a forecast or advice."
+    )
+  })
 }
 
 #* Front end

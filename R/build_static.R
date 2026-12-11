@@ -10,7 +10,7 @@
 #      i18n.js, i18n.json) plus static_src/static_api.js, which answers the pages' fetch() calls from those JSON
 #      files instead of the API. Every www/ script and the style sheet are copied unchanged.
 # Precomputed: BTC weight 0%..10% (step 1%) x USD/KZT x monthly/buy-and-hold x two windows
-# (full window and the paper window). Other windows need the local app (Rscript run.R).
+# (full window and the paper window); calculator: 5 amounts x 2 windows x (fixed/buy-and-hold x 11 weights + rule x 3 costs). Other windows need the local app (Rscript run.R).
 # R/core.R, parameters and evidence/ files are not changed.
 
 # Text in the API answers (e.g. "−", "₸") needs a UTF-8 session; R on Windows and macOS is UTF-8 already.
@@ -37,10 +37,16 @@ PAPER_WINDOW <- c(start = "2014-10", end = "2021-04")     # = PAPER_WINDOW in ww
 # Parameters of each endpoint, in the order used for file names (static_src/static_api.js uses the same order).
 STATIC_PARAMS <- list(meta = character(0), honesty = character(0), rule_lab = character(0), about = character(0),
                       assets = c("start", "end"), sweep = c("start", "end", "rebalance", "currency"),
-                      results = c("btc", "start", "end", "rebalance", "currency"))
+                      results = c("btc", "start", "end", "rebalance", "currency"),
+                      calculator = c("amount", "btc", "strategy", "cost", "window"))
 
 # Pages (file -> its page script) and the other www/ files copied unchanged.
-STATIC_PAGES <- c(index.html = "app.js", rule_lab.html = "rule_lab.js", final.html = "final.js", about.html = "about.js")
+STATIC_PAGES <- c(index.html = "app.js", rule_lab.html = "rule_lab.js", final.html = "final.js",
+                  calculator.html = "calculator.js", about.html = "about.js")
+# Calculator presets (the same lists as CALC_AMOUNTS, CALC_WINDOWS, CALC_COSTS in R/api.R). The frozen rule runs on
+# 57/38/5 only (BTC 0.05) and is the only strategy with a cost; fixed and buy-and-hold: every BTC weight, cost 0.
+CALC_PRESETS <- list(amount = c("usd1k", "usd10k", "usd100k", "kzt1m", "kzt5m"), window = c("full", "test"),
+                     cost = c("0", "0.001", "0.005"))
 STATIC_COPY  <- c(unname(STATIC_PAGES), "nav.js", "i18n.js", "i18n.json", "style.css")
 
 static_file <- function(endpoint, params = list()) {
@@ -77,6 +83,14 @@ static_plan <- function(first_month, last_month) {
       for (b in sprintf("%.2f", seq(0, 0.10, by = 0.01))) {
         plan[[length(plan) + 1]] <- list(endpoint = "results", params = c(list(btc = b), base))
       }
+    }
+  }
+  for (a in CALC_PRESETS$amount) for (win in CALC_PRESETS$window) {
+    for (st in c("fixed", "bh")) for (b in sprintf("%.2f", seq(0, 0.10, by = 0.01))) {
+      plan[[length(plan) + 1]] <- list(endpoint = "calculator", params = list(amount = a, btc = b, strategy = st, cost = "0", window = win))
+    }
+    for (cst in CALC_PRESETS$cost) {
+      plan[[length(plan) + 1]] <- list(endpoint = "calculator", params = list(amount = a, btc = "0.05", strategy = "rule", cost = cst, window = win))
     }
   }
   plan

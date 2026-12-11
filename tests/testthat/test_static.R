@@ -18,9 +18,10 @@ man  <- jsonlite::fromJSON(file.path(docs, "data", "manifest.json"), simplifyVec
 read_txt <- function(f) { x <- readBin(f, "raw", file.info(f)$size); y <- rawToChar(x); Encoding(y) <- "UTF-8"; y }
 docj <- function(f) jsonlite::fromJSON(file.path(docs, f), simplifyVector = FALSE)
 
-test_that("manifest: 102 answers, all HTTP 200, every file present, no stray data file", {
+test_that("manifest: 352 answers, all HTTP 200, every file present, no stray data file", {
   st <- unlist(man$files)
-  expect_equal(length(st), 4 + 2 + 2 * 2 * 2 + 2 * 2 * 2 * 11)   # meta, honesty, rule_lab, about; assets; sweep; results
+  expect_equal(length(st), 4 + 2 + 2 * 2 * 2 + 2 * 2 * 2 * 11 +   # meta, honesty, rule_lab, about; assets; sweep; results
+                 5 * 2 * (2 * 11 + 3))                            # calculator: amounts x windows x (fixed/bh x weights + rule x costs)
   expect_true(all(st == 200))
   expect_true(all(file.exists(file.path(docs, names(st)))))
   on_disk <- paste0("data/", setdiff(list.files(file.path(docs, "data")), "manifest.json"))
@@ -120,8 +121,8 @@ test_that("About page data comes from RULE_CARD.md and RESULT_CARD.md; links poi
 })
 
 test_that("pages are the local pages: scripts, style.css and vendor/ unchanged; no maths in docs/*.js", {
-  expect_setequal(names(STATIC_PAGES), c("index.html", "rule_lab.html", "final.html", "about.html"))
-  for (f in c("app.js", "rule_lab.js", "final.js", "about.js", "nav.js", "style.css",
+  expect_setequal(names(STATIC_PAGES), c("index.html", "rule_lab.html", "final.html", "calculator.html", "about.html"))
+  for (f in c("app.js", "rule_lab.js", "final.js", "calculator.js", "about.js", "nav.js", "style.css",
               file.path("vendor", list.files(file.path(root, "www", "vendor"))))) {
     expect_identical(unname(tools::md5sum(file.path(docs, f))), unname(tools::md5sum(file.path(root, "www", f))), info = f)
   }

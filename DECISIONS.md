@@ -256,3 +256,27 @@ Display only; the rule, its parameters, the evidence files and every number are 
 Choices made by Claude Code (team to accept or reject): the colours, the text of the explanations and of the
 "What changed" list (English and Russian), and showing the GLD chart from the API rather than the saved PNG.
 
+## Final project — historical calculator (11 Dec 2026)
+A "Calculator" tab (local app and static copy, RU/EN): a preset amount run through one strategy over one window.
+Historical simulation only; big banner "Historical simulation, not a forecast or advice." Display only: the rule,
+its parameters and the evidence files are unchanged, and nothing here is a trial.
+- Numbers: R/api.R (/api/calculator) with core.R (growth_index, cagr, vol_annual, max_drawdown, var_hist,
+  portfolio_returns, rule_returns, to_kzt_returns) and calc_summary() in the new R/calculator_fns.R (known-answer
+  tests in tests/testthat/test_calculator_fns.R). The static copy saves the answer for every preset (250 files).
+  calculator.js only formats.
+- Presets: $1,000, $10,000, $100,000, 1,000,000 ₸, 5,000,000 ₸; BTC 0-10% (step 1%); costs 0 / 0.1% / 0.5%.
+Choices made by Claude Code (team to accept or reject):
+- The frozen rule runs on 57/38/5 only, so with the rule the BTC weight is locked at 5%. Other weights would be a
+  new, untested rule (not shown, not computed).
+- Costs apply to the rule only; fixed 60/40 + BTC and buy-and-hold pay no costs (as in GA1).
+- Windows are the same for every strategy: "full" = Oct 2015 - Sep 2026 (the rule's whole evaluated period; the
+  rule needs the 12 months before it for its first signal), "test" = Jan 2023 - Sep 2026 (GA2 test period). The
+  rule runs on the whole history and the window's months are taken, as in the GA2 evidence.
+- KZT: the GA1 conversion (to_kzt_returns, NBK rate). Fixed and buy-and-hold convert each asset first, as GA1; the
+  rule's signal stays in USD and its monthly result is converted.
+- Worst fall in money = value at the trough minus value at the peak of the largest % drawdown. Worst month in
+  money = the month with the largest loss in money (value at the start of the month x its return); it can differ
+  from the worst % month. 5% VaR in money = historical monthly 5% VaR (type 7) x the start amount.
+Checks: tests/testthat/test_calculator.R (3 combinations equal a fresh calculation from data/raw; amount scaling;
+rule 5%/0.1% and fixed 57/38/5 equal evidence/wealth_series.csv; KZT fixed equals the GA1 KZT result).
+

@@ -53,4 +53,7 @@ Claude Code: diagnostics, forward ledger, fresh-series pipeline, Rule Lab update
 Claude Code (11 Dec 2026): top menu, Final page, About page in the local app, JB hidden from the pages, gold theme
 (www/nav.js, www/final.*, www/about.*, www/style.css, R/api.R /api/about and fresh_wealth, R/build_static.R, tests).
 Verified by the test suite (numbers equal to the files) and a browser check of every page on desktop and phone width.
+Claude Code (11 Dec 2026): historical calculator (R/calculator_fns.R, /api/calculator in R/api.R, www/calculator.*,
+R/build_static.R, tests test_calculator_fns.R and test_calculator.R). Verified against a fresh calculation from
+data/raw, the frozen wealth series and the GA1 KZT results.
 
